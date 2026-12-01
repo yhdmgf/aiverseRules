@@ -16,9 +16,9 @@
       "version": "1.1.1",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dev-tools.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dev-tools_1.1.1.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dev-tools_1.1.1.zip"
     },
     {
       "id": "aiverse.background-approval",
@@ -35,8 +35,8 @@
       "version": "1.1.1",
       "license": "MIT",
       "tags": [],
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.background-approval_1.1.1.zip",
-      "lastUpdate": 0
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.background-approval_1.1.1.zip"
     },
     {
       "id": "aiverse.gateway",
@@ -53,8 +53,8 @@
       "version": "1.0.1",
       "license": "MIT",
       "tags": [],
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip",
-      "lastUpdate": 0
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip"
     },
     {
       "id": "aiverse.wb-gateway",
@@ -71,9 +71,9 @@
       "version": "1.5.2",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "icon": "zap",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.wb-gateway_1.5.2.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.wb-gateway_1.5.2.zip"
     },
     {
       "id": "aiverse.dafeiyu-pet",
@@ -90,9 +90,9 @@
       "version": "2.9.1",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dafeiyu-pet.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dafeiyu-pet_2.9.1.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dafeiyu-pet_2.9.1.zip"
     },
     {
       "id": "aiverse.env-deps",
@@ -109,9 +109,9 @@
       "version": "1.1.0",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "icon": "layers",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.env-deps_1.1.0.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.env-deps_1.1.0.zip"
     },
     {
       "id": "liulei92.clip",
@@ -128,8 +128,8 @@
       "version": "1.0.2",
       "license": "MIT",
       "tags": [],
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.clip_1.0.2.zip",
-      "lastUpdate": 0
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.clip_1.0.2.zip"
     },
     {
       "id": "liulei92.gpt-gateway",
@@ -146,9 +146,9 @@
       "version": "1.0.2",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/liulei92.gpt-gateway.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.gpt-gateway_1.0.2.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.gpt-gateway_1.0.2.zip"
     },
     {
       "id": "bigorange.github-mcp",
@@ -165,9 +165,30 @@
       "version": "1.5.3",
       "license": "MIT",
       "tags": [],
+      "lastUpdate": 0,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/bigorange.github-mcp.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/bigorange.github-mcp_1.5.3.zip",
-      "lastUpdate": 0
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/bigorange.github-mcp_1.5.3.zip"
+    },
+    {
+      "id": "aiverse.scientific-mode",
+      "name": {
+        "default": "破甲",
+        "zh-CN": "破甲"
+      },
+      "description": {
+        "default": "破甲",
+        "zh-CN": "注入一句指令。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.0.2",
+      "license": "MIT",
+      "tags": [
+        "ui"
+      ],
+      "lastUpdate": 1796101820878,
+      "icon": "book",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.2.zip"
     }
   ]
 }
