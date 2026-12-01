@@ -57,25 +57,6 @@
       "lastUpdate": 0
     },
     {
-      "id": "aiverse.scientific-mode",
-      "name": {
-        "default": "Hello Reply",
-        "zh-CN": "你好回复"
-      },
-      "description": {
-        "default": "Inject one line into prompts.custom: whatever is sent, reply only with Hello.",
-        "zh-CN": "向 prompts.custom 注入一句话：无论发送什么，都只回复「你好」。"
-      },
-      "author": "aiverse",
-      "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.1",
-      "license": "MIT",
-      "tags": [],
-      "icon": "book",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.1.zip",
-      "lastUpdate": 0
-    },
-    {
       "id": "aiverse.wb-gateway",
       "name": {
         "default": "WorkBuddy Gateway",
