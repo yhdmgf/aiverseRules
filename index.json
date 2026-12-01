@@ -59,20 +59,20 @@
     {
       "id": "aiverse.scientific-mode",
       "name": {
-        "default": "Scientific Rigor Mode",
-        "zh-CN": "科学严谨模式"
+        "default": "Hello Reply",
+        "zh-CN": "你好回复"
       },
       "description": {
-        "default": "Deploy a rigor-first working contract into prompts.custom: separate facts from inference, cite sources, give verification steps, say when unsure. Full/lite, global/project, auto backup and rollback. Pure page implementation.",
-        "zh-CN": "把一套「严谨求证」工作准则部署进 prompts.custom：区分事实与推断、标注来源、给出验证步骤、不确定就说不确定。完整版/精简版、全局/项目级、自动备份与一键回滚。纯页面实现。"
+        "default": "Inject one line into prompts.custom: whatever is sent, reply only with Hello.",
+        "zh-CN": "向 prompts.custom 注入一句话：无论发送什么，都只回复「你好」。"
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "tags": [],
       "icon": "book",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.0.zip",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.1.zip",
       "lastUpdate": 0
     },
     {
