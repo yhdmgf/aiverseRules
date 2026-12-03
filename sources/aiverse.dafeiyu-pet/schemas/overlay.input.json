@@ -1,7 +1,0 @@
-{
-  "type": "object",
-  "properties": {
-    "action": { "type": "string", "enum": ["show", "hide"], "description": "show 显示桌宠，hide 关闭桌宠" }
-  },
-  "required": ["action"]
-}
