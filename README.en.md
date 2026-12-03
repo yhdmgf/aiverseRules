@@ -2,59 +2,130 @@
   <a href="README.md">简体中文</a> · <a href="README.en.md">English</a>
 </p>
 
-# AiVerse Script Plugin Repository
+# AiVerse Plugin Store Repository
 
-This repository is the **script plugin repository** for [AiVerse](https://github.com/yhdmgf/AiVerse): it hosts installable script plugins (zip packages + `index.json` manifest). Once installed, a plugin registers as a **tool** for AiVerse, so the AI (Agent) can invoke it during conversation.
-
-## What Do Script Plugins Do?
-
-A script plugin defines one or more **tools** (`name` + `description` + `parameters` + `handler`) in JavaScript. When installed into AiVerse, it is automatically registered to the AI. The AI can see these tools (their descriptions are injected into the context); when you ask it to perform the corresponding operation (e.g. "read the clipboard", "send a notification"), it invokes the plugin's `handler` and returns the result to you.
-
-Each plugin declares the permissions it needs (`clipboard` / `notify`, etc.); AiVerse prompts for authorization on install.
+This repository is the **plugin store** for [AiVerse](https://github.com/yhdmgf/AiVerse): it hosts installable plugin packages (zip) and the `index.json` index. Users add this repository as a source in the app's plugin store to browse and install plugins.
 
 ## Installation
 
-In AiVerse's **Script Plugins** page → tap **From repository** (top-right) → enter this repo address `https://github.com/yhdmgf/aiverseRules` → list and install.
+In AiVerse, open the **Plugin Store** page → tap **Add source** (top-right) → enter:
 
-## Plugins
+```
+https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
+```
 
-### Clipboard Tool (v1.0.0)
+Then browse and install plugins from this repository. The capabilities a plugin declares are shown before installation; it is enabled once you confirm.
 
-- Package `com.aiverse.clipboard`, permission `clipboard`.
-- Description: read the system clipboard text content.
-- Tools:
+## Repository layout
 
-| Tool | Parameters | Description |
-|---|---|---|
-| `get` | none | Read clipboard text, return content |
+```
+aiverserules/
+├── index.json          # Plugin index: name / description / version / tags / last update
+├── packages/           # Plugin packages, named {id}_{version}.zip
+│   └── <id>_<version>.zip
+├── sources/            # Plugin source code (unpacked automatically on approval, browsable online)
+│   └── <id>/…
+└── icons/              # Plugin icons, named {id}.png
+```
 
-- **AI usage example**: tell the AI "**read the clipboard**" → the AI calls `clipboardTool.get()`, returning the clipboard text.
+## Plugin source code
 
-### Notification Tool (v1.0.1)
+When a plugin is approved, its source is unpacked into `sources/<plugin-id>/`, so you can browse it file by file on GitHub without downloading the zip:
 
-- Package `com.aiverse.notify`, permission `notify`.
-- Description: send a system status-bar notification (tap opens the app).
-- Tools:
+```
+https://github.com/yhdmgf/aiverseRules/tree/main/sources/<plugin-id>
+```
 
-| Tool | Parameters | Description |
-|---|---|---|
-| `send` | `title` (required, notification title), `body` (required, notification body) | Send a notification |
+Each entry in `index.json` carries a `source_url` field pointing at the matching source directory.
 
-- **AI usage example**: tell the AI "**send a notification, title 'Task done', body '3 files written'**" → the AI calls `notifyTool.send({ title: "Task done", body: "3 files written" })`.
+## Contributing a plugin
 
-## How the AI Invokes Tools (Usage)
+### Option 1: open a pull request (recommended)
 
-After installation, the AI treats plugin tools as ordinary tools:
+Best for plugins whose source should stay public and maintainable.
 
-1. **Install**: AiVerse → Script Plugins → From repository → enter this repo URL → install (authorize as needed).
-2. **Trigger in conversation**: just ask the AI in natural language. Plugin tool descriptions appear in the AI's tool list, so it knows when and how to pass arguments.
-3. **Permissions**: the plugin's declared permissions (`clipboard` / `notify`) are requested from AiVerse at install time; the tool is unavailable unless authorized.
+1. **Fork this repository** and clone it locally:
 
-## Structure
+   ```bash
+   git clone https://github.com/<your-username>/aiverseRules.git
+   cd aiverseRules
+   ```
 
-- `index.json`: plugin manifest (name / version / permission / package). AiVerse lists installable plugins from it.
-- `*.zip`: each plugin's zip package (contains `plugin.json` descriptor + `main.js` tool definitions); the filename matches an `index.json` entry.
+2. **Create your plugin directory under `sources/`**, named after the plugin id:
 
-## Updating a Plugin
+   ```
+   sources/<publisher>.<plugin-name>/
+   ├── plugin.json       # Plugin manifest (required)
+   ├── dist/main.js      # Entry script (per plugin.json runtime.entry)
+   ├── assets/           # Static assets (optional)
+   └── README.md         # Plugin docs (recommended)
+   ```
 
-After modifying a plugin, update the corresponding zip and `index.json` (version, permission, `lastUpdate`), then commit and push.
+   Plugin id format: `publisher.plugin-name`. Both segments accept letters, digits, `_` and `-`, length 1–32. The publisher segment may contain non-ASCII letters.
+
+3. **Write `plugin.json`**, minimal example:
+
+   ```json
+   {
+     "manifestVersion": 1,
+     "id": "publisher.plugin-name",
+     "name": { "default": "My Plugin", "zh-CN": "我的插件" },
+     "version": "1.0.0",
+     "publisher": "publisher",
+     "repository": "https://github.com/yhdmgf/aiverseRules",
+     "description": { "default": "What it does", "zh-CN": "插件用途" },
+     "license": "MIT",
+     "engines": { "pluginApi": "^1.0.0" },
+     "runtime": { "type": "javascript", "entry": "dist/main.js" },
+     "contributes": { }
+   }
+   ```
+
+   > `publisher` must match the first segment of `id` exactly, otherwise manifest validation fails.
+
+4. **Package it** as `{id}_{version}.zip` (with `plugin.json` at the zip root, no extra nesting) and place it in `packages/`.
+
+5. **Add an entry to the `plugins` array in `index.json`** (keep `schema_version: 1`):
+
+   ```json
+   {
+     "id": "publisher.plugin-name",
+     "name": { "default": "My Plugin", "zh-CN": "我的插件" },
+     "description": { "default": "What it does", "zh-CN": "插件用途" },
+     "author": "publisher",
+     "repository": "https://github.com/yhdmgf/aiverseRules",
+     "version": "1.0.0",
+     "license": "MIT",
+     "tags": ["tool"],
+     "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/publisher.plugin-name_1.0.0.zip"
+   }
+   ```
+
+   Allowed `tags`: `provider` / `tool` / `skill` / `agent` / `mcp` / `ui` / `integration` / `other`.
+
+6. **Commit and open a pull request**:
+
+   ```bash
+   git checkout -b feat/add-<plugin-id>
+   git add sources/ packages/ index.json
+   git commit -m "feat(plugin): add <plugin-id> v1.0.0"
+   git push origin feat/add-<plugin-id>
+   ```
+
+   Then open a Pull Request against this repository's `main` branch, describing what the plugin does and which capabilities it needs.
+
+### Option 2: upload through the review console
+
+For plugins that prefer not to go through a PR. Package the plugin in AiVerse's plugin manager and upload it; it enters the review queue. An administrator inspects the package structure and contents in the review console; on approval it is published to this repository automatically (with its source unpacked into `sources/`).
+
+## Review criteria
+
+- The package must contain `plugin.json` with `manifestVersion` set to `1`, and `publisher` must match the first segment of `id`.
+- No executable or script files: `.php` / `.exe` / `.sh` / `.so` / `.dex` / `.apk` / `.jar` / `.wasm` / `.class` / `.py`.
+- No path traversal (`..`, absolute paths, backslashes).
+- Single file ≤ 2 MB, unpacked package ≤ 16 MB.
+- Declare only the capabilities the plugin actually needs.
+
+## How the client fetches packages
+
+The app reads `index.json` and resolves each entry's package by trying, in order: `package_url` (direct link) → GitHub Releases → the repository's `packages/` directory. Before installing it verifies that the manifest `publisher` matches the index `author` and that the manifest `repository` matches the index.

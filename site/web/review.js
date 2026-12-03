@@ -34,6 +34,7 @@
   var logoutBtn = document.getElementById('logout-btn');
   var listEl = document.getElementById('list');
   var auditListEl = document.getElementById('audit-list');
+  var prsListEl = document.getElementById('prs-list');
   var statsListEl = document.getElementById('stats-list');
   var authorsPanel = document.getElementById('authors-panel');
   var authorsListEl = document.getElementById('authors-list');
@@ -631,6 +632,7 @@
     auditListEl.hidden = which !== 'audit';
     securityPanel.hidden = which !== 'security';
     statsListEl.hidden = which !== 'stats';
+    if (prsListEl) { prsListEl.hidden = which !== 'prs'; }
     authorsPanel.hidden = which !== 'authors';
     // 搜索/筛选栏仅 pending / done 列表显示
     if (searchBar) { searchBar.hidden = which !== 'list'; }
@@ -649,6 +651,9 @@
       if (state.tab === 'all') {
         showContainer('all');
         loadPublished();
+      } else if (state.tab === 'prs') {
+        showContainer('prs');
+        loadPRs();
       } else if (state.tab === 'audit') {
         showContainer('audit');
         loadAudit();
@@ -667,6 +672,91 @@
       }
     });
   });
+
+  // ---------- 发布 PR ----------
+  // 列出所有已创建发布 PR 的插件，展示 CI 检查状态，可直接合并（合并后自动删分支）。
+  function loadPRs() {
+    if (!prsListEl) { return; }
+    prsListEl.innerHTML = '<p class="muted loading">加载中…</p>';
+    api('/api/prs').then(function (data) {
+      renderPRs(data.items || []);
+    }).catch(function (err) {
+      if (err.status === 401) { showLogin(); return; }
+      prsListEl.innerHTML = '<p class="error">' + escapeHtml(err.message) + '</p>';
+    });
+  }
+
+  function checkLabel(pr) {
+    if (!pr) { return { text: '未知', cls: 'muted' }; }
+    switch (pr.checks) {
+      case 'success': return { text: '检查通过', cls: 'ok' };
+      case 'failure': return { text: '检查失败', cls: 'error' };
+      case 'pending': return { text: '检查中…', cls: 'muted' };
+      default: return { text: '无检查', cls: 'muted' };
+    }
+  }
+
+  function renderPRs(items) {
+    var badge = document.getElementById('count-prs');
+    if (badge) { badge.textContent = String(items.length); }
+    if (!items.length) {
+      prsListEl.innerHTML = '<p class="empty">暂无待合并的发布 PR</p>';
+      return;
+    }
+    var html = '';
+    items.forEach(function (it) {
+      var pr = it.pr;
+      var ck = checkLabel(pr);
+      var prLink = pr && pr.url
+        ? '<a class="btn btn-ghost" href="' + escapeHtml(pr.url) + '" target="_blank" rel="noopener">#' + pr.number + '</a>'
+        : '<span class="muted">—</span>';
+      var detail = '';
+      if (pr && pr.checks_detail && pr.checks_detail.length) {
+        detail = '<div class="pr-checks">' + pr.checks_detail.map(function (c) {
+          return '<span class="pr-check-item">' + escapeHtml(c.name) + ': ' +
+            escapeHtml(c.conclusion || c.status) + '</span>';
+        }).join('') + '</div>';
+      }
+      var canMerge = pr && (pr.checks === 'success' || pr.checks === 'none') && pr.state === 'open';
+      html += '<div class="card pr-item" data-id="' + escapeHtml(it.id) + '">' +
+        '<div class="pr-head">' +
+          '<b>' + escapeHtml(it.name || it.id) + '</b>' +
+          '<span class="muted">v' + escapeHtml(it.version) + '</span>' +
+          '<span class="pr-state ' + ck.cls + '">' + ck.text + '</span>' +
+        '</div>' +
+        '<div class="pr-meta muted">' +
+          escapeHtml(it.id) + (it.uploader ? ' · 上传者 ' + escapeHtml(it.uploader) : '') +
+        '</div>' +
+        detail +
+        (it.error ? '<p class="error">' + escapeHtml(it.error) + '</p>' : '') +
+        '<div class="pr-actions">' + prLink +
+          (canMerge
+            ? '<button class="btn btn-primary pr-merge" data-id="' + escapeHtml(it.id) + '">合并</button>'
+            : '<button class="btn" disabled>合并</button>') +
+        '</div>' +
+      '</div>';
+    });
+    prsListEl.innerHTML = html;
+    Array.prototype.forEach.call(prsListEl.querySelectorAll('.pr-merge'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-id');
+        if (!window.confirm('确认合并 ' + id + ' 的发布 PR？合并后会自动删除该分支。')) { return; }
+        btn.disabled = true;
+        btn.textContent = '合并中…';
+        api('/api/pr/merge', { method: 'POST', body: JSON.stringify({ id: id }) })
+          .then(function (res) {
+            alert(res.message || '已合并');
+            loadPRs();
+            load();
+          })
+          .catch(function (err) {
+            alert('合并失败：' + err.message);
+            btn.disabled = false;
+            btn.textContent = '合并';
+          });
+      });
+    });
+  }
 
   // ---------- 审计日志 ----------
   function loadAudit() {

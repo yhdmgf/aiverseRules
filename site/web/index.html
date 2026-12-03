@@ -102,6 +102,7 @@
       <button class="tab" data-tab="pending">待审核 <span id="count-pending" class="badge">0</span></button>
       <button class="tab" data-tab="done">已审核 <span id="count-done" class="badge">0</span></button>
       <button class="tab" data-tab="authors">作者</button>
+      <button class="tab" data-tab="prs">待合并 <span id="count-prs" class="badge">0</span></button>
       <button class="tab" data-tab="audit">审计日志</button>
       <button class="tab" data-tab="security">安全</button>
       <button class="tab" data-tab="stats">下载统计</button>
@@ -159,6 +160,11 @@
 
     <!-- 全部已发布插件容器（tab=all 时显示，默认） -->
     <main id="all-list" class="list" hidden>
+      <p class="muted loading">加载中…</p>
+    </main>
+
+    <!-- 发布 PR 容器（tab=prs 时显示）：展示 CI 检查状态与合并按钮 -->
+    <main id="prs-list" class="list" hidden>
       <p class="muted loading">加载中…</p>
     </main>
 

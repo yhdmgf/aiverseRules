@@ -21,52 +21,56 @@ const (
 
 // QueueEntry 是 data/queue/<id>.json 的元数据，记录一个待处理/已处理的插件包。
 type QueueEntry struct {
-	ID             string       `json:"id"`   // 插件 id，形如 demo.chat-bridge
-	Name           string       `json:"name"` // 展示名（取 plugin.json 的 name.default）
-	Version        string       `json:"version"`
-	Uploader       string       `json:"uploader"`
-	UploadedAt     time.Time    `json:"uploaded_at"`
-	PackagePath    string       `json:"package_path"` // 暂存 zip 相对 data/ 的路径
-	OrigFilename   string       `json:"orig_filename"`
-	SHA256         string       `json:"sha256"`
-	Status         PluginStatus `json:"status"`
-	Size           int64        `json:"size"`
-	ReviewedBy     string       `json:"reviewed_by,omitempty"`
-	ReviewedAt     *time.Time   `json:"reviewed_at,omitempty"`
-	RejectReason   string       `json:"reject_reason,omitempty"`
-	IsUpdate       bool         `json:"is_update,omitempty"` // 同 id 新版本上传时为 true，后台显示“更新”
+	ID           string       `json:"id"`   // 插件 id，形如 demo.chat-bridge
+	Name         string       `json:"name"` // 展示名（取 plugin.json 的 name.default）
+	Version      string       `json:"version"`
+	Uploader     string       `json:"uploader"`
+	UploadedAt   time.Time    `json:"uploaded_at"`
+	PackagePath  string       `json:"package_path"` // 暂存 zip 相对 data/ 的路径
+	OrigFilename string       `json:"orig_filename"`
+	SHA256       string       `json:"sha256"`
+	Status       PluginStatus `json:"status"`
+	Size         int64        `json:"size"`
+	ReviewedBy   string       `json:"reviewed_by,omitempty"`
+	ReviewedAt   *time.Time   `json:"reviewed_at,omitempty"`
+	RejectReason string       `json:"reject_reason,omitempty"`
+	IsUpdate     bool         `json:"is_update,omitempty"` // 同 id 新版本上传时为 true，后台显示“更新”
+	// 以下字段记录审核通过后创建的 PR（发布不再直接写 main）
+	PRNumber int    `json:"pr_number,omitempty"`
+	PRURL    string `json:"pr_url,omitempty"`
+	PRBranch string `json:"pr_branch,omitempty"`
 }
 
 // Store 封装数据目录与各子组件（session、限流、发布）。
 type Store struct {
-	cfg    Config
-	inbox  string // data/incoming  暂存 zip
-	queue  string // data/queue     审核元数据
-	rejDir string // data/rejected  拒绝原因
-	sessDir string // data/sessions  会话
-	pkgDir string // data/packages  发布缓存
+	cfg       Config
+	inbox     string // data/incoming  暂存 zip
+	queue     string // data/queue     审核元数据
+	rejDir    string // data/rejected  拒绝原因
+	sessDir   string // data/sessions  会话
+	pkgDir    string // data/packages  发布缓存
 	auditPath string // data/audit.log 审计日志（JSON Lines）
 	statsPath string // data/download_stats.json 下载量统计持久化
 
-	sessions   *sessionStore
-	loginRL    *rateLimiter // IP 维度登录限流（data/ipban.json）
-	accountRL  *rateLimiter // 账号维度登录限流（data/accountban.json）
-	uploadRL   *rateLimiter
-	captcha    *captchaStore // 算术验证挑战与一次性 token（内存）
-	publisher  *publisher
-	ghEnabled  bool
-	noTOTP     bool // 未配置 STORE_ADMIN_TOTP_SECRET 时为 true，登录跳过 TOTP 校验
+	sessions  *sessionStore
+	loginRL   *rateLimiter // IP 维度登录限流（data/ipban.json）
+	accountRL *rateLimiter // 账号维度登录限流（data/accountban.json）
+	uploadRL  *rateLimiter
+	captcha   *captchaStore // 算术验证挑战与一次性 token（内存）
+	publisher *publisher
+	ghEnabled bool
+	noTOTP    bool // 未配置 STORE_ADMIN_TOTP_SECRET 时为 true，登录跳过 TOTP 校验
 }
 
 // NewStore 初始化目录结构与各组件。
 func NewStore(cfg Config) (*Store, error) {
 	s := &Store{
-		cfg:    cfg,
-		inbox:  filepath.Join(cfg.DataDir, "incoming"),
-		queue:  filepath.Join(cfg.DataDir, "queue"),
-		rejDir: filepath.Join(cfg.DataDir, "rejected"),
-		sessDir: filepath.Join(cfg.DataDir, "sessions"),
-		pkgDir: filepath.Join(cfg.DataDir, "packages"),
+		cfg:       cfg,
+		inbox:     filepath.Join(cfg.DataDir, "incoming"),
+		queue:     filepath.Join(cfg.DataDir, "queue"),
+		rejDir:    filepath.Join(cfg.DataDir, "rejected"),
+		sessDir:   filepath.Join(cfg.DataDir, "sessions"),
+		pkgDir:    filepath.Join(cfg.DataDir, "packages"),
 		auditPath: filepath.Join(cfg.DataDir, "audit.log"),
 		statsPath: filepath.Join(cfg.DataDir, "download_stats.json"),
 	}

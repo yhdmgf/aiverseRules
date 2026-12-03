@@ -1074,3 +1074,15 @@ dialog .diff-card { background: var(--card); }
 .data-table tr:hover {
   background-color: #f9f9f9;
 }
+
+/* ---------- 发布 PR 列表 ---------- */
+.pr-item { margin-bottom: 12px; }
+.pr-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pr-head b { font-size: 15px; }
+.pr-state { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: rgba(0,0,0,.06); }
+.pr-state.ok { color: #12805c; background: rgba(18,128,92,.12); }
+.pr-state.error { color: #d1242f; background: rgba(209,36,47,.12); }
+.pr-meta { font-size: 13px; margin-top: 4px; word-break: break-all; }
+.pr-checks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pr-check-item { font-size: 12px; padding: 2px 8px; border-radius: 8px; background: rgba(0,0,0,.05); }
+.pr-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }

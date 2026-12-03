@@ -1,7 +1,8 @@
 // Command pluginstore 是 AiVerse 插件商店的人工审核后端。
 //
 // 它替代原先「GitHub Actions 自动扫描 inbox → 商店」的流程，改为：
-//   上传插件 zip 包 -> 进入待审核队列 -> 人工在审核后台通过/拒绝 -> 通过后自动发布到商店仓库。
+//
+//	上传插件 zip 包 -> 进入待审核队列 -> 人工在审核后台通过/拒绝 -> 通过后自动发布到商店仓库。
 //
 // 安全原则（务必保持）：
 //   - 所有凭据（GitHub token、管理员用户名、密码哈希）只从环境变量读取，绝不硬编码。
@@ -29,13 +30,13 @@ type Config struct {
 	ListenAddr string // 监听地址，默认 127.0.0.1:8088
 	DataDir    string // 数据目录，默认 ./data
 
-	AdminUser     string // 管理员用户名（STORE_ADMIN_USER）
-	AdminPassHash string // 管理员密码哈希（STORE_ADMIN_PASS_HASH，bcrypt）
+	AdminUser       string // 管理员用户名（STORE_ADMIN_USER）
+	AdminPassHash   string // 管理员密码哈希（STORE_ADMIN_PASS_HASH，bcrypt）
 	AdminTOTPSecret string // TOTP 动态码密钥（STORE_ADMIN_TOTP_SECRET，base32 无空格）；空则降级跳过 TOTP
-	GHToken       string // GitHub token（STORE_GH_TOKEN）
+	GHToken         string // GitHub token（STORE_GH_TOKEN）
 
-	GHOwner string // 商店仓库 owner，默认 yhdmgf
-	GHRepo  string // 商店仓库名，默认 aiverserules
+	GHOwner  string // 商店仓库 owner，默认 yhdmgf
+	GHRepo   string // 商店仓库名，默认 aiverserules
 	GHBranch string // 商店仓库分支，默认 main
 
 	SessionTTL time.Duration // session 有效期，默认 12h
@@ -51,19 +52,19 @@ type Config struct {
 // 对应功能（登录/发布）在运行期会返回明确的错误。
 func loadConfig() Config {
 	cfg := Config{
-		ListenAddr: envOr("STORE_LISTEN", "127.0.0.1:8088"),
-		DataDir:    envOr("STORE_DATA_DIR", "data"),
-		AdminUser:  os.Getenv("STORE_ADMIN_USER"),
-		AdminPassHash: os.Getenv("STORE_ADMIN_PASS_HASH"),
+		ListenAddr:      envOr("STORE_LISTEN", "127.0.0.1:8088"),
+		DataDir:         envOr("STORE_DATA_DIR", "data"),
+		AdminUser:       os.Getenv("STORE_ADMIN_USER"),
+		AdminPassHash:   os.Getenv("STORE_ADMIN_PASS_HASH"),
 		AdminTOTPSecret: strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(os.Getenv("STORE_ADMIN_TOTP_SECRET")), " ", "")),
-		GHToken:       os.Getenv("STORE_GH_TOKEN"),
-		GHOwner:       envOr("STORE_GH_OWNER", "yhdmgf"),
-		GHRepo:        envOr("STORE_GH_REPO", "aiverserules"),
-		GHBranch:      envOr("STORE_GH_BRANCH", "main"),
-		SessionTTL:    720 * time.Hour, // 30天
-		IPWhitelist:   parseIPList(os.Getenv("STORE_IP_WHITELIST")),
-		NginxAccessLog: envOr("STORE_NGINX_ACCESS_LOG", "/var/log/nginx/access.log"),
-		UploadToken:    strings.TrimSpace(os.Getenv("STORE_UPLOAD_TOKEN")),
+		GHToken:         os.Getenv("STORE_GH_TOKEN"),
+		GHOwner:         envOr("STORE_GH_OWNER", "yhdmgf"),
+		GHRepo:          envOr("STORE_GH_REPO", "aiverserules"),
+		GHBranch:        envOr("STORE_GH_BRANCH", "main"),
+		SessionTTL:      720 * time.Hour, // 30天
+		IPWhitelist:     parseIPList(os.Getenv("STORE_IP_WHITELIST")),
+		NginxAccessLog:  envOr("STORE_NGINX_ACCESS_LOG", "/var/log/nginx/access.log"),
+		UploadToken:     strings.TrimSpace(os.Getenv("STORE_UPLOAD_TOKEN")),
 	}
 	if v := os.Getenv("STORE_SESSION_TTL_HOURS"); v != "" {
 		if h, err := strconv.Atoi(v); err == nil && h > 0 {
@@ -118,6 +119,9 @@ func newMux(s *Store) *http.ServeMux {
 
 	// 扩展管理接口（均需登录）：下架 / 审计日志 / 下载量统计 / 待审核包下载
 	mux.Handle("/api/unpublish", s.requireSession(http.HandlerFunc(s.handleUnpublish)))
+	// 发布 PR：查看 CI 检查状态、直接合并、合并后删分支
+	mux.Handle("/api/prs", s.requireSession(http.HandlerFunc(s.handlePRList)))
+	mux.Handle("/api/pr/merge", s.requireSession(http.HandlerFunc(s.handlePRMerge)))
 	mux.Handle("/api/audit", s.requireSession(http.HandlerFunc(s.handleAudit)))
 	mux.Handle("/api/stats", s.requireSession(http.HandlerFunc(s.handleStats)))
 	mux.Handle("/api/pending-download", s.requireSession(http.HandlerFunc(s.handlePendingDownload)))
@@ -134,8 +138,8 @@ func newMux(s *Store) *http.ServeMux {
 	mux.Handle("/api/ipban", s.requireSession(http.HandlerFunc(s.handleIPBanList)))
 	mux.Handle("/api/ipban/add", s.requireSession(http.HandlerFunc(s.handleIPBanAdd)))
 	mux.Handle("/api/ipban/remove", s.requireSession(http.HandlerFunc(s.handleIPBanRemove)))
-	mux.Handle("/api/owner/change", s.requireSession(http.HandlerFunc(s.handleOwnerChange))) // 修改待审核插件所有者
-	mux.Handle("/api/authors", s.requireSession(http.HandlerFunc(s.handleAuthors))) // 列出所有作者
+	mux.Handle("/api/owner/change", s.requireSession(http.HandlerFunc(s.handleOwnerChange)))   // 修改待审核插件所有者
+	mux.Handle("/api/authors", s.requireSession(http.HandlerFunc(s.handleAuthors)))            // 列出所有作者
 	mux.Handle("/api/author/modify", s.requireSession(http.HandlerFunc(s.handleAuthorModify))) // 修改已发布插件作者
 	mux.Handle("/api/author/rename", s.requireSession(http.HandlerFunc(s.handleAuthorRename))) // 批量修改作者名
 

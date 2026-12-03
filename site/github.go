@@ -8,11 +8,20 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
+	"path"
 	"strings"
 	"sync"
 	"time"
+)
+
+const (
+	// maxSourceFiles 单次发布展开的源码文件数上限，防止超大包刷爆 GitHub API 配额。
+	maxSourceFiles = 200
+	// maxSourceFileSize 单个源码文件上限；超过的跳过（多半是打包产物，无需在线浏览）。
+	maxSourceFileSize = 512 * 1024
 )
 
 // publishMu 串行化 GitHub 发布/下架对 index.json 的写操作，避免并发写丢失更新。
@@ -62,6 +71,8 @@ type indexEntry struct {
 	Homepage      string        `json:"homepage,omitempty"`
 	PackageURL    string        `json:"package_url,omitempty"`
 	MinAppVersion string        `json:"min_app_version,omitempty"`
+	// SourceURL 指向 sources/<id>/ 源码目录，供用户在线浏览插件源码。
+	SourceURL string `json:"source_url,omitempty"`
 }
 
 // ghAPI 返回 Contents API 的文件 URL。
@@ -122,25 +133,101 @@ func (s *Store) publishToStore(r *http.Request, entry *QueueEntry) error {
 		}
 	}
 
-	// 2) 读取并更新 index.json
-	if err := p.updateIndex(ctx, s.cfg.GHBranch, entry, *manifest); err != nil {
-		return fmt.Errorf("更新 index.json 失败: %w", err)
+	// 2) 组装要提交到 PR 分支的文件：插件包 + 图标 + 源码 + 更新后的 index.json。
+	files := []prFile{
+		{Path: pkgRemote, Content: zipBytes},
+	}
+	if manifest.Icon != "" && !isBuiltinIcon(manifest.Icon) {
+		if iconBytes, err := readZipEntry(zipBytes, manifest.Icon); err == nil && len(iconBytes) > 0 {
+			files = append(files, prFile{
+				Path:    fmt.Sprintf("icons/%s.png", entry.ID),
+				Content: iconBytes,
+			})
+		}
+	}
+	files = append(files, collectSourceFiles(entry.ID, zipBytes)...)
+
+	idxBytes, err := p.buildIndex(ctx, entry, *manifest)
+	if err != nil {
+		return fmt.Errorf("构造 index.json 失败: %w", err)
+	}
+	files = append(files, prFile{Path: "index.json", Content: idxBytes})
+
+	// 3) 建分支 + 开 PR（不再直接写 main；由 CI 校验、管理员在后台合并）
+	branch := prBranchName(entry.ID, entry.Version)
+	title := fmt.Sprintf("发布插件 %s v%s", entry.ID, entry.Version)
+	body := fmt.Sprintf("## 插件发布\n\n| 项 | 内容 |\n|---|---|\n| 插件 ID | `%s` |\n| 版本 | `%s` |\n| 上传者 | %s |\n| 包大小 | %d 字节 |\n\n审核后台自动创建，CI 通过后可在后台直接合并。",
+		entry.ID, entry.Version, entry.Uploader, entry.Size)
+	pr, err := p.createPullRequest(ctx, branch, title, body, files)
+	if err != nil {
+		return fmt.Errorf("创建发布 PR 失败: %w", err)
+	}
+
+	// 4) 记录 PR 信息到队列条目
+	entry.PRNumber = pr.Number
+	entry.PRURL = pr.URL
+	entry.PRBranch = pr.Branch
+	if err := s.saveEntry(entry); err != nil {
+		log.Printf("[publish] 记录 PR 信息失败 id=%s: %v", entry.ID, err)
 	}
 	return nil
 }
 
-// updateIndex 读取仓库 index.json，追加/更新该插件条目后写回（幂等）。
-func (p *publisher) updateIndex(ctx context.Context, branch string, entry *QueueEntry, m Manifest) error {
-	// 读取现有 index.json
-	existing, existingSHA, err := p.getFile(ctx, "index.json", branch)
+// collectSourceFiles 把插件包内的文本源码整理成待提交文件列表（sources/<id>/…）。
+//
+// 只收文本类文件，跳过图片等二进制（图标已单独处理），并限制单文件与文件数上限，
+// 避免超大包把 GitHub API 打爆。
+func collectSourceFiles(id string, zipBytes []byte) []prFile {
+	zr, err := zip.NewReader(bytes.NewReader(zipBytes), int64(len(zipBytes)))
 	if err != nil {
-		return err
+		return nil
+	}
+	var out []prFile
+	for _, f := range zr.File {
+		if f.FileInfo().IsDir() || !isSourceTextFile(f.Name) {
+			continue
+		}
+		if len(out) >= maxSourceFiles || f.UncompressedSize64 > maxSourceFileSize {
+			continue
+		}
+		rc, err := f.Open()
+		if err != nil {
+			continue
+		}
+		content, err := io.ReadAll(io.LimitReader(rc, maxSourceFileSize))
+		rc.Close()
+		if err != nil {
+			continue
+		}
+		out = append(out, prFile{Path: "sources/" + id + "/" + f.Name, Content: content})
+	}
+	return out
+}
+
+// isSourceTextFile 判断是否为值得在线浏览的源码/文本文件。
+func isSourceTextFile(name string) bool {
+	ext := strings.ToLower(path.Ext(name))
+	switch ext {
+	case ".js", ".mjs", ".cjs", ".ts", ".json", ".html", ".htm", ".css", ".md", ".txt",
+		".vue", ".jsx", ".tsx", ".yaml", ".yml", ".toml", ".xml", ".svg":
+		return true
+	}
+	return false
+}
+
+// updateIndex 读取仓库 index.json，追加/更新该插件条目后写回（幂等）。
+// buildIndex 读取仓库现有 index.json，把该插件条目合并进去，返回新的 JSON 字节。
+// 只构造不写入，供 PR 流程把 index.json 与其他文件一起提交。
+func (p *publisher) buildIndex(ctx context.Context, entry *QueueEntry, m Manifest) ([]byte, error) {
+	existing, _, err := p.getFile(ctx, "index.json", p.cfg.GHBranch)
+	if err != nil {
+		return nil, err
 	}
 
 	var idx indexFile
 	if len(existing) > 0 {
 		if err := json.Unmarshal(existing, &idx); err != nil {
-			return fmt.Errorf("仓库 index.json 解析失败: %w", err)
+			return nil, fmt.Errorf("仓库 index.json 解析失败: %w", err)
 		}
 	}
 	if idx.SchemaVersion == 0 {
@@ -190,6 +277,9 @@ func (p *publisher) updateIndex(ctx context.Context, branch string, entry *Queue
 	if m.Homepage != "" {
 		newEntry.Homepage = m.Homepage
 	}
+	// 源码目录直链：审核通过时会展开到 sources/<id>/，供用户在线浏览。
+	newEntry.SourceURL = fmt.Sprintf("https://github.com/%s/%s/tree/%s/sources/%s",
+		p.cfg.GHOwner, p.cfg.GHRepo, p.cfg.GHBranch, newEntry.ID)
 
 	// 幂等：同 id 同版本则更新，否则追加
 	replaced := false
@@ -206,13 +296,20 @@ func (p *publisher) updateIndex(ctx context.Context, branch string, entry *Queue
 
 	out, err := json.MarshalIndent(idx, "", "  ")
 	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// updateIndex 直接更新 main 上的 index.json（下架等需要立即生效的场景用）。
+func (p *publisher) updateIndex(ctx context.Context, branch string, entry *QueueEntry, m Manifest) error {
+	out, err := p.buildIndex(ctx, entry, m)
+	if err != nil {
 		return err
 	}
-	msg := fmt.Sprintf("更新 index.json：插件 %s v%s", newEntry.ID, newEntry.Version)
-	if err := p.putFileWithSHA(ctx, "index.json", out, msg, existingSHA, branch); err != nil {
-		return err
-	}
-	return nil
+	_, existingSHA, _ := p.getFile(ctx, "index.json", branch)
+	msg := fmt.Sprintf("更新 index.json：插件 %s v%s", entry.ID, entry.Version)
+	return p.putFileWithSHA(ctx, "index.json", out, msg, existingSHA, branch)
 }
 
 // fetchIndex 拉取仓库 index.json 并解析为 indexFile。

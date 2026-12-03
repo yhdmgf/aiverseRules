@@ -4,9 +4,14 @@ AiVerse 插件商店的**人工审核后端**，替代原先「GitHub Actions �
 
 ```
 上传插件 zip → 进入待审核队列 → 管理员在审核后台通过/拒绝
-                                   ├─ 通过 → 自动发布到商店仓库（GitHub API）→ 删除暂存包
+                                   ├─ 通过 → 创建分支 + 开 PR（含包/图标/源码/index.json）
+                                   │        → CI 校验插件包 → 管理员在后台看检查结果
+                                   │        → 点合并 → 自动删分支 → 清理暂存包
                                    └─ 拒绝 → 写拒绝原因 → 状态改 rejected
 ```
+
+**为什么走 PR 而不是直接写 main**：CI 会校验包结构、清单合法性、文件体积与路径安全，
+不通过就不允许合并；同时所有发布都留可追溯的 PR 记录。
 
 - 后端：Go 标准库 + `golang.org/x/crypto/bcrypt`（密码哈希），审核前端通过 `embed` 编译进单个二进制。
 - 术语统一用「插件」（不是「脚本」）。
@@ -31,6 +36,8 @@ plugin-store-backend/
 ├── audit.go                # 审计日志：登录/通过/拒绝/下架追加写 data/audit.log（JSON Lines）
 ├── stats.go                # 下载量统计：解析 nginx 访问日志按包聚合、按 IP 去重
 ├── notify.go               # 发布/拒绝结果通知（出站 HTTP 回调）
+├── pr.go                   # 发布 PR：建分支/提交文件/开 PR/查检查/合并/删分支
+├── admin_pr.go             # 后台 PR 管理接口：列表+检查状态、直接合并
 ├── web.go                  # embed 审核前端并静态服务 /admin
 ├── go.mod
 ├── store-backend.service   # systemd unit（部署用）
@@ -252,6 +259,8 @@ server {
 | POST | `/api/approve` | 通过并发布到商店仓库，body `{id}` |
 | POST | `/api/reject` | 拒绝并记录原因，body `{id, reason}` |
 | POST | `/api/unpublish` | 下架已发布插件（从索引移除 + 删包） |
+| GET | `/api/prs` | 列出所有发布 PR 及其 CI 检查状态 |
+| POST | `/api/pr/merge` | 合并指定插件的 PR（CI 未通过会拒绝），合并后自动删分支 |
 | GET | `/api/published` | 列出已发布插件 |
 | GET | `/api/pending-download` | 下载待审核包 |
 | GET | `/api/published-download` | 下载已发布包 |
