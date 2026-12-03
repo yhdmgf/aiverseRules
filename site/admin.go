@@ -1048,7 +1048,7 @@ func (s *Store) approveCore(r *http.Request, id, user string) error {
 		return fmt.Errorf("GitHub 发布未配置，无法发布")
 	}
 	if err := s.publishToStore(r, entry); err != nil {
-		return fmt.Errorf("发布到商店仓库失败: %w", sanitizeGHErr(err))
+		return fmt.Errorf("发布到商店仓库失败: %s", sanitizeGHErr(err))
 	}
 	if err := s.Approve(id, user); err != nil {
 		log.Printf("[警告] 标记 approved 失败: %v", err)
