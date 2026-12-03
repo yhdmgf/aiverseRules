@@ -57,25 +57,6 @@
       "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip"
     },
     {
-      "id": "aiverse.wb-gateway",
-      "name": {
-        "default": "WorkBuddy Gateway",
-        "zh-CN": "WorkBuddy 网关"
-      },
-      "description": {
-        "default": "Self-contained WorkBuddy gateway: manages accounts, talks to upstream directly, exposes OpenAI-compatible /v1 endpoints.",
-        "zh-CN": "独立运行的 WorkBuddy 网关：插件内管理账号、直连上游，对外提供 OpenAI 兼容 /v1 接口。"
-      },
-      "author": "aiverse",
-      "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.5.2",
-      "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "icon": "zap",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.wb-gateway_1.5.2.zip"
-    },
-    {
       "id": "aiverse.dafeiyu-pet",
       "name": {
         "default": "Dafeiyu Pet",
