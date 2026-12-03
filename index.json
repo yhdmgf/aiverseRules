@@ -57,25 +57,6 @@
       "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip"
     },
     {
-      "id": "aiverse.dafeiyu-pet",
-      "name": {
-        "default": "Dafeiyu Pet",
-        "zh-CN": "大肥鱼桌宠"
-      },
-      "description": {
-        "default": "Three-view transparent desktop pet: click to interact, drag to move, bubble auto-fits. Sprites from 1190fasheqi/dafeiyu-pet (MIT). Muse port by 惊寒.",
-        "zh-CN": "三视图透明桌宠：单击互动、拖拽移动、气泡随内容自适应。形象与台词来自 1190fasheqi/dafeiyu-pet（MIT）。muse 适配：惊寒。"
-      },
-      "author": "aiverse",
-      "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "2.9.1",
-      "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dafeiyu-pet.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dafeiyu-pet_2.9.1.zip"
-    },
-    {
       "id": "aiverse.env-deps",
       "name": {
         "default": "Environment Dependencies Viewer",
