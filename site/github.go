@@ -36,8 +36,9 @@ func acquirePublishLock() func() {
 // publisher 通过 GitHub Contents API 把插件包发布到商店仓库。
 // token 只从 Config（环境变量）读取，绝不写日志或返回前端。
 type publisher struct {
-	cfg    Config
-	client *http.Client
+	cfg     Config
+	client  *http.Client
+	apiBase string // 测试时可注入本地 mock；留空走真实 GitHub API
 }
 
 func newPublisher(cfg Config) *publisher {
@@ -73,10 +74,23 @@ type indexEntry struct {
 	MinAppVersion string        `json:"min_app_version,omitempty"`
 }
 
+// apiBaseURL 返回 GitHub API 根地址（测试可注入本地 mock）。
+func (p *publisher) apiBaseURL() string {
+	if p.apiBase != "" {
+		return p.apiBase
+	}
+	return "https://api.github.com"
+}
+
 // ghAPI 返回 Contents API 的文件 URL。
 func (p *publisher) ghAPI(path string) string {
-	return fmt.Sprintf("https://api.github.com/repos/%s/%s/contents/%s",
-		p.cfg.GHOwner, p.cfg.GHRepo, path)
+	return fmt.Sprintf("%s/repos/%s/%s/contents/%s",
+		p.apiBaseURL(), p.cfg.GHOwner, p.cfg.GHRepo, path)
+}
+
+// apiURL 把以 /repos/… 开头的 API 路径拼成完整 URL（Git Data / PR 等接口用）。
+func (p *publisher) apiURL(path string) string {
+	return p.apiBaseURL() + path
 }
 
 // publishToStore 把插件包与 index.json 条目发布到商店仓库（幂等）。
@@ -433,23 +447,102 @@ func readFileLimited(path string, limit int64) ([]byte, error) {
 }
 
 // unpublishFromStore 把插件从商店下架：先从 index.json 移除条目（用户可见列表立即消失），
-// 再删除 packages/<id>_<version>.zip。任一步失败返回明确错误。
-// 顺序说明：先改 index 再删包——即使删包失败，列表已不展示，不会出现“列表还在但包 404”的反向问题。
+// 再删除 packages/<id>_<version>.zip 与 sources/<id>/ 源码目录。任一步失败返回明确错误。
+// 顺序说明：先改 index 再删文件——即使删文件失败，列表已不展示，不会出现“列表还在但包 404”的反向问题。
 func (s *Store) unpublishFromStore(ctx context.Context, id, version string) error {
 	p := s.publisher
 
 	// 1) 从 index.json 移除该 id（可选限定 version）的条目
-	removed, err := p.removeFromIndex(ctx, id, version)
-	if err != nil {
+	if _, err := p.removeFromIndex(ctx, id, version); err != nil {
 		return fmt.Errorf("从 index.json 移除失败: %w", err)
 	}
-	_ = removed
 
 	// 2) 删除 packages/<id>_<version>.zip（仅当指定了 version）
 	if version != "" {
 		pkgRemote := fmt.Sprintf("packages/%s_%s.zip", id, version)
 		if err := p.deleteFile(ctx, pkgRemote); err != nil {
 			return fmt.Errorf("删除插件包失败: %w", err)
+		}
+	}
+
+	// 3) 删除 sources/<id>/ 下的全部源码文件。
+	// 源码目录按 id 命名（与版本无关），下架该 id 时一并清理，避免残留孤儿源码。
+	if err := p.deleteSourceDir(ctx, id); err != nil {
+		return fmt.Errorf("删除插件源码目录失败: %w", err)
+	}
+	return nil
+}
+
+// dirEntry 是 Contents API 列出目录时返回的单项。
+type dirEntry struct {
+	Name string `json:"name"`
+	Path string `json:"path"`
+	Type string `json:"type"` // file / dir / symlink / submodule
+	SHA  string `json:"sha"`
+}
+
+// listDirContents 列出仓库中某目录下的直接子项；目录不存在时返回空列表（幂等）。
+func (p *publisher) listDirContents(ctx context.Context, remotePath string) ([]dirEntry, error) {
+	url := p.ghAPI(remotePath) + "?ref=" + p.cfg.GHBranch
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", "Bearer "+p.cfg.GHToken)
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
+
+	resp, err := p.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, nil // 目录不存在，视为空
+	}
+	if resp.StatusCode >= 300 {
+		b, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		return nil, fmt.Errorf("GitHub 列出目录 %s 返回 %d: %s", remotePath, resp.StatusCode, string(b))
+	}
+	// 文件 GET 返回对象、目录 GET 返回数组；这里只用于目录，故按数组解析。
+	var entries []dirEntry
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 8<<20)).Decode(&entries); err != nil {
+		return nil, fmt.Errorf("解析目录 %s 失败: %w", remotePath, err)
+	}
+	return entries, nil
+}
+
+// deleteSourceDir 递归删除 sources/<id>/ 下所有文件；目录不存在视为成功（幂等）。
+// Git 没有空目录概念，删完文件后目录自然消失，无需单独删目录。
+func (p *publisher) deleteSourceDir(ctx context.Context, id string) error {
+	if !safeFilename(id) {
+		return fmt.Errorf("插件 id 非法，拒绝删除源码目录: %q", id)
+	}
+	return p.deleteDirRecursive(ctx, "sources/"+id, 0)
+}
+
+// deleteDirRecursive 递归删除目录下所有文件，带深度上限防止异常目录结构。
+func (p *publisher) deleteDirRecursive(ctx context.Context, dir string, depth int) error {
+	const maxDirDepth = 8
+	if depth > maxDirDepth {
+		return fmt.Errorf("源码目录层级过深，拒绝继续: %s", dir)
+	}
+	entries, err := p.listDirContents(ctx, dir)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		switch e.Type {
+		case "file", "symlink", "submodule":
+			if err := p.deleteFile(ctx, e.Path); err != nil {
+				return fmt.Errorf("删除源码文件 %s 失败: %w", e.Path, err)
+			}
+		case "dir":
+			if err := p.deleteDirRecursive(ctx, e.Path, depth+1); err != nil {
+				return err
+			}
+		default:
+			log.Printf("[警告] 跳过未知类型目录项 %s (type=%s)", e.Path, e.Type)
 		}
 	}
 	return nil
@@ -481,7 +574,9 @@ func (p *publisher) removeFromIndex(ctx context.Context, id, version string) (bo
 		kept = append(kept, e)
 	}
 	if !removedAny {
-		return false, fmt.Errorf("index.json 中未找到 %s%s", id, versionLabel(version))
+		// 条目已不在 index（可能是上次下架中断后的重试），跳过写 index，继续清理包与源码，保证幂等。
+		log.Printf("[信息] index.json 中未找到 %s%s，跳过条目移除并继续清理", id, versionLabel(version))
+		return false, nil
 	}
 	idx.Plugins = kept
 

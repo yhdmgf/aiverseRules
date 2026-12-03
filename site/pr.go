@@ -55,7 +55,7 @@ func (p *publisher) ghDo(ctx context.Context, method, path string, payload any) 
 		}
 		body = bytes.NewReader(b)
 	}
-	req, err := http.NewRequestWithContext(ctx, method, p.ghAPI(path), body)
+	req, err := http.NewRequestWithContext(ctx, method, p.apiURL(path), body)
 	if err != nil {
 		return nil, err
 	}
