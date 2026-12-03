@@ -48,8 +48,8 @@ func (rl *rateLimiter) BlockedUntil(key string) (ok bool, until time.Time) {
 func newAccountRateLimiter(dataDir string) *rateLimiter {
 	return newWindowedRateLimiter(
 		filepath.Join(dataDir, "accountban.json"),
-		3,             // 1 分钟内失败 3 次
-		time.Minute,   // 失败计数窗口
+		3,              // 1 分钟内失败 3 次
+		time.Minute,    // 失败计数窗口
 		30*time.Minute, // 锁定时长
 	)
 }

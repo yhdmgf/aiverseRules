@@ -141,7 +141,6 @@ func (cs *captchaStore) verify(id string, answer string) (ok bool, token string)
 	return true, tok
 }
 
-
 // normalizeAnswer 去除首尾空白，仅保留纯数字（非法输入返回空串）。
 func normalizeAnswer(s string) string {
 	start, end := 0, len(s)

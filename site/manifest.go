@@ -12,18 +12,18 @@ import (
 // Manifest 对应插件包根目录的 plugin.json。
 // 只解析商店/审核关心的字段，其余忽略。
 type Manifest struct {
-	ManifestVersion int                  `json:"manifestVersion"`
-	ID              string               `json:"id"`
-	Name            LocalizedText        `json:"name"`
-	Description     LocalizedText        `json:"description"`
-	Version         string               `json:"version"`
-	Author          string               `json:"author"`
-	License         string               `json:"license"`
-	Repository      string               `json:"repository"`
-	Tags            []string             `json:"tags,omitempty"`
-	Icon            string               `json:"icon,omitempty"`
-	Homepage        string               `json:"homepage,omitempty"`
-	Contributes     ManifestContributes  `json:"contributes"`
+	ManifestVersion int                 `json:"manifestVersion"`
+	ID              string              `json:"id"`
+	Name            LocalizedText       `json:"name"`
+	Description     LocalizedText       `json:"description"`
+	Version         string              `json:"version"`
+	Author          string              `json:"author"`
+	License         string              `json:"license"`
+	Repository      string              `json:"repository"`
+	Tags            []string            `json:"tags,omitempty"`
+	Icon            string              `json:"icon,omitempty"`
+	Homepage        string              `json:"homepage,omitempty"`
+	Contributes     ManifestContributes `json:"contributes"`
 }
 
 // LocalizedText 支持多语言文本（default + 各语言 key）。
@@ -223,22 +223,22 @@ var appLegalTags = map[string]string{
 	"integration": "integration",
 	"other":       "other",
 	// 常见推断值 → APP 合法值的映射（保留语义，落到最近的白名单桶）。
-	"command":    "other",
-	"commands":   "other",
-	"hook":       "other",
-	"hooks":      "other",
-	"rules":      "other",
-	"rule":       "other",
-	"prompt":     "other",
-	"prompts":    "other",
-	"knowledge":  "other",
-	"search":     "other",
-	"settings":   "ui",
-	"config":     "ui",
-	"page":       "ui",
-	"plugin":     "other",
-	"utility":    "tool",
-	"extension":  "integration",
+	"command":   "other",
+	"commands":  "other",
+	"hook":      "other",
+	"hooks":     "other",
+	"rules":     "other",
+	"rule":      "other",
+	"prompt":    "other",
+	"prompts":   "other",
+	"knowledge": "other",
+	"search":    "other",
+	"settings":  "ui",
+	"config":    "ui",
+	"page":      "ui",
+	"plugin":    "other",
+	"utility":   "tool",
+	"extension": "integration",
 }
 
 // normalizeTags 把 tags 规范化到 APP 白名单内：小写去空白、按 appLegalTags 映射、

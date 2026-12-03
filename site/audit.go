@@ -14,24 +14,24 @@ import (
 
 // 审计事件类型常量。
 const (
-	auditEventLogin           = "login"          // 登录成功
-	auditEventLoginFailed     = "login_failed"   // 登录失败（凭据/动态码/人机验证）
-	auditEventApprove         = "approve"        // 审核通过并发布
-	auditEventReject          = "reject"         // 审核拒绝
-	auditEventUnpublish       = "unpublish"      // 下架
-	auditEventUpload          = "upload"         // 正式上传插件包
-	auditEventUploadDryRun    = "upload_dryrun"  // 上传预检 dry-run
-	auditEventPendingDownload    = "pending_download"    // 下载待审核包
-	auditEventPublishedDownload  = "published_download"   // 下载已发布包
-	auditEventLogout          = "logout"         // 注销
-	auditEventLoginLocked      = "login_locked"   // 登录时 IP/账号处于锁定期被拒
-	auditEventInspect          = "inspect"           // 预览待审核包内容（文件树/单文件）
-	auditEventInspectEdit      = "inspect_edit"      // 修改待审核包内文件并重新打包
-	auditEventBatchApprove     = "batch_approve"     // 批量审核通过并发布
-	auditEventBatchReject      = "batch_reject"      // 批量拒绝
-	auditEventIPBanAdd         = "ipban_add"         // 手动封禁 IP
-	auditEventIPBanRemove      = "ipban_remove"      // 手动解封 IP
-	auditEventOwnerChange      = "owner_change"      // 管理员修改待审核插件的所有者
+	auditEventLogin             = "login"              // 登录成功
+	auditEventLoginFailed       = "login_failed"       // 登录失败（凭据/动态码/人机验证）
+	auditEventApprove           = "approve"            // 审核通过并发布
+	auditEventReject            = "reject"             // 审核拒绝
+	auditEventUnpublish         = "unpublish"          // 下架
+	auditEventUpload            = "upload"             // 正式上传插件包
+	auditEventUploadDryRun      = "upload_dryrun"      // 上传预检 dry-run
+	auditEventPendingDownload   = "pending_download"   // 下载待审核包
+	auditEventPublishedDownload = "published_download" // 下载已发布包
+	auditEventLogout            = "logout"             // 注销
+	auditEventLoginLocked       = "login_locked"       // 登录时 IP/账号处于锁定期被拒
+	auditEventInspect           = "inspect"            // 预览待审核包内容（文件树/单文件）
+	auditEventInspectEdit       = "inspect_edit"       // 修改待审核包内文件并重新打包
+	auditEventBatchApprove      = "batch_approve"      // 批量审核通过并发布
+	auditEventBatchReject       = "batch_reject"       // 批量拒绝
+	auditEventIPBanAdd          = "ipban_add"          // 手动封禁 IP
+	auditEventIPBanRemove       = "ipban_remove"       // 手动解封 IP
+	auditEventOwnerChange       = "owner_change"       // 管理员修改待审核插件的所有者
 )
 
 // auditEvent 是审计日志中的一条记录（JSON Lines，落盘 data/audit.log）。
