@@ -71,8 +71,6 @@ type indexEntry struct {
 	Homepage      string        `json:"homepage,omitempty"`
 	PackageURL    string        `json:"package_url,omitempty"`
 	MinAppVersion string        `json:"min_app_version,omitempty"`
-	// SourceURL 指向 sources/<id>/ 源码目录，供用户在线浏览插件源码。
-	SourceURL string `json:"source_url,omitempty"`
 }
 
 // ghAPI 返回 Contents API 的文件 URL。
@@ -277,9 +275,6 @@ func (p *publisher) buildIndex(ctx context.Context, entry *QueueEntry, m Manifes
 	if m.Homepage != "" {
 		newEntry.Homepage = m.Homepage
 	}
-	// 源码目录直链：审核通过时会展开到 sources/<id>/，供用户在线浏览。
-	newEntry.SourceURL = fmt.Sprintf("https://github.com/%s/%s/tree/%s/sources/%s",
-		p.cfg.GHOwner, p.cfg.GHRepo, p.cfg.GHBranch, newEntry.ID)
 
 	// 幂等：同 id 同版本则更新，否则追加
 	replaced := false

@@ -36,7 +36,7 @@ aiverserules/
 https://github.com/yhdmgf/aiverseRules/tree/main/sources/<插件id>
 ```
 
-`index.json` 中每个条目的 `source_url` 字段指向对应源码目录。
+源码目录与插件 id 同名，路径规则固定，直接在仓库里按目录浏览即可。
 
 ## 贡献插件
 

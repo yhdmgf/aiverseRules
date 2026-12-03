@@ -1,0 +1,7 @@
+{
+  "type": "object",
+  "properties": {
+    "force": { "type": "boolean", "description": "即使今天已记录签到也再请求一次" },
+    "ids": { "type": "array", "items": { "type": "string" }, "description": "只签指定账号 id，缺省签全部" }
+  }
+}

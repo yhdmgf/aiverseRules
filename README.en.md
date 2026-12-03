@@ -36,7 +36,7 @@ When a plugin is approved, its source is unpacked into `sources/<plugin-id>/`, s
 https://github.com/yhdmgf/aiverseRules/tree/main/sources/<plugin-id>
 ```
 
-Each entry in `index.json` carries a `source_url` field pointing at the matching source directory.
+Source directories are named after the plugin id, so the path is predictable — just browse the folder in the repository.
 
 ## Contributing a plugin
 

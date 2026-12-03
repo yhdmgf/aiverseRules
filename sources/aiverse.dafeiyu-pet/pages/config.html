@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大肥鱼设置</title>
+<link rel="stylesheet" href="/__aicode/theme.css">
+<link rel="stylesheet" href="/__aicode/ui.css">
+<script src="/__aicode/vue.global.prod.js"></script>
+<script src="/__aicode/aicode-ui-vue.js"></script>
+<script src="/__aicode/aicode.js"></script>
+<style>
+  /* 强制深色 + 白字：宿主主题变量在部分版本下取不到，会退化成黑色文字，
+     在深色页面上看不见。这里把前景色写死为白色系，不依赖主题变量。 */
+  :root {
+    --line: rgba(255, 255, 255, .22);
+    --dim: rgba(255, 255, 255, .66);
+    --accent: #7ab8ff;
+    --warn: #ff8a80;
+    --fg: #ffffff;
+    --bg: #12161f;
+    --surface: rgba(255, 255, 255, .05);
+    color-scheme: dark;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  body {
+    margin: 0; padding: 14px 14px 30px;
+    color: var(--fg);
+    font-family: -apple-system, "Noto Sans CJK SC", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-text-fill-color: var(--fg);
+  }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row.wrap { flex-wrap: wrap; }
+  .muted { font-size: 12px; color: var(--dim); -webkit-text-fill-color: var(--dim); }
+  .card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    margin-bottom: 12px; background: var(--surface); color: var(--fg);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--fg); }
+  input, select {
+    width: 100%; padding: 9px 10px; border-radius: 9px; font-size: 13px;
+    border: 1px solid var(--line); background: rgba(0, 0, 0, .28);
+    color: var(--fg); -webkit-text-fill-color: var(--fg);
+    font-family: inherit;
+  }
+  input::placeholder { color: rgba(255, 255, 255, .4); -webkit-text-fill-color: rgba(255, 255, 255, .4); }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  select option { background: #1a1f2b; color: #ffffff; }
+  button {
+    padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .08); color: var(--fg);
+    -webkit-text-fill-color: var(--fg);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+  }
+  button:active { background: rgba(255, 255, 255, .2); }
+  button.primary { border-color: var(--accent); color: var(--accent); -webkit-text-fill-color: var(--accent); }
+  button:disabled { opacity: .45; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--dim); -webkit-text-fill-color: var(--dim); margin-bottom: 4px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px;
+          border: 1px solid currentColor; font-size: 11px; }
+  .ok { color: var(--accent); }
+  .bad { color: var(--warn); }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px;
+        margin: 8px 0 0; color: var(--fg); -webkit-text-fill-color: var(--fg); opacity: .85; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 4px; border-radius: 2px; border: none;
+    background: rgba(255,255,255,.26); outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #7ab8ff; box-shadow: 0 1px 4px rgba(0,0,0,.5);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%; background: #7ab8ff; border: none;
+  }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); -webkit-text-fill-color: var(--accent); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  /* 自启开关：自己画，不依赖宿主组件库的 props 约定 */
+  .switch {
+    position: relative; flex: 0 0 auto; width: 48px; height: 28px; padding: 0;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .14);
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .switch .knob {
+    position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+    border-radius: 50%; background: rgba(255, 255, 255, .72);
+    transition: transform .18s ease, background .18s ease;
+  }
+  .switch.on { background: rgba(122, 184, 255, .32); border-color: var(--accent); }
+  .switch.on .knob { transform: translateX(20px); background: var(--accent); }
+  .switch:disabled { opacity: .5; }
+  .card-title { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <b style="font-size:15px">大肥鱼桌宠</b>
+    <span class="pill" :class="connected ? 'ok' : 'bad'">{{ connected ? '已连接' : '未连接' }}</span>
+  </div>
+  <div class="muted" style="margin:-8px 0 12px">muse 适配：惊寒 · 形象：1190fasheqi</div>
+
+  <div class="card">
+    <h3>显示桌宠</h3>
+    <div class="muted">宿主托管浮层，需要先在「插件管理」里授予悬浮窗权限。</div>
+    <div class="actions">
+      <button class="primary" :disabled="busy" @click="showPet">显示桌宠</button>
+      <button :disabled="busy || !running" @click="hidePet">关闭桌宠</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>自启</h3>
+    <div class="row" style="justify-content:space-between;gap:12px;align-items:flex-start">
+      <div style="flex:1 1 auto">
+        <div class="card-title">进入 App 自动显示桌宠</div>
+        <div class="muted">开启后每次打开 App，大肥鱼会自己出来；手动关掉后本次不会再弹。</div>
+      </div>
+      <button class="switch" :class="{ on: form.autoShow }" role="switch"
+              :aria-checked="form.autoShow ? 'true' : 'false'"
+              :aria-label="form.autoShow ? '关闭自启' : '开启自启'"
+              :disabled="savingAuto" @click="toggleAutoShow">
+        <span class="knob"></span>
+      </button>
+    </div>
+    <div class="muted" style="margin-top:8px">
+      状态：<b :class="running ? 'ok' : 'bad'">{{ running ? '桌宠已显示' : '桌宠未显示' }}</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>桌宠大小</h3>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <span class="muted">拖动滑块实时预览</span>
+      <b id="sizeLabel">{{ sizeLabel }}</b>
+    </div>
+    <input type="range" min="20" max="220" step="1" v-model.number="form.petWidth"
+           @input="onSizeInput" style="padding:0;border:none;background:transparent;">
+    <div class="actions">
+      <button @click="setSize('tiny')" :aria-pressed="form.sizeLevel==='tiny'">极小</button>
+      <button @click="setSize('small')" :aria-pressed="form.sizeLevel==='small'">小</button>
+      <button @click="setSize('medium')" :aria-pressed="form.sizeLevel==='medium'">中</button>
+      <button @click="setSize('large')" :aria-pressed="form.sizeLevel==='large'">大</button>
+      <button @click="setSize('huge')" :aria-pressed="form.sizeLevel==='huge'">超大</button>
+    </div>
+  </div>
+
+  <pre v-if="output">{{ output }}</pre>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var { createApp } = Vue;
+
+  function bridge() {
+    return (typeof window !== 'undefined' && window.aicode) ? window.aicode : null;
+  }
+
+  function invoke(handler, args) {
+    var b = bridge();
+    if (!b) return Promise.reject(new Error('页面桥未加载'));
+    return b.invoke(handler, args || {});
+  }
+
+  function errText(e) {
+    if (!e) return '未知错误';
+    return (e.code ? '[' + e.code + '] ' : '') + (e.message || String(e));
+  }
+
+  createApp({
+    data: function () {
+      return {
+        connected: false,
+        busy: false,
+        savingAuto: false,
+        testing: false,
+        running: false,
+        overlayId: null,
+        output: '',
+        form: {
+          petWidth: 60,
+          sizeLevel: 'medium',
+          autoShow: false
+        }
+      };
+    },
+
+    computed: {
+      sizeLabel: function () {
+        var w = Number(this.form.petWidth) || 60;
+        var name = w <= 40 ? '极小' : (w <= 85 ? '小' : (w <= 135 ? '中' : (w <= 185 ? '大' : '超大')));
+        return name + ' · ' + w + 'px';
+      }
+    },
+
+    mounted: function () {
+      var self = this;
+      if (!bridge()) {
+        this.output = '页面桥未加载：检查 <script src="/__aicode/aicode.js"> 是否存在。';
+        return;
+      }
+      this.connected = true;
+      this.loadConfig();
+      this.refreshOverlayState();
+      // 页面每次可见时刷新一次配置
+      try {
+        aicode.events.on(function (ev) {
+          if (ev && ev.name === 'ui.lifecycle' && ev.payload && ev.payload.visible) {
+            self.loadConfig();
+          }
+        });
+      } catch (e) {}
+    },
+
+    methods: {
+      refreshOverlayState: function () {
+        var self = this;
+        return invoke('overlay.status', {}).then(function (res) {
+          if (res && res.visible) {
+            self.overlayId = res.overlayId || null;
+            self.running = true;
+          } else {
+            self.overlayId = null;
+            self.running = false;
+          }
+        }).catch(function () { /* runtime 没这个 handler 时忽略 */ });
+      },
+
+      loadConfig: function () {
+        var self = this;
+        return invoke('ui.config.get').then(function (res) {
+          var cfg = (res && res.config) || {};
+          if (cfg.petWidth !== undefined && cfg.petWidth !== null) self.form.petWidth = cfg.petWidth;
+          if (cfg.sizeLevel) self.form.sizeLevel = cfg.sizeLevel;
+          if (cfg.autoShow !== undefined) self.form.autoShow = !!cfg.autoShow;
+        }).catch(function (e) {
+          self.output = '读配置失败：' + errText(e);
+        });
+      },
+
+      toggleAutoShow: function () {
+        var self = this;
+        if (this.savingAuto) return;
+        var next = !this.form.autoShow;
+        this.form.autoShow = next;
+        this.savingAuto = true;
+
+        return invoke('ui.config.set', { patch: { autoShow: next } }).then(function () {
+          self.output = next
+            ? '已开启自启：下次进 App 自动显示桌宠'
+            : '已关闭自启：不再自动显示';
+          if (next) {
+            // runtime 会把桌宠放出来，过一会儿回读真实状态
+            setTimeout(function () { self.refreshOverlayState(); }, 1800);
+          }
+        }).catch(function (e) {
+          self.form.autoShow = !next;
+          self.output = '保存失败：' + errText(e);
+        }).then(function () { self.savingAuto = false; });
+      },
+
+      onSizeInput: function () {
+        var self = this;
+        var w = Number(this.form.petWidth) || 132;
+        this.form.sizeLevel = w <= 40 ? 'tiny' : (w <= 85 ? 'small' : (w <= 135 ? 'medium' : (w <= 185 ? 'large' : 'huge')));
+        clearTimeout(this._sizeTimer);
+        this._sizeTimer = setTimeout(function () {
+          invoke('tools.size', { width: w }).then(function () {
+            self.output = '大小：' + w + 'px';
+          }).catch(function (e) {
+            self.output = '调整失败：' + errText(e);
+          });
+        }, 220);
+      },
+
+      setSize: function (level) {
+        var self = this;
+        return invoke('tools.size', { level: level }).then(function (res) {
+          if (res && res.width) self.form.petWidth = res.width;
+          if (res && res.size) self.form.sizeLevel = res.size;
+          self.output = '大小：' + level + '（' + (res && res.width) + 'px）';
+        }).catch(function (e) {
+          self.output = '调整失败：' + errText(e);
+        });
+      },
+
+
+
+
+
+
+
+      showPet: function () {
+        var self = this;
+        if (!bridge() || !aicode.overlay) { self.output = '浮层接口不可用'; return; }
+        this.busy = true;
+
+        // 用已保存的尺寸创建，不能用默认值 —— 否则每次点「显示桌宠」都把大小重置。
+        var w = Math.max(20, Math.min(220, Number(this.form.petWidth) || 60));
+        var h = Math.round(w * 238 / 178) + 56;
+
+        return aicode.overlay.create({ surface: 'pet', width: w, height: h }).then(function (info) {
+          var id = info && (info.overlayId || info.id);
+          self.overlayId = id || null;
+          self.running = !!self.overlayId;
+          self.output = self.running
+            ? '桌宠已显示（overlayId=' + self.overlayId + '）。'
+            : '创建返回里没有 overlayId：' + JSON.stringify(info);
+          // 同步给 runtime，页面隐藏后也能记住
+          invoke('overlay.created', { overlayId: self.overlayId }).catch(function () {});
+        }).catch(function (e) {
+          self.output = '显示失败：' + errText(e);
+        }).then(function () { self.busy = false; });
+      },
+
+      hidePet: function () {
+        var self = this;
+        if (!bridge() || !aicode.overlay) { self.output = '浮层接口不可用'; return; }
+        this.busy = true;
+        // close 必须带 overlayId；没有就退回「按 surface 关闭」
+        var attempt;
+        if (this.overlayId) {
+          attempt = aicode.overlay.close(this.overlayId);
+        } else if (aicode.overlay.close.length === 0) {
+          attempt = aicode.overlay.close();
+        } else {
+          attempt = aicode.overlay.close({ surface: 'pet' });
+        }
+        return Promise.resolve(attempt).then(function () {
+          self.running = false;
+          self.overlayId = null;
+          self.output = '桌宠已关闭。';
+          invoke('overlay.closed', {}).catch(function () {});
+        }).catch(function (e) {
+          // OVERLAY_NOT_FOUND 视为已关闭，不算失败
+          var code = (e && e.code) || '';
+          if (/OVERLAY_NOT_FOUND/.test(code) || /not found/i.test(String(e && e.message))) {
+            self.running = false;
+            self.overlayId = null;
+            self.output = '桌宠已经是关闭状态。';
+            return;
+          }
+          self.output = '关闭失败：' + errText(e);
+        }).then(function () { self.busy = false; });
+      }
+    }
+  }).use(AicodeUI).mount('#app');
+})();
+</script>
+</body>
+</html>
