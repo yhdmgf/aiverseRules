@@ -254,15 +254,15 @@
       },
       "author": "wxichen",
       "repository": "https://github.com/wxichen/aicode-plugins",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "license": "MIT",
       "tags": [
         "ui",
         "other"
       ],
-      "lastUpdate": 0,
+      "lastUpdate": 1796376809739,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.dsh-pet.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.dsh-pet_1.0.1.zip"
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.dsh-pet_1.1.0.zip"
     }
   ]
 }
