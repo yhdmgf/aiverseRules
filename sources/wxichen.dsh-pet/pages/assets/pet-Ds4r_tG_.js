@@ -1,4 +1,4 @@
-import { d as defineComponent, a as ref, D as DEFAULT_SETTINGS, M as MOOD_DEFAULT, z as shallowRef, c as computed, o as onMounted, A as onBeforeUnmount, b as openBlock, e as createElementBlock, x as normalizeClass, f as createElementVNode, t as toDisplayString, m as createCommentVNode, n as normalizeSettings, B as AREA_MIN, y as createApp } from "./settings-uv11G3DP.js";
+import { d as defineComponent, p as ref, D as DEFAULT_SETTINGS, M as MOOD_DEFAULT, y as shallowRef, f as computed, s as onMounted, z as onBeforeUnmount, o as openBlock, c as createElementBlock, m as normalizeClass, a as createElementVNode, t as toDisplayString, e as createCommentVNode, q as normalizeSettings, x as createApp } from "./settings-jyl04BlY.js";
 const BODY_RATIO = 0.92;
 const BOTTOM_GAP_DP = 32;
 const CATALOG_CANVAS = [640, 360];
@@ -102,6 +102,52 @@ function computeGeometry(options) {
     bodyHeight,
     scale: bodyHeight / 272
   };
+}
+function maxActionSize(items, options) {
+  const size = Math.max(32, Math.round(options.size));
+  const pct = Math.max(0, Math.min(100, options.areaPercent));
+  const ratio = pct / 100;
+  const inset = options.areaInset;
+  let maxW = 0;
+  let maxH = 0;
+  let baseW = 0;
+  let baseH = 0;
+  for (const entry of items) {
+    const charH = entry.char[2] > 8 ? entry.char[2] : 272;
+    const sc = size / charH;
+    const box = entry.box;
+    const bodyW = charH * sc * 0.62;
+    baseW = Math.max(baseW, bodyW);
+    baseH = Math.max(baseH, size);
+    const dw = box[2] * sc;
+    const shift = (box[0] + box[2] / 2 - entry.char[0]) * sc;
+    maxW = Math.max(maxW, dw + Math.abs(shift) * 2);
+    const footOffset = (entry.char[1] - box[1]) * sc;
+    const dh = box[3] * sc;
+    maxH = Math.max(maxH, Math.max(footOffset + BOTTOM_GAP_DP, dh + BOTTOM_GAP_DP));
+  }
+  if (maxW === 0) {
+    const fallback = computeGeometry({ size });
+    maxW = fallback.width;
+    maxH = fallback.height;
+  }
+  baseW = Math.max(baseW, 40) + 4;
+  baseH = Math.max(baseH, 40) + 4;
+  let w;
+  let h;
+  if (options.areaFineTune) {
+    const bodyW = Math.max(32, size * 0.62);
+    const insetL = Math.max(0, inset.left);
+    const insetR = Math.max(0, inset.right);
+    const insetT = Math.max(0, inset.top);
+    const insetB = Math.max(0, inset.bottom);
+    w = Math.round(bodyW * 1.4 + insetL + insetR);
+    h = Math.round(size + insetT + insetB);
+  } else {
+    w = Math.round(baseW + (Math.ceil(maxW) + 16 - baseW) * ratio);
+    h = Math.round(baseH + (Math.ceil(maxH) + 16 - baseH) * ratio);
+  }
+  return { width: Math.max(48, w), height: Math.max(48, h) };
 }
 const WORK_PHASES = ["thinking", "working", "result", "waiting"];
 const ONESHOT_PHASES = ["click", "success", "error", "turn", "sleepExit", "speak"];
@@ -663,66 +709,52 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
         layoutPending = true;
         return;
       }
-      const base = maxActionSize(settings.value.pet.size);
-      const targetW = base.width;
-      const targetH = base.height;
-      if (targetW === windowWidth.value && targetH === windowHeight.value) return;
-      windowWidth.value = targetW;
-      windowHeight.value = targetH;
-      void aicode.overlay.resize(targetW, targetH).then(() => {
-        window.setTimeout(mountCanvas, 60);
-      }).catch(() => {
-      });
+      const base = maxActionSize$1(settings.value.pet.size);
+      reportDiag("layout 触发 | want=" + base.width + "x" + base.height);
+      void applyWindowSize(base.width, base.height);
     }
-    let maxSizeCache = null;
-    function maxActionSize(size) {
-      const pctNow = Math.max(AREA_MIN, Math.min(100, settings.value.pet.areaPercent));
-      const fineNow = settings.value.pet.areaFineTune;
-      const insetNow = settings.value.pet.areaInset;
-      const insetKey = `${insetNow.top},${insetNow.bottom},${insetNow.left},${insetNow.right}`;
-      if (maxSizeCache && maxSizeCache.size === size && maxSizeCache.pct === pctNow && maxSizeCache.fine === fineNow && maxSizeCache.inset === insetKey) {
-        return { width: maxSizeCache.width, height: maxSizeCache.height };
+    async function applyWindowSize(targetW, targetH) {
+      const applied = await resizeTo(targetW, targetH);
+      if (applied.width === targetW && applied.height === targetH) {
+        windowWidth.value = targetW;
+        windowHeight.value = targetH;
+        window.setTimeout(mountCanvas, 60);
+        return;
       }
-      const ratio = pctNow / 100;
-      let maxW = 0;
-      let maxH = 0;
-      let baseW = 0;
-      let baseH = 0;
-      for (const entry of items.value) {
-        const charH = entry.char[2] > 8 ? entry.char[2] : 272;
-        const sc = size / charH;
-        const box = entry.box;
-        const bodyW = charH * sc * 0.62;
-        baseW = Math.max(baseW, bodyW);
-        baseH = Math.max(baseH, size);
-        const dw = box[2] * sc;
-        const shift = (box[0] + box[2] / 2 - entry.char[0]) * sc;
-        maxW = Math.max(maxW, dw + Math.abs(shift) * 2);
-        const footOffset = (entry.char[1] - box[1]) * sc;
-        const dh = box[3] * sc;
-        maxH = Math.max(maxH, Math.max(footOffset + BOTTOM_GAP_DP, dh + BOTTOM_GAP_DP));
+      const retry = await resizeTo(targetW, targetH);
+      windowWidth.value = retry.width;
+      windowHeight.value = retry.height;
+      window.setTimeout(mountCanvas, 60);
+      reportDiag("窗口已调整");
+    }
+    async function resizeTo(targetW, targetH) {
+      const bridge = aicode == null ? void 0 : aicode.overlay;
+      reportDiag(
+        "resize 前 | hasResize=" + (typeof (bridge == null ? void 0 : bridge.resize) === "function") + " want=" + targetW + "x" + targetH
+      );
+      try {
+        const ret = await aicode.overlay.resize(targetW, targetH);
+        reportDiag("resize 返回 | " + JSON.stringify(ret != null ? ret : null));
+      } catch (error) {
+        reportDiag("resize 抛错：" + (error instanceof Error ? error.message : String(error)));
       }
-      if (maxW === 0) {
-        const fallback = computeGeometry({ size });
-        maxW = fallback.width;
-        maxH = fallback.height;
+      try {
+        const self = await aicode.overlay.self();
+        const width = typeof self.width === "number" && self.width > 0 ? self.width : targetW;
+        const height = typeof self.height === "number" && self.height > 0 ? self.height : targetH;
+        return { width, height };
+      } catch (e) {
+        return { width: targetW, height: targetH };
       }
-      baseW = Math.max(baseW, 40) + 4;
-      baseH = Math.max(baseH, 40) + 4;
-      let w;
-      let h;
-      if (fineNow) {
-        const bodyW = Math.max(24, size * 0.62);
-        w = Math.max(48, Math.round(bodyW + insetNow.left + insetNow.right));
-        h = Math.max(48, Math.round(size + insetNow.top + insetNow.bottom));
-      } else {
-        w = Math.round(baseW + (Math.ceil(maxW) + 16 - baseW) * ratio);
-        h = Math.round(baseH + (Math.ceil(maxH) + 16 - baseH) * ratio);
-      }
-      w = Math.max(48, w);
-      h = Math.max(48, h);
-      maxSizeCache = { size, width: w, height: h, pct: pctNow, fine: fineNow, inset: insetKey };
-      return { width: w, height: h };
+    }
+    function maxActionSize$1(size) {
+      const pet = settings.value.pet;
+      return maxActionSize(items.value, {
+        size,
+        areaPercent: pet.areaPercent,
+        areaFineTune: pet.areaFineTune,
+        areaInset: pet.areaInset
+      });
     }
     function mountCanvas() {
       const canvas = canvasEl.value;
@@ -747,6 +779,23 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       void aicode.overlay.setDragRegion({ left: 0, top: 0, width: cssW, height: cssH }).catch(() => {
       });
     }
+    function fitBodyToCanvas(entry, canvasW, canvasH, sizeDp, dpr, gapPx) {
+      const want = Math.round(sizeDp * dpr);
+      if (!entry || entry.char[2] <= 8) return want;
+      const fits = (body) => {
+        const r = paintRect(entry, canvasW, canvasH, body, gapPx);
+        return r.dx >= -1 && r.dy >= -1 && r.dx + r.dw <= canvasW + 1 && r.dy + r.dh <= canvasH + 1;
+      };
+      if (fits(want)) return want;
+      let lo = 8;
+      let hi = want;
+      for (let i = 0; i < 12 && hi - lo > 1; i += 1) {
+        const mid = Math.round((lo + hi) / 2);
+        if (fits(mid)) lo = mid;
+        else hi = mid;
+      }
+      return Math.max(8, lo);
+    }
     function paint(now) {
       var _a, _b, _c, _d, _e, _f;
       const canvas = canvasEl.value;
@@ -762,10 +811,17 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       context.clearRect(0, 0, canvas.width, canvas.height);
       const entry = (_e = findEntry(items.value, (_d = (_c = engine.value) == null ? void 0 : _c.currentName) != null ? _d : "")) != null ? _e : null;
       const dpr = canvas.clientHeight > 0 ? canvas.height / canvas.clientHeight : 1;
-      const bodyPx = Math.round(settings.value.pet.size * dpr);
       const areaRatio = Math.max(0, Math.min(100, settings.value.pet.areaPercent)) / 100;
       const fine = settings.value.pet.areaFineTune;
       const gapPx = fine ? Math.max(0, settings.value.pet.areaInset.bottom) * dpr : BOTTOM_GAP_DP * dpr * areaRatio;
+      const bodyPx = fitBodyToCanvas(
+        entry,
+        canvas.width,
+        canvas.height,
+        settings.value.pet.size,
+        dpr,
+        gapPx
+      );
       const rect = paintRect(entry, canvas.width, canvas.height, bodyPx, gapPx);
       if (fine) {
         const inset = settings.value.pet.areaInset;
@@ -1008,8 +1064,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
         const self = await aicode.overlay.self();
         if (typeof self.x === "number") originX.value = self.x;
         if (typeof self.y === "number") originY.value = self.y;
-        if (typeof self.width === "number" && self.width > 0) windowWidth.value = self.width;
-        if (typeof self.height === "number" && self.height > 0) windowHeight.value = self.height;
       } catch (e) {
       }
     }
@@ -1074,10 +1128,10 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     }
     function applySettings(raw) {
       settings.value = normalizeSettings(raw);
-      maxSizeCache = null;
       void aicode.overlay.setVisibilityPolicy(settings.value.pet.alwaysOnTop ? "always" : "foreground").catch(() => {
       });
       layout();
+      reportDiag("设置已应用");
     }
     function applyState(raw) {
       var _a;
@@ -1111,6 +1165,10 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       const message = parse(raw);
       const type = typeof message.type === "string" ? message.type : "";
       switch (type) {
+        case "pet.ping":
+          void aicode.overlay.postMessage({ type: "pet.pong" }).catch(() => {
+          });
+          break;
         case "pet.settings":
           applySettings(message.settings);
           break;
@@ -1166,6 +1224,14 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
           break;
         case "appState":
           (_b = engine.value) == null ? void 0 : _b.setSuspended(message.foreground !== true);
+          break;
+        case "resize":
+          if (typeof message.width === "number" && typeof message.height === "number") {
+            windowWidth.value = message.width;
+            windowHeight.value = message.height;
+            window.setTimeout(mountCanvas, 30);
+            reportDiag("收到 resize 消息");
+          }
           break;
       }
     }
@@ -1259,6 +1325,46 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       window.addEventListener("resize", mountCanvas);
       void aicode.overlay.postMessage({ type: "pet.ready" }).catch(() => {
       });
+      reportDiag("boot 完成");
+      void pullSettings();
+    }
+    let pulledSignature = "";
+    function reportDiag(tag) {
+      var _a, _b, _c, _d;
+      const canvas = canvasEl.value;
+      void aicode.overlay.postMessage({
+        type: "pet.diag",
+        tag,
+        size: settings.value.pet.size,
+        areaPercent: settings.value.pet.areaPercent,
+        fine: settings.value.pet.areaFineTune,
+        targetW: windowWidth.value,
+        targetH: windowHeight.value,
+        canvasW: (_a = canvas == null ? void 0 : canvas.width) != null ? _a : 0,
+        canvasH: (_b = canvas == null ? void 0 : canvas.height) != null ? _b : 0,
+        cssW: (_c = canvas == null ? void 0 : canvas.clientWidth) != null ? _c : 0,
+        cssH: (_d = canvas == null ? void 0 : canvas.clientHeight) != null ? _d : 0,
+        deviceDpr: window.devicePixelRatio || 1
+      }).catch(() => {
+      });
+    }
+    async function pullSettings() {
+      for (let attempt = 0; attempt < 20; attempt += 1) {
+        try {
+          const result = await aicode.invoke("ui.settings.get");
+          if ((result == null ? void 0 : result.ready) === true && result.settings) {
+            const signature = JSON.stringify(result.settings);
+            if (signature !== pulledSignature) {
+              pulledSignature = signature;
+              applySettings(result.settings);
+              return;
+            }
+            return;
+          }
+        } catch (e) {
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 200 + attempt * 100));
+      }
     }
     onMounted(() => {
       offMessage = aicode.overlay.onMessage(onMessage);

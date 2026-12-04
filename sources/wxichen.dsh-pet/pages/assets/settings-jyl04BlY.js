@@ -98,7 +98,7 @@ Vue.getCurrentScope;
 Vue.getCurrentWatcher;
 Vue.getTransitionRawChildren;
 Vue.guardReactiveProps;
-const h = Vue.h;
+Vue.h;
 Vue.handleError;
 Vue.hasInjectionContext;
 Vue.hydrate;
@@ -113,7 +113,7 @@ Vue.isMemoSame;
 Vue.isProxy;
 Vue.isReactive;
 Vue.isReadonly;
-Vue.isRef;
+const isRef = Vue.isRef;
 Vue.isRuntimeOnly;
 Vue.isShallow;
 Vue.isVNode;
@@ -153,8 +153,8 @@ const ref = Vue.ref;
 Vue.registerRuntimeCompiler;
 Vue.render;
 const renderList = Vue.renderList;
-Vue.renderSlot;
-const resolveComponent = Vue.resolveComponent;
+const renderSlot = Vue.renderSlot;
+Vue.resolveComponent;
 Vue.resolveDirective;
 Vue.resolveDynamicComponent;
 Vue.resolveFilter;
@@ -202,7 +202,7 @@ Vue.watchEffect;
 Vue.watchPostEffect;
 Vue.watchSyncEffect;
 Vue.withAsyncContext;
-const withCtx = Vue.withCtx;
+Vue.withCtx;
 Vue.withDefaults;
 const withDirectives = Vue.withDirectives;
 Vue.withKeys;
@@ -267,7 +267,8 @@ const DEFAULT_SETTINGS = {
   notifyOnToolError: true,
   assetSource: {
     provider: "auto",
-    baseUrl: ""
+    baseUrl: "",
+    mirror: true
   }
 };
 function isRecord(value) {
@@ -383,42 +384,42 @@ function normalizeSettings(raw) {
     notifyOnToolError: readBoolean(input.notifyOnToolError, DEFAULT_SETTINGS.notifyOnToolError),
     assetSource: {
       provider: assetRaw.provider === "custom" ? "custom" : "auto",
-      baseUrl: typeof assetRaw.baseUrl === "string" ? assetRaw.baseUrl.trim() : ""
+      baseUrl: typeof assetRaw.baseUrl === "string" ? assetRaw.baseUrl.trim() : "",
+      // 缺省开启：这是体感差异最大的一项，用户可手动关掉。
+      mirror: readBoolean(assetRaw.mirror, true)
     }
   };
 }
 export {
-  onBeforeUnmount as A,
-  AREA_MIN as B,
   DEFAULT_SETTINGS as D,
   Fragment as F,
   INSET_MAX as I,
   MOOD_DEFAULT as M,
   SIZE_MAX as S,
-  ref as a,
-  openBlock as b,
-  computed as c,
+  createElementVNode as a,
+  createTextVNode as b,
+  createElementBlock as c,
   defineComponent as d,
-  createElementBlock as e,
-  createElementVNode as f,
+  createCommentVNode as e,
+  computed as f,
   createVNode as g,
-  h,
-  withDirectives as i,
-  SIZE_MIN as j,
-  renderList as k,
-  INSET_MIN as l,
-  createCommentVNode as m,
-  normalizeSettings as n,
-  onMounted as o,
-  createTextVNode as p,
-  createBlock as q,
-  resolveComponent as r,
-  normalizeStyle as s,
+  SIZE_MIN as h,
+  isRef as i,
+  renderList as j,
+  INSET_MIN as k,
+  createBlock as l,
+  normalizeClass as m,
+  normalizeStyle as n,
+  openBlock as o,
+  ref as p,
+  normalizeSettings as q,
+  renderSlot as r,
+  onMounted as s,
   toDisplayString as t,
   unref as u,
   vModelText as v,
-  withCtx as w,
-  normalizeClass as x,
-  createApp as y,
-  shallowRef as z
+  withDirectives as w,
+  createApp as x,
+  shallowRef as y,
+  onBeforeUnmount as z
 };

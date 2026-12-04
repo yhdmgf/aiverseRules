@@ -48,7 +48,7 @@ var require_dist = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.hostCall = hostCall8;
     exports2.emit = emit;
-    exports2.log = log9;
+    exports2.log = log10;
     exports2.definePlugin = definePlugin2;
     var readline_1 = require("readline");
     var SUPPORTED_METHODS = /* @__PURE__ */ new Set(["tool.invoke", "hook.invoke", "ui.invoke"]);
@@ -78,7 +78,7 @@ var require_dist = __commonJS({
     function emit(name, payload = null) {
       send({ jsonrpc: "2.0", method: "plugin.event", params: { name, payload } });
     }
-    function log9(message) {
+    function log10(message) {
       process.stderr.write("[plugin] " + message + "\n");
     }
     function handleRequest(id, method, params, handlers2) {
@@ -142,12 +142,160 @@ var require_dist = __commonJS({
   }
 });
 
+// src/catalog-data.ts
+var CATALOG_JSON;
+var init_catalog_data = __esm({
+  "src/catalog-data.ts"() {
+    "use strict";
+    CATALOG_JSON = { "version": 1, "source": { "canvas": [640, 360], "credit": "PC2005-cloud/dsh-pet", "license": "MIT" }, "items": [{ "name": "\u70B9\u51FB\u56DE\u5E94-\u50B2\u5A07\u751F\u6C14", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u50B2\u5A07\u751F\u6C14.webm", "cat": "click", "core": true, "noMirror": false, "box": [192, 52, 248, 288], "char": [304, 332, 268], "ms": 10042, "bytes": 392336, "asset": "click-001.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5143\u6C14\u6325\u624B", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5143\u6C14\u6325\u624B.webm", "cat": "click", "core": true, "noMirror": false, "box": [196, 28, 244, 312], "char": [326, 332, 272], "ms": 10042, "bytes": 421669, "asset": "click-002.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5BB3\u7F9E\u60CA\u8BB6", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5BB3\u7F9E\u60CA\u8BB6.webm", "cat": "click", "core": true, "noMirror": false, "box": [200, 52, 248, 288], "char": [324, 332, 260], "ms": 10042, "bytes": 538281, "asset": "click-003.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5F00\u5FC3\u8DC3\u52A8", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5F00\u5FC3\u8DC3\u52A8.webm", "cat": "click", "core": true, "noMirror": false, "box": [172, 8, 296, 332], "char": [326, 332, 268], "ms": 10042, "bytes": 538110, "asset": "click-004.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u6320\u75D2\u54AF\u54AF\u7B11", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u6320\u75D2\u54AF\u54AF\u7B11.webm", "cat": "click", "core": false, "noMirror": false, "box": [196, 48, 252, 292], "char": [306, 332, 272], "ms": 10042, "bytes": 425393, "asset": "click-005.webm" }, { "name": "\u88AB\u9F20\u6807\u62D6\u62FD\u60AC\u7A7A\u53CD\u9988", "file": "drag/\u88AB\u9F20\u6807\u62D6\u62FD\u60AC\u7A7A\u53CD\u9988.webm", "cat": "drag", "core": true, "noMirror": false, "box": [196, 16, 264, 324], "char": [326, 304, 272], "ms": 10042, "bytes": 464764, "asset": "drag-001.webm" }, { "name": "\u5F85\u673A\u547C\u5438\u4F11\u95F2", "file": "idle/\u5F85\u673A\u547C\u5438\u4F11\u95F2.webm", "cat": "idle", "core": true, "noMirror": false, "box": [184, 48, 264, 292], "char": [322, 332, 272], "ms": 10042, "bytes": 441437, "asset": "idle-001.webm" }, { "name": "\u539F\u5730\u5DE6\u8F6C\u5954\u8DD1", "file": "move/\u539F\u5730\u5DE6\u8F6C\u5954\u8DD1.webm", "cat": "move", "core": false, "noMirror": false, "box": [112, 48, 364, 296], "char": [334, 332, 268], "ms": 10042, "bytes": 614526, "asset": "move-001.webm" }, { "name": "\u539F\u5730\u6F02\u6D6E\u8E0F\u6B65", "file": "move/\u539F\u5730\u6F02\u6D6E\u8E0F\u6B65.webm", "cat": "move", "core": false, "noMirror": false, "box": [204, 48, 240, 296], "char": [328, 332, 272], "ms": 10042, "bytes": 591446, "asset": "move-002.webm" }, { "name": "\u8783\u87F9\u8D70\u8DEF", "file": "move/\u8783\u87F9\u8D70\u8DEF.webm", "cat": "move", "core": false, "noMirror": false, "box": [176, 52, 284, 292], "char": [320, 332, 252], "ms": 10042, "bytes": 596902, "asset": "move-003.webm" }, { "name": "\u4E09\u7403\u629B\u63A5", "file": "random/\u4E09\u7403\u629B\u63A5.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 28, 244, 312], "char": [332, 332, 272], "ms": 10042, "bytes": 549316, "asset": "random-001.webm" }, { "name": "\u4E0B\u4E94\u5B50\u68CB", "file": "random/\u4E0B\u4E94\u5B50\u68CB.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 40, 260, 316], "char": [328, 332, 268], "ms": 10042, "bytes": 514704, "asset": "random-002.webm" }, { "name": "\u4E2D\u79CB\u8D4F\u6708\u5403\u6708\u997C", "file": "random/\u4E2D\u79CB\u8D4F\u6708\u5403\u6708\u997C.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 40, 404, 300], "char": [316, 332, 268], "ms": 10042, "bytes": 512341, "asset": "random-003.webm" }, { "name": "\u4F18\u96C5\u5973\u4EC6\u821E", "file": "random/\u4F18\u96C5\u5973\u4EC6\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 44, 280, 300], "char": [320, 332, 268], "ms": 10042, "bytes": 578915, "asset": "random-004.webm" }, { "name": "\u4F59\u989D-\u5206\u6587\u4E0D\u5269", "file": "random/\u4F59\u989D-\u5206\u6587\u4E0D\u5269.webm", "cat": "random", "core": false, "noMirror": false, "box": [136, 44, 420, 308], "char": [324, 332, 268], "ms": 10042, "bytes": 490318, "asset": "random-005.webm" }, { "name": "\u4F59\u989D-\u6570\u91D1\u76B1\u7709", "file": "random/\u4F59\u989D-\u6570\u91D1\u76B1\u7709.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 319065, "asset": "random-006.webm" }, { "name": "\u4F59\u989D-\u888B\u7A7A\u5982\u6D17", "file": "random/\u4F59\u989D-\u888B\u7A7A\u5982\u6D17.webm", "cat": "random", "core": false, "noMirror": false, "box": [64, 28, 492, 332], "char": [328, 332, 272], "ms": 10042, "bytes": 383104, "asset": "random-007.webm" }, { "name": "\u4F59\u989D-\u91D1\u888B\u53EE\u5F53", "file": "random/\u4F59\u989D-\u91D1\u888B\u53EE\u5F53.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 24, 488, 336], "char": [328, 328, 264], "ms": 10042, "bytes": 530955, "asset": "random-008.webm" }, { "name": "\u4F59\u989D-\u94B1\u888B\u5982\u5E38", "file": "random/\u4F59\u989D-\u94B1\u888B\u5982\u5E38.webm", "cat": "random", "core": false, "noMirror": false, "box": [64, 36, 484, 324], "char": [330, 332, 268], "ms": 10042, "bytes": 387407, "asset": "random-009.webm" }, { "name": "\u4F59\u989D-\u94B1\u888B\u6EE1\u6EA2", "file": "random/\u4F59\u989D-\u94B1\u888B\u6EE1\u6EA2.webm", "cat": "random", "core": false, "noMirror": false, "box": [72, 24, 512, 336], "char": [330, 320, 260], "ms": 10042, "bytes": 622258, "asset": "random-010.webm" }, { "name": "\u5077\u5403\u96F6\u98DF\u88AB\u6293\u4F4F", "file": "random/\u5077\u5403\u96F6\u98DF\u88AB\u6293\u4F4F.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 24, 248, 316], "char": [330, 332, 268], "ms": 10042, "bytes": 432201, "asset": "random-011.webm" }, { "name": "\u5199\u4EE3\u7801", "file": "random/\u5199\u4EE3\u7801.webm", "cat": "random", "core": false, "noMirror": true, "box": [200, 52, 240, 288], "char": [334, 332, 268], "ms": 10042, "bytes": 383960, "asset": "random-012.webm" }, { "name": "\u5199\u798F\u5B57", "file": "random/\u5199\u798F\u5B57.webm", "cat": "random", "core": false, "noMirror": true, "box": [160, 52, 284, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 500314, "asset": "random-013.webm" }, { "name": "\u51ED\u7A7A\u751F\u82B1", "file": "random/\u51ED\u7A7A\u751F\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [112, 16, 444, 332], "char": [330, 324, 260], "ms": 10042, "bytes": 620252, "asset": "random-014.webm" }, { "name": "\u52A8\u7269\u73AF\u7ED5", "file": "random/\u52A8\u7269\u73AF\u7ED5.webm", "cat": "random", "core": false, "noMirror": false, "box": [68, 20, 488, 332], "char": [300, 332, 268], "ms": 10042, "bytes": 981435, "asset": "random-015.webm" }, { "name": "\u539F\u5730\u4E13\u5FC3\u73A9\u9B54\u65B9", "file": "random/\u539F\u5730\u4E13\u5FC3\u73A9\u9B54\u65B9.webm", "cat": "random", "core": false, "noMirror": false, "box": [168, 52, 280, 296], "char": [330, 332, 268], "ms": 10042, "bytes": 442948, "asset": "random-016.webm" }, { "name": "\u539F\u5730\u5C0F\u61A9\u6C89\u7720", "file": "random/\u539F\u5730\u5C0F\u61A9\u6C89\u7720.webm", "cat": "random", "core": true, "noMirror": false, "box": [196, 20, 244, 320], "char": [320, 328, 264], "ms": 10042, "bytes": 433769, "asset": "random-017.webm" }, { "name": "\u539F\u5730\u6572\u51FB\u684C\u9762\u4E92\u52A8", "file": "random/\u539F\u5730\u6572\u51FB\u684C\u9762\u4E92\u52A8.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 244, 288], "char": [306, 332, 248], "ms": 10042, "bytes": 403033, "asset": "random-018.webm" }, { "name": "\u539F\u5730\u8DF3\u8DC3\u6293\u788E\u5934\u9876\u7269\u54C1", "file": "random/\u539F\u5730\u8DF3\u8DC3\u6293\u788E\u5934\u9876\u7269\u54C1.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 0, 432, 344], "char": [324, 332, 256], "ms": 10042, "bytes": 619282, "asset": "random-019.webm" }, { "name": "\u539F\u5730\u8E72\u4E0B\u73A9\u73A9\u5177\u6C7D\u8F66", "file": "random/\u539F\u5730\u8E72\u4E0B\u73A9\u73A9\u5177\u6C7D\u8F66.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 52, 400, 304], "char": [322, 336, 228], "ms": 10042, "bytes": 505114, "asset": "random-020.webm" }, { "name": "\u539F\u5730\u91CD\u529B\u4E0B\u8E72\u538B\u7F29", "file": "random/\u539F\u5730\u91CD\u529B\u4E0B\u8E72\u538B\u7F29.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 36, 268, 312], "char": [328, 336, 184], "ms": 10042, "bytes": 215047, "asset": "random-021.webm" }, { "name": "\u53D8\u9E3D\u5B50", "file": "random/\u53D8\u9E3D\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [108, 12, 424, 328], "char": [320, 332, 268], "ms": 10042, "bytes": 509462, "asset": "random-022.webm" }, { "name": "\u53EF\u7231\u5B85\u821E", "file": "random/\u53EF\u7231\u5B85\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 256, 292], "char": [328, 332, 268], "ms": 10042, "bytes": 576307, "asset": "random-023.webm" }, { "name": "\u5403Token", "file": "random/\u5403Token.webm", "cat": "random", "core": false, "noMirror": true, "box": [132, 48, 376, 296], "char": [322, 332, 268], "ms": 10042, "bytes": 574754, "asset": "random-024.webm" }, { "name": "\u5403\u51B0\u6DC7\u6DCB\u878D\u5316", "file": "random/\u5403\u51B0\u6DC7\u6DCB\u878D\u5316.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 292], "char": [330, 332, 268], "ms": 10042, "bytes": 509816, "asset": "random-025.webm" }, { "name": "\u5403\u5348\u9910", "file": "random/\u5403\u5348\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 244, 296], "char": [324, 328, 264], "ms": 10042, "bytes": 495122, "asset": "random-026.webm" }, { "name": "\u5403\u5927\u95F8\u87F9", "file": "random/\u5403\u5927\u95F8\u87F9.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 268, 300], "char": [318, 340, 276], "ms": 10042, "bytes": 545299, "asset": "random-027.webm" }, { "name": "\u5403\u5E74\u7CD5", "file": "random/\u5403\u5E74\u7CD5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 288], "char": [306, 332, 268], "ms": 10042, "bytes": 451257, "asset": "random-028.webm" }, { "name": "\u5403\u65E9\u9910", "file": "random/\u5403\u65E9\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 288], "char": [330, 332, 268], "ms": 10042, "bytes": 441484, "asset": "random-029.webm" }, { "name": "\u5403\u665A\u9910", "file": "random/\u5403\u665A\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [88, 52, 468, 296], "char": [314, 332, 268], "ms": 10042, "bytes": 741965, "asset": "random-030.webm" }, { "name": "\u5403\u6C64\u5706", "file": "random/\u5403\u6C64\u5706.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [324, 332, 268], "ms": 10042, "bytes": 437152, "asset": "random-031.webm" }, { "name": "\u5403\u767D\u996D", "file": "random/\u5403\u767D\u996D.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 296], "char": [326, 324, 260], "ms": 10042, "bytes": 459590, "asset": "random-032.webm" }, { "name": "\u5403\u7CBD\u5B50", "file": "random/\u5403\u7CBD\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 248, 292], "char": [312, 332, 268], "ms": 10042, "bytes": 446268, "asset": "random-033.webm" }, { "name": "\u5403\u7CD6\u846B\u82A6", "file": "random/\u5403\u7CD6\u846B\u82A6.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 256, 288], "char": [334, 332, 268], "ms": 10042, "bytes": 469809, "asset": "random-034.webm" }, { "name": "\u5403\u814A\u516B\u7CA5", "file": "random/\u5403\u814A\u516B\u7CA5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 248, 288], "char": [326, 332, 268], "ms": 10042, "bytes": 460665, "asset": "random-035.webm" }, { "name": "\u5403\u897F\u74DC", "file": "random/\u5403\u897F\u74DC.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 252, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 482918, "asset": "random-036.webm" }, { "name": "\u5403\u91CD\u9633\u7CD5", "file": "random/\u5403\u91CD\u9633\u7CD5.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 468951, "asset": "random-037.webm" }, { "name": "\u5403\u957F\u5BFF\u9762", "file": "random/\u5403\u957F\u5BFF\u9762.webm", "cat": "random", "core": false, "noMirror": false, "box": [116, 52, 332, 288], "char": [330, 332, 268], "ms": 10042, "bytes": 489038, "asset": "random-038.webm" }, { "name": "\u5403\u9752\u56E2", "file": "random/\u5403\u9752\u56E2.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 248, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 377524, "asset": "random-039.webm" }, { "name": "\u5403\u997A\u5B50", "file": "random/\u5403\u997A\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 24, 276, 328], "char": [300, 344, 280], "ms": 10042, "bytes": 554828, "asset": "random-040.webm" }, { "name": "\u5439\u6C14\u7403", "file": "random/\u5439\u6C14\u7403.webm", "cat": "random", "core": false, "noMirror": false, "box": [12, 24, 604, 336], "char": [332, 332, 260], "ms": 10042, "bytes": 751040, "asset": "random-041.webm" }, { "name": "\u5439\u7B1B\u5B50", "file": "random/\u5439\u7B1B\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [68, 16, 488, 328], "char": [318, 332, 268], "ms": 10042, "bytes": 768350, "asset": "random-042.webm" }, { "name": "\u54C8\u6B20\u8FDE\u5929", "file": "random/\u54C8\u6B20\u8FDE\u5929.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 248, 292], "char": [324, 332, 268], "ms": 10042, "bytes": 424352, "asset": "random-043.webm" }, { "name": "\u5806\u96EA\u4EBA", "file": "random/\u5806\u96EA\u4EBA.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 52, 308, 300], "char": [336, 344, 268], "ms": 10042, "bytes": 519196, "asset": "random-044.webm" }, { "name": "\u5927\u53E3\u5403\u96F6\u98DF", "file": "random/\u5927\u53E3\u5403\u96F6\u98DF.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 32, 576, 328], "char": [326, 324, 260], "ms": 10042, "bytes": 806998, "asset": "random-045.webm" }, { "name": "\u5973\u4EC6\u5C48\u819D\u793C\u4EEA", "file": "random/\u5973\u4EC6\u5C48\u819D\u793C\u4EEA.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 292], "char": [326, 332, 264], "ms": 10042, "bytes": 365712, "asset": "random-046.webm" }, { "name": "\u5C0F\u5E45\u5EA6\u539F\u5730360\u5EA6\u65CB\u8F6C\u5C55\u793A", "file": "random/\u5C0F\u5E45\u5EA6\u539F\u5730360\u5EA6\u65CB\u8F6C\u5C55\u793A.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 36, 296, 304], "char": [324, 332, 268], "ms": 10042, "bytes": 585715, "asset": "random-047.webm" }, { "name": "\u5C0F\u63D0\u7434\u6F14\u594F", "file": "random/\u5C0F\u63D0\u7434\u6F14\u594F.webm", "cat": "random", "core": false, "noMirror": false, "box": [128, 52, 352, 296], "char": [302, 332, 268], "ms": 10042, "bytes": 605350, "asset": "random-048.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u539F\u5730\u8E31\u6B65\u5F20\u671B", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u539F\u5730\u8E31\u6B65\u5F20\u671B.webm", "cat": "random", "core": true, "noMirror": false, "box": [176, 32, 272, 308], "char": [326, 332, 268], "ms": 10042, "bytes": 471725, "asset": "random-049.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u5782\u5934\u53F9\u6C14\u5192\u6C57", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u5782\u5934\u53F9\u6C14\u5192\u6C57.webm", "cat": "random", "core": true, "noMirror": false, "box": [148, 40, 288, 300], "char": [326, 332, 260], "ms": 10042, "bytes": 198937, "asset": "random-050.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u5FD9\u788C\u70B9\u6309", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u5FD9\u788C\u70B9\u6309.webm", "cat": "random", "core": true, "noMirror": false, "box": [168, 0, 288, 340], "char": [316, 332, 260], "ms": 10042, "bytes": 475613, "asset": "random-051.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u601D\u8003\u5192\u6CE1", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u601D\u8003\u5192\u6CE1.webm", "cat": "random", "core": true, "noMirror": false, "box": [176, 44, 268, 296], "char": [314, 332, 260], "ms": 10042, "bytes": 408849, "asset": "random-052.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u6E05\u70B9\u5F52\u6863", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u6E05\u70B9\u5F52\u6863.webm", "cat": "random", "core": true, "noMirror": false, "box": [204, 52, 236, 288], "char": [326, 332, 268], "ms": 10042, "bytes": 362510, "asset": "random-053.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u96C0\u8DC3\u5E86\u795D", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u96C0\u8DC3\u5E86\u795D.webm", "cat": "random", "core": true, "noMirror": false, "box": [164, 8, 316, 332], "char": [328, 332, 272], "ms": 10042, "bytes": 488024, "asset": "random-054.webm" }, { "name": "\u60A0\u95F2\u54FC\u6B4C", "file": "random/\u60A0\u95F2\u54FC\u6B4C.webm", "cat": "random", "core": false, "noMirror": false, "box": [132, 0, 368, 340], "char": [324, 332, 268], "ms": 10042, "bytes": 584008, "asset": "random-055.webm" }, { "name": "\u6251\u514B\u9B54\u672F", "file": "random/\u6251\u514B\u9B54\u672F.webm", "cat": "random", "core": false, "noMirror": false, "box": [172, 52, 272, 288], "char": [320, 332, 268], "ms": 10042, "bytes": 461997, "asset": "random-056.webm" }, { "name": "\u6253\u778C\u7761\u88AB\u60CA\u9192", "file": "random/\u6253\u778C\u7761\u88AB\u60CA\u9192.webm", "cat": "random", "core": true, "noMirror": false, "box": [188, 12, 268, 328], "char": [326, 332, 268], "ms": 10042, "bytes": 454028, "asset": "random-057.webm" }, { "name": "\u62BD\u9640\u87BA", "file": "random/\u62BD\u9640\u87BA.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 52, 292, 300], "char": [320, 344, 264], "ms": 10042, "bytes": 521068, "asset": "random-058.webm" }, { "name": "\u62C6\u793C\u7269", "file": "random/\u62C6\u793C\u7269.webm", "cat": "random", "core": false, "noMirror": false, "box": [148, 36, 332, 312], "char": [330, 332, 268], "ms": 10042, "bytes": 517803, "asset": "random-059.webm" }, { "name": "\u63D2\u8331\u8438\u8D4F\u83CA", "file": "random/\u63D2\u8331\u8438\u8D4F\u83CA.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 252, 288], "char": [322, 332, 268], "ms": 10042, "bytes": 486358, "asset": "random-060.webm" }, { "name": "\u6447\u6247\u7EB3\u51C9", "file": "random/\u6447\u6247\u7EB3\u51C9.webm", "cat": "random", "core": false, "noMirror": false, "box": [148, 44, 332, 300], "char": [330, 332, 268], "ms": 10042, "bytes": 510022, "asset": "random-061.webm" }, { "name": "\u64B8\u732B", "file": "random/\u64B8\u732B.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 348432, "asset": "random-062.webm" }, { "name": "\u6536\u7EA2\u5305", "file": "random/\u6536\u7EA2\u5305.webm", "cat": "random", "core": false, "noMirror": true, "box": [196, 52, 252, 288], "char": [320, 332, 268], "ms": 10042, "bytes": 472277, "asset": "random-063.webm" }, { "name": "\u653E\u5B54\u660E\u706F", "file": "random/\u653E\u5B54\u660E\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [152, 0, 292, 360], "char": [330, 336, 276], "ms": 10042, "bytes": 594144, "asset": "random-064.webm" }, { "name": "\u653E\u6CB3\u706F", "file": "random/\u653E\u6CB3\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [310, 332, 264], "ms": 10042, "bytes": 379124, "asset": "random-065.webm" }, { "name": "\u653E\u70DF\u82B1", "file": "random/\u653E\u70DF\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [12, 0, 616, 360], "char": [336, 332, 300], "ms": 10042, "bytes": 1330462, "asset": "random-066.webm" }, { "name": "\u653E\u98CE\u7B5D", "file": "random/\u653E\u98CE\u7B5D.webm", "cat": "random", "core": false, "noMirror": false, "box": [96, 0, 424, 344], "char": [332, 332, 268], "ms": 10042, "bytes": 770134, "asset": "random-067.webm" }, { "name": "\u6574\u4F53\u6362\u88C5\u8BD5\u8272", "file": "random/\u6574\u4F53\u6362\u88C5\u8BD5\u8272.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 44, 304, 296], "char": [328, 332, 268], "ms": 10042, "bytes": 524724, "asset": "random-068.webm" }, { "name": "\u662F\u554A\uFF0C\u5403\u4EC0\u4E48", "file": "random/\u662F\u554A\uFF0C\u5403\u4EC0\u4E48.webm", "cat": "random", "core": false, "noMirror": true, "box": [44, 36, 572, 304], "char": [338, 332, 272], "ms": 10042, "bytes": 588163, "asset": "random-069.webm" }, { "name": "\u6668\u95F4\u5237\u7259", "file": "random/\u6668\u95F4\u5237\u7259.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 52, 260, 304], "char": [322, 332, 268], "ms": 10042, "bytes": 425460, "asset": "random-070.webm" }, { "name": "\u6DAE\u706B\u9505", "file": "random/\u6DAE\u706B\u9505.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 256, 304], "char": [302, 348, 280], "ms": 10042, "bytes": 466547, "asset": "random-071.webm" }, { "name": "\u6DF1\u5EA6\u601D\u8003\u788E\u788E\u5FF5", "file": "random/\u6DF1\u5EA6\u601D\u8003\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": true, "box": [84, 44, 476, 300], "char": [320, 332, 264], "ms": 10042, "bytes": 458027, "asset": "random-072.webm" }, { "name": "\u7167\u955C\u5B50", "file": "random/\u7167\u955C\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 44, 280, 296], "char": [332, 332, 268], "ms": 10042, "bytes": 504127, "asset": "random-073.webm" }, { "name": "\u73A9\u6C34\u67AA", "file": "random/\u73A9\u6C34\u67AA.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 52, 580, 308], "char": [328, 332, 268], "ms": 10042, "bytes": 523346, "asset": "random-074.webm" }, { "name": "\u73A9\u6E38\u620F\u6C14\u6025\u8D25\u574F", "file": "random/\u73A9\u6E38\u620F\u6C14\u6025\u8D25\u574F.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 48, 304, 304], "char": [334, 332, 268], "ms": 10042, "bytes": 525022, "asset": "random-075.webm" }, { "name": "\u7528\u9CB8\u9C7C\u5C3E\u5DF4\u62CD\u6253\u5730\u9762", "file": "random/\u7528\u9CB8\u9C7C\u5C3E\u5DF4\u62CD\u6253\u5730\u9762.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 280, 288], "char": [338, 332, 268], "ms": 10042, "bytes": 352213, "asset": "random-076.webm" }, { "name": "\u788E\u788E\u5FF5-\u53D1\u5446\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u53D1\u5446\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 40, 244, 300], "char": [326, 332, 256], "ms": 10042, "bytes": 326752, "asset": "random-077.webm" }, { "name": "\u788E\u788E\u5FF5-\u5BF9\u5C4F\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u5BF9\u5C4F\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [204, 52, 232, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 364946, "asset": "random-078.webm" }, { "name": "\u788E\u788E\u5FF5-\u64E6\u684C\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u64E6\u684C\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 288], "char": [312, 332, 264], "ms": 10042, "bytes": 350436, "asset": "random-079.webm" }, { "name": "\u7A7F\u9488\u4E5E\u5DE7", "file": "random/\u7A7F\u9488\u4E5E\u5DE7.webm", "cat": "random", "core": false, "noMirror": false, "box": [172, 36, 372, 304], "char": [298, 332, 268], "ms": 10042, "bytes": 480887, "asset": "random-080.webm" }, { "name": "\u821E\u72EE\u5934", "file": "random/\u821E\u72EE\u5934.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 24, 260, 316], "char": [322, 332, 268], "ms": 10042, "bytes": 632110, "asset": "random-081.webm" }, { "name": "\u8361\u79CB\u5343", "file": "random/\u8361\u79CB\u5343.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 8, 308, 332], "char": [330, 332, 304], "ms": 10042, "bytes": 644126, "asset": "random-082.webm" }, { "name": "\u840C\u5316\u5C0F\u5E7D\u7075", "file": "random/\u840C\u5316\u5C0F\u5E7D\u7075.webm", "cat": "random", "core": false, "noMirror": false, "box": [152, 40, 348, 308], "char": [318, 332, 268], "ms": 10042, "bytes": 421990, "asset": "random-083.webm" }, { "name": "\u84DD\u9CB8\u73B0\u4E16", "file": "random/\u84DD\u9CB8\u73B0\u4E16.webm", "cat": "random", "core": false, "noMirror": false, "box": [120, 28, 372, 312], "char": [332, 332, 268], "ms": 10042, "bytes": 482896, "asset": "random-084.webm" }, { "name": "\u8774\u8776\u871C\u8702\u73AF\u7ED5\u5934\u9876\u5F00\u82B1", "file": "random/\u8774\u8776\u871C\u8702\u73AF\u7ED5\u5934\u9876\u5F00\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [0, 0, 640, 348], "char": [318, 332, 296], "ms": 10042, "bytes": 852828, "asset": "random-085.webm" }, { "name": "\u88AB\u5413\u4E00\u8DF3", "file": "random/\u88AB\u5413\u4E00\u8DF3.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 20, 248, 320], "char": [328, 332, 268], "ms": 10042, "bytes": 282771, "asset": "random-086.webm" }, { "name": "\u88AB\u843D\u53F6\u6DF9\u6CA1", "file": "random/\u88AB\u843D\u53F6\u6DF9\u6CA1.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 24, 596, 336], "char": [328, 328, 240], "ms": 10042, "bytes": 766832, "asset": "random-087.webm" }, { "name": "\u88C5\u70B9\u5723\u8BDE\u6811", "file": "random/\u88C5\u70B9\u5723\u8BDE\u6811.webm", "cat": "random", "core": false, "noMirror": false, "box": [72, 32, 484, 328], "char": [290, 336, 276], "ms": 10042, "bytes": 818456, "asset": "random-088.webm" }, { "name": "\u8BA8\u7CD6\u5357\u74DC\u706F", "file": "random/\u8BA8\u7CD6\u5357\u74DC\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 264, 292], "char": [320, 332, 268], "ms": 10042, "bytes": 483293, "asset": "random-089.webm" }, { "name": "\u8D85\u5927\u4F38\u61D2\u8170", "file": "random/\u8D85\u5927\u4F38\u61D2\u8170.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 48, 240, 292], "char": [330, 332, 272], "ms": 10042, "bytes": 396987, "asset": "random-090.webm" }, { "name": "\u8E22\u6BFD\u5B50", "file": "random/\u8E22\u6BFD\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 20, 276, 324], "char": [332, 332, 268], "ms": 10042, "bytes": 531015, "asset": "random-091.webm" }, { "name": "\u8F7B\u5FEB\u6447\u6446\u821E", "file": "random/\u8F7B\u5FEB\u6447\u6446\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 48, 300, 292], "char": [332, 332, 268], "ms": 10042, "bytes": 542928, "asset": "random-092.webm" }, { "name": "\u8F7B\u5FEB\u8BB0\u5F55", "file": "random/\u8F7B\u5FEB\u8BB0\u5F55.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 48, 260, 292], "char": [330, 332, 268], "ms": 10042, "bytes": 447726, "asset": "random-093.webm" }, { "name": "\u9A91\u6728\u9A6C", "file": "random/\u9A91\u6728\u9A6C.webm", "cat": "random", "core": false, "noMirror": false, "box": [144, 4, 360, 356], "char": [316, 360, 320], "ms": 10042, "bytes": 697580, "asset": "random-094.webm" }, { "name": "\u9CB8\u9C7C\u5410\u6CE1\u6CE1\u7279\u6548", "file": "random/\u9CB8\u9C7C\u5410\u6CE1\u6CE1\u7279\u6548.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 24, 336, 316], "char": [330, 332, 268], "ms": 10042, "bytes": 452096, "asset": "random-095.webm" }, { "name": "\u4E1C\u5F20\u897F\u671B", "file": "turn/\u4E1C\u5F20\u897F\u671B.webm", "cat": "turn", "core": true, "noMirror": false, "box": [200, 52, 252, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 427005, "asset": "turn-001.webm" }] };
+  }
+});
+
+// src/core/catalog.ts
+function isFiniteNumber(value) {
+  return typeof value === "number" && Number.isFinite(value);
+}
+function readRect(value, fallback) {
+  if (!Array.isArray(value) || value.length !== 4 || !value.every(isFiniteNumber)) return fallback;
+  return [value[0], value[1], value[2], value[3]];
+}
+function readTriple(value, fallback) {
+  if (!Array.isArray(value) || value.length !== 3 || !value.every(isFiniteNumber)) return fallback;
+  return [value[0], value[1], value[2]];
+}
+function normalizeCatalog(raw) {
+  const input = raw && typeof raw === "object" ? raw : {};
+  const list = Array.isArray(input.items) ? input.items : [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const value of list) {
+    if (!value || typeof value !== "object") continue;
+    const item = value;
+    const name = typeof item.name === "string" ? item.name.trim() : "";
+    const file = typeof item.file === "string" ? item.file.trim() : "";
+    if (!name || !file || seen.has(name)) continue;
+    if (file.includes("..") || file.startsWith("/")) continue;
+    seen.add(name);
+    const cat = CATEGORIES.includes(item.cat) ? item.cat : "random";
+    const asset = typeof item.asset === "string" && /^[a-z]+-\d{3}\.webm$/.test(item.asset) ? item.asset : name + ".webm";
+    out.push({
+      name,
+      file,
+      asset,
+      cat,
+      core: item.core === true,
+      noMirror: item.noMirror === true,
+      box: readRect(item.box, [0, 0, 640, 360]),
+      char: readTriple(item.char, [320, 340, 284]),
+      ms: isFiniteNumber(item.ms) && item.ms > 0 ? item.ms : 1e4,
+      bytes: isFiniteNumber(item.bytes) ? item.bytes : 0
+    });
+  }
+  return out;
+}
+function findEntry(items, name) {
+  return items.find((item) => item.name === name);
+}
+var BODY_RATIO, BOTTOM_GAP_DP, CATEGORIES;
+var init_catalog = __esm({
+  "src/core/catalog.ts"() {
+    "use strict";
+    BODY_RATIO = 0.92;
+    BOTTOM_GAP_DP = 32;
+    CATEGORIES = ["idle", "turn", "drag", "click", "move", "random"];
+  }
+});
+
+// src/core/geometry.ts
+function clamp(value, lo, hi) {
+  return Math.min(hi, Math.max(lo, value));
+}
+function computeGeometry(options) {
+  const size = clamp(Math.round(options.size), 32, 720);
+  const bodyHeight = Math.round(size * BODY_RATIO);
+  const scale = bodyHeight / 272;
+  const widest = 340;
+  const tallest = 348;
+  const stageWidth = Math.max(40, Math.round(widest * scale));
+  const stageHeight = Math.max(40, Math.round(tallest * scale));
+  const width = clamp(stageWidth + 6, 48, 720);
+  const height = clamp(stageHeight + 8, 48, 1200);
+  return {
+    width,
+    height,
+    stageWidth,
+    stageHeight,
+    // 角色本体的目标高度（dp）：绘制时按它反推缩放，保证与设置一致。
+    bodyHeight,
+    scale: bodyHeight / 272
+  };
+}
+function maxActionSize(items, options) {
+  const size = Math.max(32, Math.round(options.size));
+  const pct = Math.max(0, Math.min(100, options.areaPercent));
+  const ratio = pct / 100;
+  const inset = options.areaInset;
+  let maxW = 0;
+  let maxH = 0;
+  let baseW = 0;
+  let baseH = 0;
+  for (const entry of items) {
+    const charH = entry.char[2] > 8 ? entry.char[2] : 272;
+    const sc = size / charH;
+    const box = entry.box;
+    const bodyW = charH * sc * 0.62;
+    baseW = Math.max(baseW, bodyW);
+    baseH = Math.max(baseH, size);
+    const dw = box[2] * sc;
+    const shift = (box[0] + box[2] / 2 - entry.char[0]) * sc;
+    maxW = Math.max(maxW, dw + Math.abs(shift) * 2);
+    const footOffset = (entry.char[1] - box[1]) * sc;
+    const dh = box[3] * sc;
+    maxH = Math.max(maxH, Math.max(footOffset + BOTTOM_GAP_DP, dh + BOTTOM_GAP_DP));
+  }
+  if (maxW === 0) {
+    const fallback = computeGeometry({ size });
+    maxW = fallback.width;
+    maxH = fallback.height;
+  }
+  baseW = Math.max(baseW, 40) + 4;
+  baseH = Math.max(baseH, 40) + 4;
+  let w;
+  let h;
+  if (options.areaFineTune) {
+    const bodyW = Math.max(32, size * 0.62);
+    const insetL = Math.max(0, inset.left);
+    const insetR = Math.max(0, inset.right);
+    const insetT = Math.max(0, inset.top);
+    const insetB = Math.max(0, inset.bottom);
+    w = Math.round(bodyW * 1.4 + insetL + insetR);
+    h = Math.round(size + insetT + insetB);
+  } else {
+    w = Math.round(baseW + (Math.ceil(maxW) + 16 - baseW) * ratio);
+    h = Math.round(baseH + (Math.ceil(maxH) + 16 - baseH) * ratio);
+  }
+  return { width: Math.max(48, w), height: Math.max(48, h) };
+}
+var init_geometry = __esm({
+  "src/core/geometry.ts"() {
+    "use strict";
+    init_catalog();
+  }
+});
+
+// src/core/physics.ts
+var init_physics = __esm({
+  "src/core/physics.ts"() {
+    "use strict";
+  }
+});
+
 // src/core/settings.ts
 function readInset(raw) {
   const d = DEFAULT_SETTINGS.pet.areaInset;
   if (!raw || typeof raw !== "object") return { ...d };
   const o = raw;
-  const pick = (k) => clamp(Math.round(readNumber(o[k], d[k])), INSET_MIN, INSET_MAX);
+  const pick = (k) => clamp2(Math.round(readNumber(o[k], d[k])), INSET_MIN, INSET_MAX);
   return { top: pick("top"), bottom: pick("bottom"), left: pick("left"), right: pick("right") };
 }
 function isRecord(value) {
@@ -162,7 +310,7 @@ function readBoolean(value, fallback) {
 function readText(value, fallback) {
   return typeof value === "string" && value.trim() ? value : fallback;
 }
-function clamp(value, lo, hi) {
+function clamp2(value, lo, hi) {
   return Math.min(hi, Math.max(lo, value));
 }
 function readTtsProvider(value, fallback) {
@@ -177,13 +325,13 @@ function normalizeTts(raw) {
     model: typeof input.model === "string" ? input.model.trim() : "",
     voice: typeof input.voice === "string" ? input.voice.trim() : "",
     hasKey: readBoolean(input.hasKey, false),
-    speed: clamp(readNumber(input.speed, 1), 0.5, 2)
+    speed: clamp2(readNumber(input.speed, 1), 0.5, 2)
   };
 }
 function migrateSize(rawSize, alreadyNewFormat) {
   const value = readNumber(rawSize, DEFAULT_SETTINGS.pet.size);
   const mapped = alreadyNewFormat ? value : value * 0.78;
-  return Math.round(clamp(mapped, SIZE_MIN, SIZE_MAX));
+  return Math.round(clamp2(mapped, SIZE_MIN, SIZE_MAX));
 }
 function readStringArray(value) {
   if (!Array.isArray(value)) return [];
@@ -204,12 +352,12 @@ function normalizeSettings(raw) {
     input.whisperIntervalMinutes,
     DEFAULT_SETTINGS.behavior.whisperIntervalMinutes
   );
-  const idleMin = clamp(
+  const idleMin = clamp2(
     readNumber(behaviorRaw.idleMinMs, DEFAULT_SETTINGS.behavior.idleMinMs),
     2e3,
     6e5
   );
-  const idleMax = clamp(
+  const idleMax = clamp2(
     readNumber(behaviorRaw.idleMaxMs, DEFAULT_SETTINGS.behavior.idleMaxMs),
     idleMin,
     9e5
@@ -219,7 +367,7 @@ function normalizeSettings(raw) {
       enabled: readBoolean(petRaw.enabled, DEFAULT_SETTINGS.pet.enabled),
       autoStart: readBoolean(petRaw.autoStart, DEFAULT_SETTINGS.pet.autoStart),
       size: migrateSize(petRaw.size, Object.prototype.hasOwnProperty.call(petRaw, "snap")),
-      areaPercent: clamp(Math.round(readNumber(petRaw.areaPercent, DEFAULT_SETTINGS.pet.areaPercent)), AREA_MIN, 100),
+      areaPercent: clamp2(Math.round(readNumber(petRaw.areaPercent, DEFAULT_SETTINGS.pet.areaPercent)), AREA_MIN, 100),
       areaFineTune: readBoolean(petRaw.areaFineTune, DEFAULT_SETTINGS.pet.areaFineTune),
       areaInset: readInset(petRaw.areaInset),
       showAreaOutline: readBoolean(petRaw.showAreaOutline, DEFAULT_SETTINGS.pet.showAreaOutline),
@@ -242,17 +390,17 @@ function normalizeSettings(raw) {
       randomActions: readBoolean(behaviorRaw.randomActions, DEFAULT_SETTINGS.behavior.randomActions),
       disabledAnimations: readStringArray(behaviorRaw.disabledAnimations),
       idleWhisper: readBoolean(behaviorRaw.idleWhisper, legacyWhisper),
-      whisperIntervalMinutes: clamp(
+      whisperIntervalMinutes: clamp2(
         readNumber(behaviorRaw.whisperIntervalMinutes, legacyWhisperMinutes),
         1,
         720
       ),
-      autoSleepMinutes: clamp(
+      autoSleepMinutes: clamp2(
         readNumber(behaviorRaw.autoSleepMinutes, DEFAULT_SETTINGS.behavior.autoSleepMinutes),
         0,
         600
       ),
-      tapQuietMs: clamp(
+      tapQuietMs: clamp2(
         readNumber(behaviorRaw.tapQuietMs, DEFAULT_SETTINGS.behavior.tapQuietMs),
         0,
         6e4
@@ -263,7 +411,9 @@ function normalizeSettings(raw) {
     notifyOnToolError: readBoolean(input.notifyOnToolError, DEFAULT_SETTINGS.notifyOnToolError),
     assetSource: {
       provider: assetRaw.provider === "custom" ? "custom" : "auto",
-      baseUrl: typeof assetRaw.baseUrl === "string" ? assetRaw.baseUrl.trim() : ""
+      baseUrl: typeof assetRaw.baseUrl === "string" ? assetRaw.baseUrl.trim() : "",
+      // 缺省开启：这是体感差异最大的一项，用户可手动关掉。
+      mirror: readBoolean(assetRaw.mirror, true)
     }
   };
 }
@@ -327,9 +477,29 @@ var init_settings = __esm({
       notifyOnToolError: true,
       assetSource: {
         provider: "auto",
-        baseUrl: ""
+        baseUrl: "",
+        mirror: true
       }
     };
+  }
+});
+
+// src/core/state-machine.ts
+var init_state_machine = __esm({
+  "src/core/state-machine.ts"() {
+    "use strict";
+  }
+});
+
+// src/core/index.ts
+var init_core = __esm({
+  "src/core/index.ts"() {
+    "use strict";
+    init_catalog();
+    init_geometry();
+    init_physics();
+    init_settings();
+    init_state_machine();
   }
 });
 
@@ -366,11 +536,24 @@ function readNumber2(args, key, fallback) {
 async function loadSettings() {
   try {
     const file = await (0, import_plugin_sdk.hostCall)("host.fs.read", { path: CONFIG_PATH });
-    settings = normalizeSettings(typeof (file == null ? void 0 : file.content) === "string" ? JSON.parse(file.content) : null);
-  } catch {
-    settings = DEFAULT_SETTINGS;
+    const content = typeof (file == null ? void 0 : file.content) === "string" ? file.content : "";
+    if (!content.trim()) {
+      settings = normalizeSettings(null);
+      return { settings, ok: true };
+    }
+    settings = normalizeSettings(JSON.parse(content));
+    (0, import_plugin_sdk.log)(`[config] \u8BFB\u53D6\u6210\u529F size=${settings.pet.size} area=${settings.pet.areaPercent}`);
+    return { settings, ok: true };
+  } catch (error) {
+    const code = errorCode(error);
+    if (code === "FILE_NOT_FOUND" || code === "NOT_FOUND") {
+      settings = normalizeSettings(null);
+      (0, import_plugin_sdk.log)(`[config] \u65E0\u914D\u7F6E\u6587\u4EF6\uFF0C\u4F7F\u7528\u9ED8\u8BA4\u503C size=${settings.pet.size}`);
+      return { settings, ok: true };
+    }
+    (0, import_plugin_sdk.log)(`[config] \u8BFB\u53D6\u5931\u8D25\uFF08code=${code != null ? code : "\u65E0"}\uFF09\uFF0C\u5F53\u524D\u4ECD\u4E3A\u9ED8\u8BA4 size=${settings.pet.size}\uFF1A` + errorMessage(error));
+    return { settings, ok: false };
   }
-  return settings;
 }
 async function loadState() {
   try {
@@ -409,7 +592,10 @@ function load() {
   if (!loadPromise) {
     loadPromise = (async () => {
       if (loaded) return;
-      await loadSettings();
+      const result = await loadSettings();
+      if (!result.ok) {
+        return;
+      }
       await loadState();
       for (const loader of extraLoaders) {
         try {
@@ -424,6 +610,9 @@ function load() {
     });
   }
   return loadPromise;
+}
+function isLoaded() {
+  return loaded;
 }
 var import_plugin_sdk, CONFIG_PATH, STATE_PATH, PET_SURFACE, state, settings, loaded, loadPromise, extraLoaders;
 var init_store = __esm({
@@ -456,20 +645,52 @@ function currentOverlayId() {
 function lastLaunchError() {
   return launchError;
 }
-async function aliveOverlayId() {
+function notifyPong() {
+  const waiter = pongWaiter;
+  pongWaiter = null;
+  waiter == null ? void 0 : waiter();
+}
+async function aliveOverlayId(timeoutMs = 600) {
   if (!overlayId) return null;
-  try {
-    await (0, import_plugin_sdk2.hostCall)("host.overlay.postMessage", {
-      overlayId,
-      payload: { type: "pet.ping" }
+  const id = overlayId;
+  const alive = await new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      if (pongWaiter === onPong) pongWaiter = null;
+      resolve(false);
+    }, timeoutMs);
+    const onPong = () => {
+      clearTimeout(timer);
+      resolve(true);
+    };
+    pongWaiter = onPong;
+    void (0, import_plugin_sdk2.hostCall)("host.overlay.postMessage", { overlayId: id, payload: { type: "pet.ping" } }).catch(() => {
+      clearTimeout(timer);
+      if (pongWaiter === onPong) pongWaiter = null;
+      resolve(false);
     });
-    return overlayId;
+  });
+  if (alive) return id;
+  if (overlayId === id) overlayId = null;
+  return null;
+}
+function createSizeFor() {
+  try {
+    const settings2 = getSettings();
+    const items = normalizeCatalog(CATALOG_JSON);
+    return maxActionSize(items, {
+      size: settings2.pet.size,
+      areaPercent: settings2.pet.areaPercent,
+      areaFineTune: settings2.pet.areaFineTune,
+      areaInset: settings2.pet.areaInset
+    });
   } catch {
-    overlayId = null;
-    return null;
+    return { width: CREATE_WIDTH, height: CREATE_HEIGHT };
   }
 }
-async function ensureOverlay(width = CREATE_WIDTH, height = CREATE_HEIGHT) {
+async function ensureOverlay(width, height) {
+  const target = width && height ? { width, height } : createSizeFor();
+  width = target.width;
+  height = target.height;
   const alive = await aliveOverlayId();
   if (alive) return alive;
   if (!overlayPromise) {
@@ -597,11 +818,13 @@ async function pushAssetChunk(name, index) {
   }).catch(() => {
   });
 }
-var import_plugin_sdk2, CREATE_WIDTH, CREATE_HEIGHT, ASSET_CHUNK_BYTES, overlayId, overlayPromise, launchError, assetCache;
+var import_plugin_sdk2, CREATE_WIDTH, CREATE_HEIGHT, ASSET_CHUNK_BYTES, overlayId, overlayPromise, launchError, pongWaiter, assetCache;
 var init_overlay = __esm({
   "src/host/overlay.ts"() {
     "use strict";
     import_plugin_sdk2 = __toESM(require_dist());
+    init_core();
+    init_catalog_data();
     init_store();
     CREATE_WIDTH = 240;
     CREATE_HEIGHT = 300;
@@ -609,6 +832,7 @@ var init_overlay = __esm({
     overlayId = null;
     overlayPromise = null;
     launchError = "";
+    pongWaiter = null;
     assetCache = /* @__PURE__ */ new Map();
   }
 });
@@ -1092,62 +1316,9 @@ var init_speech = __esm({
 });
 
 // src/index.ts
-var import_plugin_sdk8 = __toESM(require_dist());
-
-// src/catalog-data.ts
-var CATALOG_JSON = { "version": 1, "source": { "canvas": [640, 360], "credit": "PC2005-cloud/dsh-pet", "license": "MIT" }, "items": [{ "name": "\u70B9\u51FB\u56DE\u5E94-\u50B2\u5A07\u751F\u6C14", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u50B2\u5A07\u751F\u6C14.webm", "cat": "click", "core": true, "noMirror": false, "box": [192, 52, 248, 288], "char": [304, 332, 268], "ms": 10042, "bytes": 392336, "asset": "click-001.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5143\u6C14\u6325\u624B", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5143\u6C14\u6325\u624B.webm", "cat": "click", "core": true, "noMirror": false, "box": [196, 28, 244, 312], "char": [326, 332, 272], "ms": 10042, "bytes": 421669, "asset": "click-002.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5BB3\u7F9E\u60CA\u8BB6", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5BB3\u7F9E\u60CA\u8BB6.webm", "cat": "click", "core": true, "noMirror": false, "box": [200, 52, 248, 288], "char": [324, 332, 260], "ms": 10042, "bytes": 538281, "asset": "click-003.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u5F00\u5FC3\u8DC3\u52A8", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u5F00\u5FC3\u8DC3\u52A8.webm", "cat": "click", "core": true, "noMirror": false, "box": [172, 8, 296, 332], "char": [326, 332, 268], "ms": 10042, "bytes": 538110, "asset": "click-004.webm" }, { "name": "\u70B9\u51FB\u56DE\u5E94-\u6320\u75D2\u54AF\u54AF\u7B11", "file": "click/\u70B9\u51FB\u56DE\u5E94-\u6320\u75D2\u54AF\u54AF\u7B11.webm", "cat": "click", "core": false, "noMirror": false, "box": [196, 48, 252, 292], "char": [306, 332, 272], "ms": 10042, "bytes": 425393, "asset": "click-005.webm" }, { "name": "\u88AB\u9F20\u6807\u62D6\u62FD\u60AC\u7A7A\u53CD\u9988", "file": "drag/\u88AB\u9F20\u6807\u62D6\u62FD\u60AC\u7A7A\u53CD\u9988.webm", "cat": "drag", "core": true, "noMirror": false, "box": [196, 16, 264, 324], "char": [326, 304, 272], "ms": 10042, "bytes": 464764, "asset": "drag-001.webm" }, { "name": "\u5F85\u673A\u547C\u5438\u4F11\u95F2", "file": "idle/\u5F85\u673A\u547C\u5438\u4F11\u95F2.webm", "cat": "idle", "core": true, "noMirror": false, "box": [184, 48, 264, 292], "char": [322, 332, 272], "ms": 10042, "bytes": 441437, "asset": "idle-001.webm" }, { "name": "\u539F\u5730\u5DE6\u8F6C\u5954\u8DD1", "file": "move/\u539F\u5730\u5DE6\u8F6C\u5954\u8DD1.webm", "cat": "move", "core": false, "noMirror": false, "box": [112, 48, 364, 296], "char": [334, 332, 268], "ms": 10042, "bytes": 614526, "asset": "move-001.webm" }, { "name": "\u539F\u5730\u6F02\u6D6E\u8E0F\u6B65", "file": "move/\u539F\u5730\u6F02\u6D6E\u8E0F\u6B65.webm", "cat": "move", "core": false, "noMirror": false, "box": [204, 48, 240, 296], "char": [328, 332, 272], "ms": 10042, "bytes": 591446, "asset": "move-002.webm" }, { "name": "\u8783\u87F9\u8D70\u8DEF", "file": "move/\u8783\u87F9\u8D70\u8DEF.webm", "cat": "move", "core": false, "noMirror": false, "box": [176, 52, 284, 292], "char": [320, 332, 252], "ms": 10042, "bytes": 596902, "asset": "move-003.webm" }, { "name": "\u4E09\u7403\u629B\u63A5", "file": "random/\u4E09\u7403\u629B\u63A5.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 28, 244, 312], "char": [332, 332, 272], "ms": 10042, "bytes": 549316, "asset": "random-001.webm" }, { "name": "\u4E0B\u4E94\u5B50\u68CB", "file": "random/\u4E0B\u4E94\u5B50\u68CB.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 40, 260, 316], "char": [328, 332, 268], "ms": 10042, "bytes": 514704, "asset": "random-002.webm" }, { "name": "\u4E2D\u79CB\u8D4F\u6708\u5403\u6708\u997C", "file": "random/\u4E2D\u79CB\u8D4F\u6708\u5403\u6708\u997C.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 40, 404, 300], "char": [316, 332, 268], "ms": 10042, "bytes": 512341, "asset": "random-003.webm" }, { "name": "\u4F18\u96C5\u5973\u4EC6\u821E", "file": "random/\u4F18\u96C5\u5973\u4EC6\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 44, 280, 300], "char": [320, 332, 268], "ms": 10042, "bytes": 578915, "asset": "random-004.webm" }, { "name": "\u4F59\u989D-\u5206\u6587\u4E0D\u5269", "file": "random/\u4F59\u989D-\u5206\u6587\u4E0D\u5269.webm", "cat": "random", "core": false, "noMirror": false, "box": [136, 44, 420, 308], "char": [324, 332, 268], "ms": 10042, "bytes": 490318, "asset": "random-005.webm" }, { "name": "\u4F59\u989D-\u6570\u91D1\u76B1\u7709", "file": "random/\u4F59\u989D-\u6570\u91D1\u76B1\u7709.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 319065, "asset": "random-006.webm" }, { "name": "\u4F59\u989D-\u888B\u7A7A\u5982\u6D17", "file": "random/\u4F59\u989D-\u888B\u7A7A\u5982\u6D17.webm", "cat": "random", "core": false, "noMirror": false, "box": [64, 28, 492, 332], "char": [328, 332, 272], "ms": 10042, "bytes": 383104, "asset": "random-007.webm" }, { "name": "\u4F59\u989D-\u91D1\u888B\u53EE\u5F53", "file": "random/\u4F59\u989D-\u91D1\u888B\u53EE\u5F53.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 24, 488, 336], "char": [328, 328, 264], "ms": 10042, "bytes": 530955, "asset": "random-008.webm" }, { "name": "\u4F59\u989D-\u94B1\u888B\u5982\u5E38", "file": "random/\u4F59\u989D-\u94B1\u888B\u5982\u5E38.webm", "cat": "random", "core": false, "noMirror": false, "box": [64, 36, 484, 324], "char": [330, 332, 268], "ms": 10042, "bytes": 387407, "asset": "random-009.webm" }, { "name": "\u4F59\u989D-\u94B1\u888B\u6EE1\u6EA2", "file": "random/\u4F59\u989D-\u94B1\u888B\u6EE1\u6EA2.webm", "cat": "random", "core": false, "noMirror": false, "box": [72, 24, 512, 336], "char": [330, 320, 260], "ms": 10042, "bytes": 622258, "asset": "random-010.webm" }, { "name": "\u5077\u5403\u96F6\u98DF\u88AB\u6293\u4F4F", "file": "random/\u5077\u5403\u96F6\u98DF\u88AB\u6293\u4F4F.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 24, 248, 316], "char": [330, 332, 268], "ms": 10042, "bytes": 432201, "asset": "random-011.webm" }, { "name": "\u5199\u4EE3\u7801", "file": "random/\u5199\u4EE3\u7801.webm", "cat": "random", "core": false, "noMirror": true, "box": [200, 52, 240, 288], "char": [334, 332, 268], "ms": 10042, "bytes": 383960, "asset": "random-012.webm" }, { "name": "\u5199\u798F\u5B57", "file": "random/\u5199\u798F\u5B57.webm", "cat": "random", "core": false, "noMirror": true, "box": [160, 52, 284, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 500314, "asset": "random-013.webm" }, { "name": "\u51ED\u7A7A\u751F\u82B1", "file": "random/\u51ED\u7A7A\u751F\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [112, 16, 444, 332], "char": [330, 324, 260], "ms": 10042, "bytes": 620252, "asset": "random-014.webm" }, { "name": "\u52A8\u7269\u73AF\u7ED5", "file": "random/\u52A8\u7269\u73AF\u7ED5.webm", "cat": "random", "core": false, "noMirror": false, "box": [68, 20, 488, 332], "char": [300, 332, 268], "ms": 10042, "bytes": 981435, "asset": "random-015.webm" }, { "name": "\u539F\u5730\u4E13\u5FC3\u73A9\u9B54\u65B9", "file": "random/\u539F\u5730\u4E13\u5FC3\u73A9\u9B54\u65B9.webm", "cat": "random", "core": false, "noMirror": false, "box": [168, 52, 280, 296], "char": [330, 332, 268], "ms": 10042, "bytes": 442948, "asset": "random-016.webm" }, { "name": "\u539F\u5730\u5C0F\u61A9\u6C89\u7720", "file": "random/\u539F\u5730\u5C0F\u61A9\u6C89\u7720.webm", "cat": "random", "core": true, "noMirror": false, "box": [196, 20, 244, 320], "char": [320, 328, 264], "ms": 10042, "bytes": 433769, "asset": "random-017.webm" }, { "name": "\u539F\u5730\u6572\u51FB\u684C\u9762\u4E92\u52A8", "file": "random/\u539F\u5730\u6572\u51FB\u684C\u9762\u4E92\u52A8.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 244, 288], "char": [306, 332, 248], "ms": 10042, "bytes": 403033, "asset": "random-018.webm" }, { "name": "\u539F\u5730\u8DF3\u8DC3\u6293\u788E\u5934\u9876\u7269\u54C1", "file": "random/\u539F\u5730\u8DF3\u8DC3\u6293\u788E\u5934\u9876\u7269\u54C1.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 0, 432, 344], "char": [324, 332, 256], "ms": 10042, "bytes": 619282, "asset": "random-019.webm" }, { "name": "\u539F\u5730\u8E72\u4E0B\u73A9\u73A9\u5177\u6C7D\u8F66", "file": "random/\u539F\u5730\u8E72\u4E0B\u73A9\u73A9\u5177\u6C7D\u8F66.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 52, 400, 304], "char": [322, 336, 228], "ms": 10042, "bytes": 505114, "asset": "random-020.webm" }, { "name": "\u539F\u5730\u91CD\u529B\u4E0B\u8E72\u538B\u7F29", "file": "random/\u539F\u5730\u91CD\u529B\u4E0B\u8E72\u538B\u7F29.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 36, 268, 312], "char": [328, 336, 184], "ms": 10042, "bytes": 215047, "asset": "random-021.webm" }, { "name": "\u53D8\u9E3D\u5B50", "file": "random/\u53D8\u9E3D\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [108, 12, 424, 328], "char": [320, 332, 268], "ms": 10042, "bytes": 509462, "asset": "random-022.webm" }, { "name": "\u53EF\u7231\u5B85\u821E", "file": "random/\u53EF\u7231\u5B85\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 256, 292], "char": [328, 332, 268], "ms": 10042, "bytes": 576307, "asset": "random-023.webm" }, { "name": "\u5403Token", "file": "random/\u5403Token.webm", "cat": "random", "core": false, "noMirror": true, "box": [132, 48, 376, 296], "char": [322, 332, 268], "ms": 10042, "bytes": 574754, "asset": "random-024.webm" }, { "name": "\u5403\u51B0\u6DC7\u6DCB\u878D\u5316", "file": "random/\u5403\u51B0\u6DC7\u6DCB\u878D\u5316.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 292], "char": [330, 332, 268], "ms": 10042, "bytes": 509816, "asset": "random-025.webm" }, { "name": "\u5403\u5348\u9910", "file": "random/\u5403\u5348\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 244, 296], "char": [324, 328, 264], "ms": 10042, "bytes": 495122, "asset": "random-026.webm" }, { "name": "\u5403\u5927\u95F8\u87F9", "file": "random/\u5403\u5927\u95F8\u87F9.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 268, 300], "char": [318, 340, 276], "ms": 10042, "bytes": 545299, "asset": "random-027.webm" }, { "name": "\u5403\u5E74\u7CD5", "file": "random/\u5403\u5E74\u7CD5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 288], "char": [306, 332, 268], "ms": 10042, "bytes": 451257, "asset": "random-028.webm" }, { "name": "\u5403\u65E9\u9910", "file": "random/\u5403\u65E9\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 288], "char": [330, 332, 268], "ms": 10042, "bytes": 441484, "asset": "random-029.webm" }, { "name": "\u5403\u665A\u9910", "file": "random/\u5403\u665A\u9910.webm", "cat": "random", "core": false, "noMirror": false, "box": [88, 52, 468, 296], "char": [314, 332, 268], "ms": 10042, "bytes": 741965, "asset": "random-030.webm" }, { "name": "\u5403\u6C64\u5706", "file": "random/\u5403\u6C64\u5706.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [324, 332, 268], "ms": 10042, "bytes": 437152, "asset": "random-031.webm" }, { "name": "\u5403\u767D\u996D", "file": "random/\u5403\u767D\u996D.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 296], "char": [326, 324, 260], "ms": 10042, "bytes": 459590, "asset": "random-032.webm" }, { "name": "\u5403\u7CBD\u5B50", "file": "random/\u5403\u7CBD\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 248, 292], "char": [312, 332, 268], "ms": 10042, "bytes": 446268, "asset": "random-033.webm" }, { "name": "\u5403\u7CD6\u846B\u82A6", "file": "random/\u5403\u7CD6\u846B\u82A6.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 256, 288], "char": [334, 332, 268], "ms": 10042, "bytes": 469809, "asset": "random-034.webm" }, { "name": "\u5403\u814A\u516B\u7CA5", "file": "random/\u5403\u814A\u516B\u7CA5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 248, 288], "char": [326, 332, 268], "ms": 10042, "bytes": 460665, "asset": "random-035.webm" }, { "name": "\u5403\u897F\u74DC", "file": "random/\u5403\u897F\u74DC.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 252, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 482918, "asset": "random-036.webm" }, { "name": "\u5403\u91CD\u9633\u7CD5", "file": "random/\u5403\u91CD\u9633\u7CD5.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 468951, "asset": "random-037.webm" }, { "name": "\u5403\u957F\u5BFF\u9762", "file": "random/\u5403\u957F\u5BFF\u9762.webm", "cat": "random", "core": false, "noMirror": false, "box": [116, 52, 332, 288], "char": [330, 332, 268], "ms": 10042, "bytes": 489038, "asset": "random-038.webm" }, { "name": "\u5403\u9752\u56E2", "file": "random/\u5403\u9752\u56E2.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 248, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 377524, "asset": "random-039.webm" }, { "name": "\u5403\u997A\u5B50", "file": "random/\u5403\u997A\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 24, 276, 328], "char": [300, 344, 280], "ms": 10042, "bytes": 554828, "asset": "random-040.webm" }, { "name": "\u5439\u6C14\u7403", "file": "random/\u5439\u6C14\u7403.webm", "cat": "random", "core": false, "noMirror": false, "box": [12, 24, 604, 336], "char": [332, 332, 260], "ms": 10042, "bytes": 751040, "asset": "random-041.webm" }, { "name": "\u5439\u7B1B\u5B50", "file": "random/\u5439\u7B1B\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [68, 16, 488, 328], "char": [318, 332, 268], "ms": 10042, "bytes": 768350, "asset": "random-042.webm" }, { "name": "\u54C8\u6B20\u8FDE\u5929", "file": "random/\u54C8\u6B20\u8FDE\u5929.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 48, 248, 292], "char": [324, 332, 268], "ms": 10042, "bytes": 424352, "asset": "random-043.webm" }, { "name": "\u5806\u96EA\u4EBA", "file": "random/\u5806\u96EA\u4EBA.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 52, 308, 300], "char": [336, 344, 268], "ms": 10042, "bytes": 519196, "asset": "random-044.webm" }, { "name": "\u5927\u53E3\u5403\u96F6\u98DF", "file": "random/\u5927\u53E3\u5403\u96F6\u98DF.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 32, 576, 328], "char": [326, 324, 260], "ms": 10042, "bytes": 806998, "asset": "random-045.webm" }, { "name": "\u5973\u4EC6\u5C48\u819D\u793C\u4EEA", "file": "random/\u5973\u4EC6\u5C48\u819D\u793C\u4EEA.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 240, 292], "char": [326, 332, 264], "ms": 10042, "bytes": 365712, "asset": "random-046.webm" }, { "name": "\u5C0F\u5E45\u5EA6\u539F\u5730360\u5EA6\u65CB\u8F6C\u5C55\u793A", "file": "random/\u5C0F\u5E45\u5EA6\u539F\u5730360\u5EA6\u65CB\u8F6C\u5C55\u793A.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 36, 296, 304], "char": [324, 332, 268], "ms": 10042, "bytes": 585715, "asset": "random-047.webm" }, { "name": "\u5C0F\u63D0\u7434\u6F14\u594F", "file": "random/\u5C0F\u63D0\u7434\u6F14\u594F.webm", "cat": "random", "core": false, "noMirror": false, "box": [128, 52, 352, 296], "char": [302, 332, 268], "ms": 10042, "bytes": 605350, "asset": "random-048.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u539F\u5730\u8E31\u6B65\u5F20\u671B", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u539F\u5730\u8E31\u6B65\u5F20\u671B.webm", "cat": "random", "core": true, "noMirror": false, "box": [176, 32, 272, 308], "char": [326, 332, 268], "ms": 10042, "bytes": 471725, "asset": "random-049.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u5782\u5934\u53F9\u6C14\u5192\u6C57", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u5782\u5934\u53F9\u6C14\u5192\u6C57.webm", "cat": "random", "core": true, "noMirror": false, "box": [148, 40, 288, 300], "char": [326, 332, 260], "ms": 10042, "bytes": 198937, "asset": "random-050.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u5FD9\u788C\u70B9\u6309", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u5FD9\u788C\u70B9\u6309.webm", "cat": "random", "core": true, "noMirror": false, "box": [168, 0, 288, 340], "char": [316, 332, 260], "ms": 10042, "bytes": 475613, "asset": "random-051.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u601D\u8003\u5192\u6CE1", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u601D\u8003\u5192\u6CE1.webm", "cat": "random", "core": true, "noMirror": false, "box": [176, 44, 268, 296], "char": [314, 332, 260], "ms": 10042, "bytes": 408849, "asset": "random-052.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u6E05\u70B9\u5F52\u6863", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u6E05\u70B9\u5F52\u6863.webm", "cat": "random", "core": true, "noMirror": false, "box": [204, 52, 236, 288], "char": [326, 332, 268], "ms": 10042, "bytes": 362510, "asset": "random-053.webm" }, { "name": "\u5DE5\u4F5C\u72B6\u6001-\u96C0\u8DC3\u5E86\u795D", "file": "random/\u5DE5\u4F5C\u72B6\u6001-\u96C0\u8DC3\u5E86\u795D.webm", "cat": "random", "core": true, "noMirror": false, "box": [164, 8, 316, 332], "char": [328, 332, 272], "ms": 10042, "bytes": 488024, "asset": "random-054.webm" }, { "name": "\u60A0\u95F2\u54FC\u6B4C", "file": "random/\u60A0\u95F2\u54FC\u6B4C.webm", "cat": "random", "core": false, "noMirror": false, "box": [132, 0, 368, 340], "char": [324, 332, 268], "ms": 10042, "bytes": 584008, "asset": "random-055.webm" }, { "name": "\u6251\u514B\u9B54\u672F", "file": "random/\u6251\u514B\u9B54\u672F.webm", "cat": "random", "core": false, "noMirror": false, "box": [172, 52, 272, 288], "char": [320, 332, 268], "ms": 10042, "bytes": 461997, "asset": "random-056.webm" }, { "name": "\u6253\u778C\u7761\u88AB\u60CA\u9192", "file": "random/\u6253\u778C\u7761\u88AB\u60CA\u9192.webm", "cat": "random", "core": true, "noMirror": false, "box": [188, 12, 268, 328], "char": [326, 332, 268], "ms": 10042, "bytes": 454028, "asset": "random-057.webm" }, { "name": "\u62BD\u9640\u87BA", "file": "random/\u62BD\u9640\u87BA.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 52, 292, 300], "char": [320, 344, 264], "ms": 10042, "bytes": 521068, "asset": "random-058.webm" }, { "name": "\u62C6\u793C\u7269", "file": "random/\u62C6\u793C\u7269.webm", "cat": "random", "core": false, "noMirror": false, "box": [148, 36, 332, 312], "char": [330, 332, 268], "ms": 10042, "bytes": 517803, "asset": "random-059.webm" }, { "name": "\u63D2\u8331\u8438\u8D4F\u83CA", "file": "random/\u63D2\u8331\u8438\u8D4F\u83CA.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 52, 252, 288], "char": [322, 332, 268], "ms": 10042, "bytes": 486358, "asset": "random-060.webm" }, { "name": "\u6447\u6247\u7EB3\u51C9", "file": "random/\u6447\u6247\u7EB3\u51C9.webm", "cat": "random", "core": false, "noMirror": false, "box": [148, 44, 332, 300], "char": [330, 332, 268], "ms": 10042, "bytes": 510022, "asset": "random-061.webm" }, { "name": "\u64B8\u732B", "file": "random/\u64B8\u732B.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 348432, "asset": "random-062.webm" }, { "name": "\u6536\u7EA2\u5305", "file": "random/\u6536\u7EA2\u5305.webm", "cat": "random", "core": false, "noMirror": true, "box": [196, 52, 252, 288], "char": [320, 332, 268], "ms": 10042, "bytes": 472277, "asset": "random-063.webm" }, { "name": "\u653E\u5B54\u660E\u706F", "file": "random/\u653E\u5B54\u660E\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [152, 0, 292, 360], "char": [330, 336, 276], "ms": 10042, "bytes": 594144, "asset": "random-064.webm" }, { "name": "\u653E\u6CB3\u706F", "file": "random/\u653E\u6CB3\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 244, 288], "char": [310, 332, 264], "ms": 10042, "bytes": 379124, "asset": "random-065.webm" }, { "name": "\u653E\u70DF\u82B1", "file": "random/\u653E\u70DF\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [12, 0, 616, 360], "char": [336, 332, 300], "ms": 10042, "bytes": 1330462, "asset": "random-066.webm" }, { "name": "\u653E\u98CE\u7B5D", "file": "random/\u653E\u98CE\u7B5D.webm", "cat": "random", "core": false, "noMirror": false, "box": [96, 0, 424, 344], "char": [332, 332, 268], "ms": 10042, "bytes": 770134, "asset": "random-067.webm" }, { "name": "\u6574\u4F53\u6362\u88C5\u8BD5\u8272", "file": "random/\u6574\u4F53\u6362\u88C5\u8BD5\u8272.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 44, 304, 296], "char": [328, 332, 268], "ms": 10042, "bytes": 524724, "asset": "random-068.webm" }, { "name": "\u662F\u554A\uFF0C\u5403\u4EC0\u4E48", "file": "random/\u662F\u554A\uFF0C\u5403\u4EC0\u4E48.webm", "cat": "random", "core": false, "noMirror": true, "box": [44, 36, 572, 304], "char": [338, 332, 272], "ms": 10042, "bytes": 588163, "asset": "random-069.webm" }, { "name": "\u6668\u95F4\u5237\u7259", "file": "random/\u6668\u95F4\u5237\u7259.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 52, 260, 304], "char": [322, 332, 268], "ms": 10042, "bytes": 425460, "asset": "random-070.webm" }, { "name": "\u6DAE\u706B\u9505", "file": "random/\u6DAE\u706B\u9505.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 256, 304], "char": [302, 348, 280], "ms": 10042, "bytes": 466547, "asset": "random-071.webm" }, { "name": "\u6DF1\u5EA6\u601D\u8003\u788E\u788E\u5FF5", "file": "random/\u6DF1\u5EA6\u601D\u8003\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": true, "box": [84, 44, 476, 300], "char": [320, 332, 264], "ms": 10042, "bytes": 458027, "asset": "random-072.webm" }, { "name": "\u7167\u955C\u5B50", "file": "random/\u7167\u955C\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [188, 44, 280, 296], "char": [332, 332, 268], "ms": 10042, "bytes": 504127, "asset": "random-073.webm" }, { "name": "\u73A9\u6C34\u67AA", "file": "random/\u73A9\u6C34\u67AA.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 52, 580, 308], "char": [328, 332, 268], "ms": 10042, "bytes": 523346, "asset": "random-074.webm" }, { "name": "\u73A9\u6E38\u620F\u6C14\u6025\u8D25\u574F", "file": "random/\u73A9\u6E38\u620F\u6C14\u6025\u8D25\u574F.webm", "cat": "random", "core": false, "noMirror": false, "box": [156, 48, 304, 304], "char": [334, 332, 268], "ms": 10042, "bytes": 525022, "asset": "random-075.webm" }, { "name": "\u7528\u9CB8\u9C7C\u5C3E\u5DF4\u62CD\u6253\u5730\u9762", "file": "random/\u7528\u9CB8\u9C7C\u5C3E\u5DF4\u62CD\u6253\u5730\u9762.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 52, 280, 288], "char": [338, 332, 268], "ms": 10042, "bytes": 352213, "asset": "random-076.webm" }, { "name": "\u788E\u788E\u5FF5-\u53D1\u5446\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u53D1\u5446\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 40, 244, 300], "char": [326, 332, 256], "ms": 10042, "bytes": 326752, "asset": "random-077.webm" }, { "name": "\u788E\u788E\u5FF5-\u5BF9\u5C4F\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u5BF9\u5C4F\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [204, 52, 232, 288], "char": [328, 332, 268], "ms": 10042, "bytes": 364946, "asset": "random-078.webm" }, { "name": "\u788E\u788E\u5FF5-\u64E6\u684C\u788E\u788E\u5FF5", "file": "random/\u788E\u788E\u5FF5-\u64E6\u684C\u788E\u788E\u5FF5.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 252, 288], "char": [312, 332, 264], "ms": 10042, "bytes": 350436, "asset": "random-079.webm" }, { "name": "\u7A7F\u9488\u4E5E\u5DE7", "file": "random/\u7A7F\u9488\u4E5E\u5DE7.webm", "cat": "random", "core": false, "noMirror": false, "box": [172, 36, 372, 304], "char": [298, 332, 268], "ms": 10042, "bytes": 480887, "asset": "random-080.webm" }, { "name": "\u821E\u72EE\u5934", "file": "random/\u821E\u72EE\u5934.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 24, 260, 316], "char": [322, 332, 268], "ms": 10042, "bytes": 632110, "asset": "random-081.webm" }, { "name": "\u8361\u79CB\u5343", "file": "random/\u8361\u79CB\u5343.webm", "cat": "random", "core": false, "noMirror": false, "box": [180, 8, 308, 332], "char": [330, 332, 304], "ms": 10042, "bytes": 644126, "asset": "random-082.webm" }, { "name": "\u840C\u5316\u5C0F\u5E7D\u7075", "file": "random/\u840C\u5316\u5C0F\u5E7D\u7075.webm", "cat": "random", "core": false, "noMirror": false, "box": [152, 40, 348, 308], "char": [318, 332, 268], "ms": 10042, "bytes": 421990, "asset": "random-083.webm" }, { "name": "\u84DD\u9CB8\u73B0\u4E16", "file": "random/\u84DD\u9CB8\u73B0\u4E16.webm", "cat": "random", "core": false, "noMirror": false, "box": [120, 28, 372, 312], "char": [332, 332, 268], "ms": 10042, "bytes": 482896, "asset": "random-084.webm" }, { "name": "\u8774\u8776\u871C\u8702\u73AF\u7ED5\u5934\u9876\u5F00\u82B1", "file": "random/\u8774\u8776\u871C\u8702\u73AF\u7ED5\u5934\u9876\u5F00\u82B1.webm", "cat": "random", "core": false, "noMirror": false, "box": [0, 0, 640, 348], "char": [318, 332, 296], "ms": 10042, "bytes": 852828, "asset": "random-085.webm" }, { "name": "\u88AB\u5413\u4E00\u8DF3", "file": "random/\u88AB\u5413\u4E00\u8DF3.webm", "cat": "random", "core": false, "noMirror": false, "box": [196, 20, 248, 320], "char": [328, 332, 268], "ms": 10042, "bytes": 282771, "asset": "random-086.webm" }, { "name": "\u88AB\u843D\u53F6\u6DF9\u6CA1", "file": "random/\u88AB\u843D\u53F6\u6DF9\u6CA1.webm", "cat": "random", "core": false, "noMirror": false, "box": [24, 24, 596, 336], "char": [328, 328, 240], "ms": 10042, "bytes": 766832, "asset": "random-087.webm" }, { "name": "\u88C5\u70B9\u5723\u8BDE\u6811", "file": "random/\u88C5\u70B9\u5723\u8BDE\u6811.webm", "cat": "random", "core": false, "noMirror": false, "box": [72, 32, 484, 328], "char": [290, 336, 276], "ms": 10042, "bytes": 818456, "asset": "random-088.webm" }, { "name": "\u8BA8\u7CD6\u5357\u74DC\u706F", "file": "random/\u8BA8\u7CD6\u5357\u74DC\u706F.webm", "cat": "random", "core": false, "noMirror": false, "box": [192, 52, 264, 292], "char": [320, 332, 268], "ms": 10042, "bytes": 483293, "asset": "random-089.webm" }, { "name": "\u8D85\u5927\u4F38\u61D2\u8170", "file": "random/\u8D85\u5927\u4F38\u61D2\u8170.webm", "cat": "random", "core": false, "noMirror": false, "box": [200, 48, 240, 292], "char": [330, 332, 272], "ms": 10042, "bytes": 396987, "asset": "random-090.webm" }, { "name": "\u8E22\u6BFD\u5B50", "file": "random/\u8E22\u6BFD\u5B50.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 20, 276, 324], "char": [332, 332, 268], "ms": 10042, "bytes": 531015, "asset": "random-091.webm" }, { "name": "\u8F7B\u5FEB\u6447\u6446\u821E", "file": "random/\u8F7B\u5FEB\u6447\u6446\u821E.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 48, 300, 292], "char": [332, 332, 268], "ms": 10042, "bytes": 542928, "asset": "random-092.webm" }, { "name": "\u8F7B\u5FEB\u8BB0\u5F55", "file": "random/\u8F7B\u5FEB\u8BB0\u5F55.webm", "cat": "random", "core": false, "noMirror": false, "box": [184, 48, 260, 292], "char": [330, 332, 268], "ms": 10042, "bytes": 447726, "asset": "random-093.webm" }, { "name": "\u9A91\u6728\u9A6C", "file": "random/\u9A91\u6728\u9A6C.webm", "cat": "random", "core": false, "noMirror": false, "box": [144, 4, 360, 356], "char": [316, 360, 320], "ms": 10042, "bytes": 697580, "asset": "random-094.webm" }, { "name": "\u9CB8\u9C7C\u5410\u6CE1\u6CE1\u7279\u6548", "file": "random/\u9CB8\u9C7C\u5410\u6CE1\u6CE1\u7279\u6548.webm", "cat": "random", "core": false, "noMirror": false, "box": [104, 24, 336, 316], "char": [330, 332, 268], "ms": 10042, "bytes": 452096, "asset": "random-095.webm" }, { "name": "\u4E1C\u5F20\u897F\u671B", "file": "turn/\u4E1C\u5F20\u897F\u671B.webm", "cat": "turn", "core": true, "noMirror": false, "box": [200, 52, 252, 288], "char": [332, 332, 268], "ms": 10042, "bytes": 427005, "asset": "turn-001.webm" }] };
-
-// src/core/catalog.ts
-function isFiniteNumber(value) {
-  return typeof value === "number" && Number.isFinite(value);
-}
-function readRect(value, fallback) {
-  if (!Array.isArray(value) || value.length !== 4 || !value.every(isFiniteNumber)) return fallback;
-  return [value[0], value[1], value[2], value[3]];
-}
-function readTriple(value, fallback) {
-  if (!Array.isArray(value) || value.length !== 3 || !value.every(isFiniteNumber)) return fallback;
-  return [value[0], value[1], value[2]];
-}
-var CATEGORIES = ["idle", "turn", "drag", "click", "move", "random"];
-function normalizeCatalog(raw) {
-  const input = raw && typeof raw === "object" ? raw : {};
-  const list = Array.isArray(input.items) ? input.items : [];
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const value of list) {
-    if (!value || typeof value !== "object") continue;
-    const item = value;
-    const name = typeof item.name === "string" ? item.name.trim() : "";
-    const file = typeof item.file === "string" ? item.file.trim() : "";
-    if (!name || !file || seen.has(name)) continue;
-    if (file.includes("..") || file.startsWith("/")) continue;
-    seen.add(name);
-    const cat = CATEGORIES.includes(item.cat) ? item.cat : "random";
-    const asset = typeof item.asset === "string" && /^[a-z]+-\d{3}\.webm$/.test(item.asset) ? item.asset : name + ".webm";
-    out.push({
-      name,
-      file,
-      asset,
-      cat,
-      core: item.core === true,
-      noMirror: item.noMirror === true,
-      box: readRect(item.box, [0, 0, 640, 360]),
-      char: readTriple(item.char, [320, 340, 284]),
-      ms: isFiniteNumber(item.ms) && item.ms > 0 ? item.ms : 1e4,
-      bytes: isFiniteNumber(item.bytes) ? item.bytes : 0
-    });
-  }
-  return out;
-}
-function findEntry(items, name) {
-  return items.find((item) => item.name === name);
-}
-
-// src/core/index.ts
-init_settings();
-
-// src/index.ts
+var import_plugin_sdk9 = __toESM(require_dist());
+init_catalog_data();
+init_core();
 init_store();
 init_overlay();
 
@@ -1297,15 +1468,195 @@ async function notify(title, body, key = "dsh-pet-run") {
 init_speech();
 
 // src/assetPack.ts
-var import_plugin_sdk7 = __toESM(require_dist());
-var import_node_https = require("https");
+var import_plugin_sdk8 = __toESM(require_dist());
+var import_node_https2 = require("https");
+init_core();
+init_catalog_data();
 init_store();
+
+// src/host/mirrors.ts
+var import_node_https = require("https");
+var import_node_zlib = require("zlib");
+var import_plugin_sdk7 = __toESM(require_dist());
+var DEFAULT_LIST_URL = "https://git.hiwiki.org/data/mirror-speeds.json";
+var BOOTSTRAP_MIRRORS = [
+  { key: "xsadwsd.kdns.fr", base: "https://xsadwsd.kdns.fr/", pathPrefix: "https://github.com", speed: 0, latency: 0 },
+  { key: "ghproxy.imciel.com", base: "https://ghproxy.imciel.com/", pathPrefix: "https://github.com", speed: 0, latency: 0 },
+  { key: "gh-proxy.com", base: "https://gh-proxy.com/", pathPrefix: "https://github.com", speed: 0, latency: 0 }
+];
+var DEFAULT_MIRROR_TIMEOUT_MS = 4500;
+var USER_AGENT = "aicode-dsh-pet/1.1 (plugin)";
+var DEFAULT_LIST_TIMEOUT_MS = 8e3;
+var DEFAULT_LIST_TTL_MS = 6 * 60 * 60 * 1e3;
+var MAX_MIRRORS = 8;
+var agents = /* @__PURE__ */ new Map();
+function agentFor(url) {
+  const key = url.origin;
+  let agent = agents.get(key);
+  if (!agent) {
+    agent = new import_node_https.Agent({ keepAlive: true, maxSockets: 6, keepAliveMsecs: 15e3 });
+    agents.set(key, agent);
+  }
+  return agent;
+}
+var cached = null;
+var dead = /* @__PURE__ */ new Set();
+function readMirror(value) {
+  if (!value || typeof value !== "object") return null;
+  const item = value;
+  const base = typeof item.base === "string" ? item.base.trim() : "";
+  if (!base.startsWith("https://")) return null;
+  if (base.includes("?") || base.includes("#")) return null;
+  const pathPrefix = typeof item.pathPrefix === "string" && item.pathPrefix ? item.pathPrefix : "https://github.com";
+  if (!/^https?:\/\/[a-z0-9.-]+$/i.test(pathPrefix)) return null;
+  return {
+    key: typeof item.key === "string" && item.key.trim() ? item.key.trim() : base.replace(/^https:\/\//, "").replace(/\/$/, ""),
+    base: base.endsWith("/") ? base : base + "/",
+    pathPrefix,
+    speed: typeof item.speed === "number" && Number.isFinite(item.speed) ? item.speed : 0,
+    latency: typeof item.latency === "number" && Number.isFinite(item.latency) ? item.latency : 9999
+  };
+}
+function parseMirrors(raw) {
+  const input = raw && typeof raw === "object" ? raw : {};
+  const list = Array.isArray(input.mirrors) ? input.mirrors : [];
+  const parsed = [];
+  for (const value of list) {
+    if (!value || typeof value !== "object") continue;
+    const status = value.status;
+    if (status !== void 0 && status !== "ok") continue;
+    const mirror = readMirror(value);
+    if (mirror) parsed.push(mirror);
+  }
+  parsed.sort((a, b) => {
+    if (b.speed !== a.speed) return b.speed - a.speed;
+    return a.latency - b.latency;
+  });
+  return parsed;
+}
+function decodeBody(response) {
+  var _a;
+  const encoding = String((_a = response.headers["content-encoding"]) != null ? _a : "").toLowerCase();
+  if (encoding === "br") return response.pipe((0, import_node_zlib.createBrotliDecompress)());
+  if (encoding === "gzip") return response.pipe((0, import_node_zlib.createGunzip)());
+  if (encoding === "deflate") return response.pipe((0, import_node_zlib.createInflate)());
+  return response;
+}
+function fetchText(url, timeoutMs) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (text) => {
+      if (settled) return;
+      settled = true;
+      resolve(text);
+    };
+    let request;
+    try {
+      const parsed = new URL(url);
+      request = (0, import_node_https.get)(
+        parsed,
+        { agent: agentFor(parsed), timeout: timeoutMs, headers: { "User-Agent": USER_AGENT, Accept: "*/*" } },
+        (response) => {
+          var _a;
+          const status = (_a = response.statusCode) != null ? _a : 0;
+          if (status !== 200) {
+            response.resume();
+            finish("");
+            return;
+          }
+          const stream = decodeBody(response);
+          const chunks = [];
+          stream.on("data", (chunk) => chunks.push(chunk));
+          stream.on("end", () => finish(Buffer.concat(chunks).toString("utf8")));
+          stream.on("error", () => finish(""));
+        }
+      );
+    } catch {
+      finish("");
+      return;
+    }
+    request.on("timeout", () => request.destroy(new Error("\u8D85\u65F6")));
+    request.on("error", () => finish(""));
+  });
+}
+async function loadMirrors(options = {}) {
+  var _a;
+  const ttl = (_a = options.listTtlMs) != null ? _a : DEFAULT_LIST_TTL_MS;
+  if (cached && Date.now() - cached.at < ttl) return cached.mirrors;
+  if (!cached) {
+    void refreshMirrorList(options);
+    return BOOTSTRAP_MIRRORS.filter((m) => !dead.has(m.key));
+  }
+  void refreshMirrorList(options);
+  return cached.mirrors;
+}
+async function refreshMirrorList(options) {
+  var _a, _b;
+  const url = (_a = options.listUrl) != null ? _a : DEFAULT_LIST_URL;
+  const text = await fetchText(url, (_b = options.listTimeoutMs) != null ? _b : DEFAULT_LIST_TIMEOUT_MS);
+  if (!text) return;
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return;
+  }
+  const mirrors = parseMirrors(parsed).filter((m) => !dead.has(m.key)).slice(0, MAX_MIRRORS);
+  if (mirrors.length > 0) cached = { at: Date.now(), mirrors };
+}
+function buildCandidates(originalUrl, mirrors) {
+  const out = [];
+  let parsed;
+  try {
+    parsed = new URL(originalUrl);
+  } catch {
+    return [{ url: originalUrl, mirror: null }];
+  }
+  if (parsed.protocol !== "https:") return [{ url: originalUrl, mirror: null }];
+  const MAX_CANDIDATES = 3;
+  for (const mirror of mirrors) {
+    if (out.length >= MAX_CANDIDATES) break;
+    if (dead.has(mirror.key)) continue;
+    if (!originalUrl.startsWith(mirror.pathPrefix)) continue;
+    out.push({ url: mirror.base + originalUrl, mirror });
+  }
+  return out;
+}
+function markMirrorDead(key, reason) {
+  if (dead.has(key)) return;
+  dead.add(key);
+  (0, import_plugin_sdk7.log)(`\u955C\u50CF ${key} \u4E0D\u53EF\u7528\uFF0C\u672C\u6B21\u4F1A\u8BDD\u5185\u8DF3\u8FC7\uFF1A${reason}`);
+}
+async function fetchWithFallback(candidates, read, options = {}) {
+  var _a;
+  const mirrorTimeout = (_a = options.mirrorTimeoutMs) != null ? _a : DEFAULT_MIRROR_TIMEOUT_MS;
+  const errors = [];
+  for (const candidate of candidates) {
+    const isMirror = candidate.mirror !== null;
+    try {
+      const parsed = new URL(candidate.url);
+      const bytes = await read(candidate.url, isMirror ? mirrorTimeout : 0, agentFor(parsed));
+      return { bytes, usedMirror: candidate.mirror };
+    } catch (error) {
+      const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+      const raw = error instanceof Error ? error.message : String(error);
+      const message = raw || code || "\u672A\u77E5\u9519\u8BEF";
+      errors.push(`${candidate.mirror ? candidate.mirror.key : "\u539F\u59CB\u6E90"}: ${message}`);
+      if (candidate.mirror) markMirrorDead(candidate.mirror.key, message);
+    }
+  }
+  throw new Error(errors.length ? errors.join("\uFF1B") : "\u6CA1\u6709\u53EF\u7528\u7684\u4E0B\u8F7D\u5730\u5740");
+}
+
+// src/assetPack.ts
 init_overlay();
 var ASSET_DIR = "data://assets";
 var DEFAULT_REPO = "https://github.com/wxichen/aicode-plugins";
 var ASSET_TAG = "pet-assets-v1";
 var CONCURRENCY = 3;
 var MAX_FILE_BYTES = 4 * 1024 * 1024;
+var FILE_TIMEOUT_MS = 6e4;
+var MIRROR_TIMEOUT_MS = 8e3;
 var catalog = [];
 var installed = /* @__PURE__ */ new Set();
 var running = false;
@@ -1323,7 +1674,7 @@ async function loadAssetState() {
 }
 async function listInstalled() {
   try {
-    const result = await (0, import_plugin_sdk7.hostCall)(
+    const result = await (0, import_plugin_sdk8.hostCall)(
       "host.fs.list",
       { path: ASSET_DIR }
     );
@@ -1343,37 +1694,43 @@ function baseUrlFor(file) {
   }
   return `${DEFAULT_REPO}/releases/download/${ASSET_TAG}/${encodeURIComponent(file)}`;
 }
-function fetchBytes(url, timeoutMs = 6e4) {
+function fetchBytes(url, timeoutMs = 6e4, hops = 0) {
   if (cancelled) return Promise.reject(new CancelledError());
+  if (hops > 5) return Promise.reject(new Error("\u91CD\u5B9A\u5411\u6B21\u6570\u8FC7\u591A"));
   return new Promise((resolve, reject) => {
-    const request = (0, import_node_https.get)(url, { timeout: timeoutMs }, (response) => {
-      var _a;
-      activeRequests.delete(request);
-      const status = (_a = response.statusCode) != null ? _a : 0;
-      const location = response.headers.location;
-      if (status >= 300 && status < 400 && location) {
-        response.resume();
-        resolve(fetchBytes(new URL(location, url).toString(), timeoutMs));
-        return;
-      }
-      if (status !== 200) {
-        response.resume();
-        reject(new Error("HTTP " + status));
-        return;
-      }
-      const chunks = [];
-      let size = 0;
-      response.on("data", (chunk) => {
-        size += chunk.length;
-        if (size > MAX_FILE_BYTES) {
-          request.destroy(new Error("\u6587\u4EF6\u8D85\u8FC7 " + MAX_FILE_BYTES + " \u5B57\u8282"));
+    const request = (0, import_node_https2.get)(
+      url,
+      // 部分 CDN 对无 UA 的请求会挂起；带上 UA 与 GitHub 行为一致。
+      { timeout: timeoutMs, headers: { "User-Agent": "aicode-dsh-pet/1.1 (plugin)" } },
+      (response) => {
+        var _a;
+        activeRequests.delete(request);
+        const status = (_a = response.statusCode) != null ? _a : 0;
+        const location = response.headers.location;
+        if (status >= 300 && status < 400 && location) {
+          response.resume();
+          resolve(fetchBytes(new URL(location, url).toString(), timeoutMs, hops + 1));
           return;
         }
-        chunks.push(chunk);
-      });
-      response.on("end", () => resolve(Buffer.concat(chunks)));
-      response.on("error", reject);
-    });
+        if (status !== 200) {
+          response.resume();
+          reject(new Error("HTTP " + status));
+          return;
+        }
+        const chunks = [];
+        let size = 0;
+        response.on("data", (chunk) => {
+          size += chunk.length;
+          if (size > MAX_FILE_BYTES) {
+            request.destroy(new Error("\u6587\u4EF6\u8D85\u8FC7 " + MAX_FILE_BYTES + " \u5B57\u8282"));
+            return;
+          }
+          chunks.push(chunk);
+        });
+        response.on("end", () => resolve(Buffer.concat(chunks)));
+        response.on("error", reject);
+      }
+    );
     activeRequests.add(request);
     request.on("timeout", () => {
       activeRequests.delete(request);
@@ -1386,20 +1743,37 @@ function fetchBytes(url, timeoutMs = 6e4) {
     request.on("close", () => activeRequests.delete(request));
   });
 }
+async function fetchAsset(url) {
+  if (cancelled) throw new CancelledError();
+  const source = getSettings().assetSource;
+  if (source.provider === "custom" || source.mirror === false) {
+    return fetchBytes(url);
+  }
+  const mirrors = await loadMirrors();
+  if (cancelled) throw new CancelledError();
+  const candidates = buildCandidates(url, mirrors);
+  candidates.push({ url, mirror: null });
+  const { bytes } = await fetchWithFallback(
+    candidates,
+    (target, mirrorTimeout) => fetchBytes(target, mirrorTimeout > 0 ? mirrorTimeout : FILE_TIMEOUT_MS),
+    { mirrorTimeoutMs: MIRROR_TIMEOUT_MS }
+  );
+  return bytes;
+}
 async function downloadOne(entry) {
   if (cancelled) return "cancelled";
   const url = baseUrlFor(entry.asset);
   try {
-    const bytes = await fetchBytes(url);
+    const bytes = await fetchAsset(url);
     if (bytes.length === 0) {
-      (0, import_plugin_sdk7.log)(`\u4E0B\u8F7D ${entry.name} \u5931\u8D25\uFF1A\u5185\u5BB9\u4E3A\u7A7A`);
+      (0, import_plugin_sdk8.log)(`\u4E0B\u8F7D ${entry.name} \u5931\u8D25\uFF1A\u5185\u5BB9\u4E3A\u7A7A`);
       return false;
     }
     if (!(bytes[0] === 26 && bytes[1] === 69 && bytes[2] === 223 && bytes[3] === 163)) {
-      (0, import_plugin_sdk7.log)(`\u4E0B\u8F7D ${entry.name} \u5931\u8D25\uFF1A\u4E0D\u662F\u6709\u6548\u7684 webm`);
+      (0, import_plugin_sdk8.log)(`\u4E0B\u8F7D ${entry.name} \u5931\u8D25\uFF1A\u4E0D\u662F\u6709\u6548\u7684 webm`);
       return false;
     }
-    await (0, import_plugin_sdk7.hostCall)("host.fs.writeBinary", {
+    await (0, import_plugin_sdk8.hostCall)("host.fs.writeBinary", {
       path: `${ASSET_DIR}/${entry.name}.webm`,
       base64: bytes.toString("base64")
     });
@@ -1407,7 +1781,7 @@ async function downloadOne(entry) {
     return true;
   } catch (error) {
     if (error instanceof CancelledError || cancelled) return "cancelled";
-    (0, import_plugin_sdk7.log)(`\u4E0B\u8F7D ${entry.name} \u5F02\u5E38\uFF1A${error instanceof Error ? error.message : String(error)}`);
+    (0, import_plugin_sdk8.log)(`\u4E0B\u8F7D ${entry.name} \u5F02\u5E38\uFF1A${error instanceof Error ? error.message : String(error)}`);
     return false;
   }
 }
@@ -1452,7 +1826,7 @@ async function downloadAssetPack() {
   running = true;
   cancelled = false;
   progress = { total: pending.length, done: 0, ok: 0, failed: 0, current: "" };
-  await (0, import_plugin_sdk7.hostCall)("host.fs.mkdir", { path: ASSET_DIR }).catch(() => {
+  await (0, import_plugin_sdk8.hostCall)("host.fs.mkdir", { path: ASSET_DIR }).catch(() => {
   });
   let cursor = 0;
   const worker = async () => {
@@ -1498,7 +1872,7 @@ async function removeAsset(name) {
   const entry = catalog.find((item) => item.name === name);
   if (!entry) return { ok: false, message: "\u6CA1\u6709\u8FD9\u4E2A\u7D20\u6750" };
   if (entry.core) return { ok: false, message: "\u6838\u5FC3\u7D20\u6750\u968F\u63D2\u4EF6\u5305\u5206\u53D1\uFF0C\u4E0D\u80FD\u5355\u72EC\u5220\u9664" };
-  await (0, import_plugin_sdk7.hostCall)("host.fs.delete", { path: `${ASSET_DIR}/${name}.webm` }).catch(() => {
+  await (0, import_plugin_sdk8.hostCall)("host.fs.delete", { path: `${ASSET_DIR}/${name}.webm` }).catch(() => {
   });
   installed.delete(name);
   return { ok: true };
@@ -1649,6 +2023,16 @@ var handlers = {
     const payload = args.payload && typeof args.payload === "object" ? args.payload : {};
     const type = typeof payload.type === "string" ? payload.type : "";
     switch (type) {
+      case "pet.pong": {
+        notifyPong();
+        return { ok: true };
+      }
+      case "pet.diag": {
+        (0, import_plugin_sdk9.log)(
+          `[diag] ${readString(payload, "tag")} | size=${readNumber2(payload, "size", -1)} area=${readNumber2(payload, "areaPercent", -1)} target=${readNumber2(payload, "targetW", -1)}x${readNumber2(payload, "targetH", -1)} canvas=${readNumber2(payload, "canvasW", -1)}x${readNumber2(payload, "canvasH", -1)} css=${readNumber2(payload, "cssW", -1)}x${readNumber2(payload, "cssH", -1)} dpr=${readNumber2(payload, "deviceDpr", -1)} loaded=${isLoaded()}`
+        );
+        return { ok: true };
+      }
       case "pet.ready": {
         await publishSettings();
         await postOverlay({ type: "pet.assets", names: installedAssets() });
@@ -1694,7 +2078,7 @@ var handlers = {
         return { ok: true };
       }
       case "pet.openSettings": {
-        await (0, import_plugin_sdk8.hostCall)("host.tip", {
+        await (0, import_plugin_sdk9.hostCall)("host.tip", {
           title: "\u684C\u5BA0\u8BBE\u7F6E",
           text: "\u5728\u300C\u8BBE\u7F6E \u2192 \u63D2\u4EF6 \u2192 AiCode \u684C\u5BA0 \u2192 \u63D2\u4EF6\u914D\u7F6E\u300D\u91CC\u8C03\u6574\u5916\u89C2\u3001\u52A8\u4F5C\u4E0E\u8BED\u97F3\u3002"
         }).catch(() => {
@@ -1724,7 +2108,7 @@ var handlers = {
   /* ------------------------------------------------------------ 设置与状态 */
   "ui.settings.get": async () => {
     await load();
-    return { settings: settingsPayload(), ...overlayState() };
+    return { settings: settingsPayload(), ready: isLoaded(), ...overlayState() };
   },
   "ui.settings.save": async (args) => {
     await load();
@@ -1895,7 +2279,7 @@ async function sayAloudSafe(text) {
     const { speakAloud: speakAloud2 } = await Promise.resolve().then(() => (init_speech(), speech_exports));
     await speakAloud2(text);
   } catch (error) {
-    (0, import_plugin_sdk8.log)("\u6717\u8BFB\u5931\u8D25\uFF1A" + errorMessage(error));
+    (0, import_plugin_sdk9.log)("\u6717\u8BFB\u5931\u8D25\uFF1A" + errorMessage(error));
   }
 }
-(0, import_plugin_sdk8.definePlugin)({ handlers });
+(0, import_plugin_sdk9.definePlugin)({ handlers });
