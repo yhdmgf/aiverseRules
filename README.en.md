@@ -16,6 +16,12 @@ https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
 
 Then browse and install plugins from this repository. The capabilities a plugin declares are shown before installation; it is enabled once you confirm.
 
+## Third-party plugin repositories
+
+Besides this repository, you can add the following third-party sources in the plugin store to browse more plugins:
+
+- [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) — a third-party plugin collection maintained by liulei92; index: `https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/index.json`
+
 ## Repository layout
 
 ```
