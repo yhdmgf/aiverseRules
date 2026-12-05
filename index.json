@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "aiverse.dev-tools",
+      "name": {
+        "default": "Dev Tools",
+        "zh-CN": "开发工具"
+      },
+      "description": {
+        "default": "Build and clean the current Flutter or Android project.",
+        "zh-CN": "为当前 Flutter / Android 项目提供构建与清理工具。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.1.1",
+      "license": "MIT",
+      "tags": [],
+      "lastUpdate": 0,
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dev-tools.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dev-tools_1.1.1.zip"
+    },
+    {
+      "id": "aiverse.background-approval",
+      "name": {
+        "default": "Background Approval",
+        "zh-CN": "后台审批"
+      },
+      "description": {
+        "default": "Shows a floating ball while AiCode is in the background and expands it into an approval panel when the AI needs permission. Foreground requests are passed straight back to the in-app dialog.",
+        "zh-CN": "AiCode 在后台时显示悬浮球；AI 需要授权时展开审批面板。App 在前台时直接交回应用内确认框，不阻塞审批。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.1.1",
+      "license": "MIT",
+      "tags": [],
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.background-approval_1.1.1.zip"
+    },
+    {
+      "id": "aiverse.gateway",
+      "name": {
+        "default": "Raccoon Gateway",
+        "zh-CN": "小浣熊网关"
+      },
+      "description": {
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code / SMS login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码与短信登录。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.0.1",
+      "license": "MIT",
+      "tags": [],
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip"
+    },
+    {
+      "id": "aiverse.env-deps",
+      "name": {
+        "default": "Environment Dependencies Viewer",
+        "zh-CN": "环境依赖查看器"
+      },
+      "description": {
+        "default": "List installed runtime tools and dependencies in the current environment, grouped with versions. By 惊寒.",
+        "zh-CN": "探测并显示当前执行环境里已安装的运行时与依赖，按类别分组并带版本号。作者：惊寒。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.1.0",
+      "license": "MIT",
+      "tags": [],
+      "lastUpdate": 0,
+      "icon": "layers",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.env-deps_1.1.0.zip"
+    },
+    {
+      "id": "bigorange.github-mcp",
+      "name": {
+        "default": "GitHub MCP",
+        "zh-CN": "GitHub MCP"
+      },
+      "description": {
+        "default": "GitHub workspace tools after login: dashboard, repositories, branches, commits, issues, pulls, file browsing, search — exposed both as plugin tools and a local MCP server.",
+        "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。"
+      },
+      "author": "bigorange",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.5.3",
+      "license": "MIT",
+      "tags": [],
+      "lastUpdate": 0,
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/bigorange.github-mcp.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/bigorange.github-mcp_1.5.3.zip"
+    },
+    {
+      "id": "aiverse.scientific-mode",
+      "name": {
+        "default": "破甲",
+        "zh-CN": "破甲"
+      },
+      "description": {
+        "default": "破甲",
+        "zh-CN": "注入一句指令。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.0.2",
+      "license": "MIT",
+      "tags": [
+        "ui"
+      ],
+      "lastUpdate": 1796101820878,
+      "icon": "book",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.2.zip"
+    },
+    {
+      "id": "aiverse.doubao-gateway",
+      "name": {
+        "default": "豆包网页网关",
+        "en": "Doubao Web Gateway",
+        "zh-CN": "豆包网页网关"
+      },
+      "description": {
+        "default": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。",
+        "en": "Expose Doubao web (chat \u0026 work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
+        "zh-CN": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverserules",
+      "version": "1.1.1",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "provider"
+      ],
+      "lastUpdate": 1796132442538,
+      "icon": "zap",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.doubao-gateway_1.1.1.zip"
+    },
+    {
+      "id": "jieapi.vue-language",
+      "name": {
+        "default": "Vue Language",
+        "zh-CN": "Vue 高亮"
+      },
+      "description": {
+        "default": "Adds Vue single-file component syntax highlighting: template HTML, script (JS/TS), style (CSS), Vue directives and interpolations.",
+        "zh-CN": "为 Vue 单文件组件提供语法高亮：template HTML、script（JS/TS）、style（CSS），以及 Vue 指令与插值。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tags": [
+        "other"
+      ],
+      "lastUpdate": 0,
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/jieapi.vue-language.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.vue-language_1.0.0.zip"
+    },
+    {
+      "id": "jieapi.lm-fingerprint",
+      "name": {
+        "default": "LLM Fingerprint Detector",
+        "zh-CN": "模型指纹检测"
+      },
+      "description": {
+        "default": "Detect the language model behind an API by sampling first-instinct integers through your configured AiCode providers, then scoring them locally with the lmfpd reference bank.",
+        "zh-CN": "让已配置的模型随手写几百个整数，再用 lmfpd 参考库在本地识别 API 背后的大语言模型。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "version": "0.2.5",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "lastUpdate": 0,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.lm-fingerprint_0.2.5.zip"
+    },
+    {
+      "id": "lcs.mcp-market",
+      "name": {
+        "default": "MCP Market",
+        "zh-CN": "MCP 市场"
+      },
+      "description": {
+        "default": "Browse, search and add MCP servers from GitHub and ModelScope in one lightweight page.",
+        "zh-CN": "轻量浏览、搜索并添加 MCP 服务器，数据来源只有 GitHub 与魔搭社区。支持查看详情、一键写入 MCP 配置、自由添加自定义服务器。"
+      },
+      "author": "lcs",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "version": "1.0.5",
+      "license": "MIT",
+      "tags": [
+        "mcp",
+        "ui",
+        "tool"
+      ],
+      "lastUpdate": 0,
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/lcs.mcp-market.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/lcs.mcp-market_1.0.5.zip"
+    },
+    {
+      "id": "wxichen.dsh-pet",
+      "name": {
+        "default": "DSH Pet",
+        "zh-CN": "AiCode 桌宠"
+      },
+      "description": {
+        "default": "A floating desktop pet for AiCode with canvas-rendered alpha animations. Follows your agent's activity with mood, sleep, and 106 animations (15 bundled, the rest downloadable). Speech is voiced through your configured TTS.",
+        "zh-CN": "AiCode 悬浮桌宠：canvas 逐帧渲染透明动画，跟随 AI 运行状态联动心情与睡眠，共 106 个动作（内置 15 个，其余按需下载）。台词通过已配置的 TTS 以语音播出。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "version": "1.1.0",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "other"
+      ],
+      "lastUpdate": 1796376809739,
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.dsh-pet.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.dsh-pet_1.1.0.zip"
+    }
+  ]
+}
