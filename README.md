@@ -16,6 +16,12 @@ https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
 
 即可浏览并安装本仓库的插件。安装前会展示插件声明的能力，确认后启用。
 
+## 第三方插件仓库
+
+除本仓库外，也可在插件商店里添加以下第三方来源，浏览更多插件：
+
+- [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) — liulei92 维护的第三方插件集合；索引：`https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/index.json`
+
 ## 仓库结构
 
 ```
