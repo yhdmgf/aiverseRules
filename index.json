@@ -94,25 +94,6 @@
       "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.clip_1.0.2.zip"
     },
     {
-      "id": "liulei92.gpt-gateway",
-      "name": {
-        "default": "GPT Gateway",
-        "zh-CN": "GPT 网关"
-      },
-      "description": {
-        "default": "Local OpenAI-compatible gateway: begamob v3 reverse proxy (gpt-5-mini / gemini-2.5-pro) + goatchat image generation. Protocol translated from the AI reverse proxy gateway APK and the Chat-AI-APP-2api research.",
-        "zh-CN": "本地 OpenAI 兼容网关：begamob v3 反代（gpt-5-mini / gemini-2.5-pro）+ goatchat 文生图。协议自 AI 反代网关 APK 与 Chat-AI-APP-2api 研究成果移植。"
-      },
-      "author": "liulei92",
-      "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.2",
-      "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/liulei92.gpt-gateway.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/liulei92.gpt-gateway_1.0.2.zip"
-    },
-    {
       "id": "bigorange.github-mcp",
       "name": {
         "default": "GitHub MCP",
@@ -161,7 +142,7 @@
       },
       "description": {
         "default": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。",
-        "en": "Expose Doubao web (chat & work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
+        "en": "Expose Doubao web (chat \u0026 work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
         "zh-CN": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。"
       },
       "author": "aiverse",
@@ -195,8 +176,7 @@
       ],
       "lastUpdate": 0,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/jieapi.vue-language.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.vue-language_1.0.0.zip",
-      "min_plugin_api_version": "1.1.0"
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.vue-language_1.0.0.zip"
     },
     {
       "id": "jieapi.lm-fingerprint",
