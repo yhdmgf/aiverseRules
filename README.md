@@ -31,15 +31,19 @@ aiverseRules/
 │   └── index.schema.json
 ├── scripts/
 │   ├── validate_index.py        # PR 校验：schema、Release 资产、包内清单一致性
-│   └── test_validate_index.py   # 校验脚本自身的单测
+│   ├── test_validate_index.py   # 校验脚本自身的单测
+│   └── package_plugin.py        # 把 sources/<插件> 打成 {id}_{version}.zip
 ├── icons/              # 商店展示用图标，文件名 {id}.png
 ├── sources/            # 本仓库自维护插件的源码（作者归档用，客户端不读取）
 └── .github/workflows/
-    ├── validate-index.yml
+    ├── validate-index.yml       # PR 改 index.json 时校验
+    ├── release-plugin.yml       # 推 plugin/** tag 时打包并发 Release
     └── mirror-gitcode.yml
 ```
 
 插件**包**不在本仓库里（不再提交 zip）。每条索引条目的 `repository` 指向插件自己的仓库，`version` 指定版本；客户端去那个仓库的 **Releases** 里找名为 `{id}_{version}.zip` 的资产。
+
+本仓库自维护插件的发版：改 `sources/<插件>/plugin.json` 的 `version` → 提交 → 打 tag `plugin/<插件id>/<版本>` 并推上去，`release-plugin.yml` 会自动打包成 `{id}_{version}.zip` 挂到 Releases；**不发 tag 就不会有 Release**，只 push 代码只是源码更新。
 
 `sources/` 只在仓库里保留本仓库自维护插件（`aiverse.*`、`bigorange.github-mcp`）的源码，方便改代码和发新版本；它不是商店安装用的东西，客户端完全不读。
 

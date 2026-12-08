@@ -31,15 +31,19 @@ aiverseRules/
 │   └── index.schema.json
 ├── scripts/
 │   ├── validate_index.py        # PR validation: schema, release asset, manifest consistency
-│   └── test_validate_index.py   # unit tests for the validator
+│   ├── test_validate_index.py   # unit tests for the validator
+│   └── package_plugin.py        # pack sources/<plugin> into {id}_{version}.zip
 ├── icons/              # store icons, file name {id}.png
 ├── sources/            # source of the plugins maintained in this repo (archive only, not read by clients)
 └── .github/workflows/
-    ├── validate-index.yml
+    ├── validate-index.yml       # validates index.json changes in PRs
+    ├── release-plugin.yml       # packs and publishes a Release on plugin/** tags
     └── mirror-gitcode.yml
 ```
 
 Packages are not in this repository. Each index entry points `repository` at the plugin's own repository and pins `version`; the client fetches the asset named `{id}_{version}.zip` from that repository's **Releases**.
+
+To release a plugin maintained here: bump `version` in `sources/<plugin>/plugin.json`, commit, then push a tag `plugin/<plugin-id>/<version>` — `release-plugin.yml` builds `{id}_{version}.zip` and attaches it to a Release. No tag means no Release; a plain push only updates the source.
 
 `sources/` keeps the source of the plugins maintained in this repository (`aiverse.*`, `bigorange.github-mcp`) so they can be edited and released from here. It is an author archive only — clients never read it.
 
