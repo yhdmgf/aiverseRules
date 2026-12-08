@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "aiverse.dev-tools",
+      "name": {
+        "default": "Dev Tools",
+        "zh-CN": "开发工具"
+      },
+      "description": {
+        "default": "Build and clean the current Flutter or Android project.",
+        "zh-CN": "为当前 Flutter / Android 项目提供构建与清理工具。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.dev-tools/icons/icon.png"
+    },
+    {
+      "id": "aiverse.background-approval",
+      "name": {
+        "default": "Background Approval",
+        "zh-CN": "后台审批"
+      },
+      "description": {
+        "default": "Shows a floating ball while AiCode is in the background and expands it into an approval panel when the AI needs permission. Foreground requests are passed straight back to the in-app dialog.",
+        "zh-CN": "AiCode 在后台时显示悬浮球；AI 需要授权时展开审批面板。App 在前台时直接交回应用内确认框，不阻塞审批。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "aiverse.gateway",
+      "name": {
+        "default": "Raccoon Gateway",
+        "zh-CN": "小浣熊网关"
+      },
+      "description": {
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code, SMS and web login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码、短信与网页登录。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "provider"
+      ],
+      "version": "1.0.3",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "aiverse.env-deps",
+      "name": {
+        "default": "Environment Dependencies Viewer",
+        "zh-CN": "环境依赖查看器"
+      },
+      "description": {
+        "default": "List installed runtime tools and dependencies in the current environment, grouped with versions. By 惊寒.",
+        "zh-CN": "探测并显示当前执行环境里已安装的运行时与依赖，按类别分组并带版本号。作者：惊寒。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "bigorange.github-mcp",
+      "name": {
+        "zh-CN": "GitHub MCP",
+        "default": "GitHub MCP"
+      },
+      "description": {
+        "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。",
+        "default": "GitHub workspace tools after login: dashboard, repositories, branches, commits, issues, pulls, file browsing, search — exposed both as plugin tools and a local MCP server."
+      },
+      "author": "bigorange",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "mcp"
+      ],
+      "version": "1.5.3",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/bigorange.github-mcp/assets/icon.png"
+    },
+    {
+      "id": "aiverse.scientific-mode",
+      "name": {
+        "default": "破甲",
+        "zh-CN": "破甲"
+      },
+      "description": {
+        "default": "破甲",
+        "zh-CN": "注入一句指令。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "ui"
+      ],
+      "version": "1.0.2",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "aiverse.doubao-gateway",
+      "name": {
+        "default": "Doubao Web Gateway",
+        "zh-CN": "豆包网页网关"
+      },
+      "description": {
+        "default": "Expose Doubao web (chat & work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
+        "zh-CN": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "provider"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "jieapi.vue-language",
+      "name": {
+        "default": "Vue Language",
+        "zh-CN": "Vue 高亮",
+        "en": "Vue Language"
+      },
+      "description": {
+        "default": "Adds Vue single-file component syntax highlighting: template HTML, script (JS/TS), style (CSS), Vue directives and interpolations.",
+        "zh-CN": "为 Vue 单文件组件提供语法高亮：template HTML、script（JS/TS）、style（CSS），以及 Vue 指令与插值。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "other"
+      ],
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.1.0",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/vue-language/icons/icon.png"
+    },
+    {
+      "id": "jieapi.lm-fingerprint",
+      "name": {
+        "default": "LLM Fingerprint Detector",
+        "zh-CN": "模型指纹检测"
+      },
+      "description": {
+        "default": "Detect the language model behind an API by sampling first-instinct integers through your configured AiCode providers, then scoring them locally with the lmfpd reference bank.",
+        "zh-CN": "让已配置的模型随手写几百个整数，再用 lmfpd 参考库在本地识别 API 背后的大语言模型。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "0.2.5",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "lcs.mcp-market",
+      "name": {
+        "default": "MCP Market",
+        "zh-CN": "MCP 市场"
+      },
+      "description": {
+        "default": "Browse, search and add MCP servers from GitHub and ModelScope in one lightweight page.",
+        "zh-CN": "轻量浏览、搜索并添加 MCP 服务器，数据来源只有 GitHub 与魔搭社区。支持查看详情、一键写入 MCP 配置、自由添加自定义服务器。"
+      },
+      "author": "lcs",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "license": "MIT",
+      "tags": [
+        "mcp",
+        "ui",
+        "tool"
+      ],
+      "version": "1.0.5",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "wxichen.dsh-pet",
+      "name": {
+        "default": "DSH Pet",
+        "zh-CN": "AiCode 桌宠"
+      },
+      "description": {
+        "default": "A floating desktop pet for AiCode with canvas-rendered alpha animations. Follows your agent's activity with mood, sleep, and 106 animations (15 bundled, the rest downloadable). Speech is voiced through your configured TTS.",
+        "zh-CN": "AiCode 悬浮桌宠：canvas 逐帧渲染透明动画，跟随 AI 运行状态联动心情与睡眠，共 106 个动作（内置 15 个，其余按需下载）。台词通过已配置的 TTS 以语音播出。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "other"
+      ],
+      "version": "1.1.0",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/dsh-pet/assets/logo.png"
+    },
+    {
+      "id": "wxichen.yunget",
+      "name": {
+        "default": "YunGet Netdisk",
+        "zh-CN": "云取网盘"
+      },
+      "description": {
+        "default": "Give the AI netdisk hands: resolve share links from Quark, UC, Xunlei, 123pan, 115, 139, GuangYa, Lanzou and Baidu, download into the working environment, upload local files back, and manage the drive itself - create folders, rename, move, delete, create share links and save other people's shares. SMS-code and password logins included. Protocol layer is an independent TypeScript implementation based on YunGet (AGPL-3.0); UI follows the AiCode plugin design system.",
+        "zh-CN": "让 AI 直接操作网盘：解析夸克、UC、迅雷、123、115、139、光鸭、蓝奏云与百度的分享链接，把文件高速下载到当前环境，把本地文件上传回网盘，还能建文件夹、改名、移动、删除、建分享与转存别人的分享。支持短信验证码与账号密码登录。协议层参考 YunGet（AGPL-3.0）独立用 TypeScript 实现，界面遵循 AiCode 插件设计系统。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "license": "AGPL-3.0-only",
+      "tags": [
+        "tool",
+        "integration"
+      ],
+      "version": "1.6.1",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/yunget/assets/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/yunget"
+    },
+    {
+      "id": "wxichen.imbridge",
+      "name": {
+        "default": "QQ Bot Bridge",
+        "zh-CN": "QQ 机器人桥接"
+      },
+      "description": {
+        "default": "Drive AiCode from QQ using the official bot. Fill in AppID and AppSecret from q.qq.com and the plugin connects to the QQ gateway itself - no other program, no public IP, no account-ban risk. Only the owner private chat is handled: send plain text to run AiCode sessions and get results back in the chat.",
+        "zh-CN": "用 QQ 官方机器人驱动 AiCode。在 q.qq.com 创建机器人后，把 AppID 与 AppSecret 填进插件，插件自己连 QQ 网关——不用装任何其它程序、不需要公网 IP、没有封号风险。只响应私聊。可开启智能路由：先由插件模型判断意图，问进度和闲聊直接回答不污染上下文，真要干活才交给 AiCode。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool"
+      ],
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/imbridge/icons/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins"
+    },
+    {
+      "id": "plan.planfirst",
+      "name": {
+        "default": "Plan First",
+        "zh-CN": "先问后做"
+      },
+      "description": {
+        "default": "Force every development request through plan-first workflow: propose a plan, ask clarifying questions with selectable options, and only touch files after explicit approval.",
+        "zh-CN": "把「先给方案 → 结构化反问 → 用户同意 → 才开始执行」固化为强制流程：未获批准前拦截写文件与跑命令，每轮对话自动复位批准状态。"
+      },
+      "author": "mira-dawn",
+      "repository": "https://github.com/Mira-dawn/CE",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
+    }
+  ]
+}
