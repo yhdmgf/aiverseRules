@@ -46,7 +46,7 @@ Source directories are named after the plugin id, so the path is predictable —
 
 ## Contributing a plugin
 
-### Option 1: open a pull request (recommended)
+### Open a pull request
 
 Best for plugins whose source should stay public and maintainable.
 
@@ -120,9 +120,6 @@ Best for plugins whose source should stay public and maintainable.
 
    Then open a Pull Request against this repository's `main` branch, describing what the plugin does and which capabilities it needs.
 
-### Option 2: upload through the review console
-
-For plugins that prefer not to go through a PR. Package the plugin in AiVerse's plugin manager and upload it; it enters the review queue. An administrator inspects the package structure and contents in the review console; on approval it is published to this repository automatically (with its source unpacked into `sources/`).
 
 ## Review criteria
 

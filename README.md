@@ -46,7 +46,7 @@ https://github.com/yhdmgf/aiverseRules/tree/main/sources/<插件id>
 
 ## 贡献插件
 
-### 方式一：在源码目录提交 PR（推荐）
+### 在源码目录提交 PR
 
 适合希望源码公开可审阅、后续持续维护的插件。
 
@@ -120,9 +120,6 @@ https://github.com/yhdmgf/aiverseRules/tree/main/sources/<插件id>
 
    然后在 GitHub 上向本仓库 `main` 分支发起 Pull Request，说明插件用途与所需权限。
 
-### 方式二：通过审核后台上传
-
-适合不想走 PR 的插件。在 AiVerse 的插件管理页把插件打包后上传，进入待审核队列；管理员在审核后台人工检查包结构与内容，通过后自动发布到本仓库（同时展开源码到 `sources/`）。
 
 ## 审核标准
 
