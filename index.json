@@ -148,8 +148,8 @@
         "zh-CN": "在容器内运行 CLIProxyAPI（CLI Proxy API），自动注册为 OpenAI 兼容提供商，并在侧栏提供启停、日志与配置入口。"
       },
       "author": "jieapi",
-      "repository": "https://github.com/yhdmgf/aiverse-plugins",
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/jieapi.cpa-gateway/icons/logo.png",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/cpa-gateway/icons/logo.png",
       "license": "MIT",
       "tags": [
         "provider",
