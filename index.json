@@ -138,6 +138,28 @@
       "min_plugin_api_version": "1.0.0"
     },
     {
+      "id": "jieapi.cpa-gateway",
+      "name": {
+        "default": "CPA Gateway",
+        "zh-CN": "CPA 网关"
+      },
+      "description": {
+        "default": "Runs CLIProxyAPI (CLI Proxy API) inside the container, registers it as an OpenAI-compatible provider, and exposes start/stop/logs from the sidebar.",
+        "zh-CN": "在容器内运行 CLIProxyAPI（CLI Proxy API），自动注册为 OpenAI 兼容提供商，并在侧栏提供启停、日志与配置入口。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/jieapi.cpa-gateway/icons/logo.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool",
+        "ui"
+      ],
+      "version": "0.1.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
       "id": "jieapi.vue-language",
       "name": {
         "default": "Vue Language",
