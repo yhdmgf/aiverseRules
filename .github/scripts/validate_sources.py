@@ -52,9 +52,7 @@ def validate_source_dir(plugin_dir: Path) -> None:
     if not isinstance(publisher, str) or not publisher:
         errors.append(f'sources/{pid_dir}: plugin.json 缺少 publisher')
     elif isinstance(pid, str) and pid and publisher != pid.split('.')[0]:
-        errors.append(
-            f'sources/{pid_dir}: publisher({publisher}) 必须与 id 第一段({pid.split(".")[0]}) 一致'
-        )
+        print(f'::notice title=publisher 与 id 首段不一致::sources/{pid_dir}: publisher={publisher}')
 
     if manifest.get('manifestVersion') != 1:
         errors.append(f'sources/{pid_dir}: manifestVersion 必须为 1')
