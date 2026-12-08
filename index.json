@@ -241,6 +241,26 @@
       "version": "1.1.0",
       "min_plugin_api_version": "1.0.0",
       "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/dsh-pet/assets/logo.png"
+    },
+    {
+      "id": "aiverse.qq-bot",
+      "name": {
+        "default": "QQ Bot Bridge",
+        "zh-CN": "QQ 机器人"
+      },
+      "description": {
+        "default": "Bridge Tencent's official QQ bot channel to AiVerse sessions: one independent session per QQ private chat or group, text in and text out.",
+        "zh-CN": "把腾讯官方 QQ 机器人接到 AiVerse：每个 QQ 私聊或群对应一个独立会话，收文本、回文本。需在 q.qq.com 建应用并填 AppID / AppSecret。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool"
+      ],
+      "version": "0.1.0",
+      "min_plugin_api_version": "1.0.0"
     }
   ]
 }
