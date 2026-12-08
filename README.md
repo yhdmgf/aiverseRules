@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
 
 除本仓库外，也可在插件商店里添加以下第三方来源，浏览更多插件：
 
-- [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) — liulei92 维护的第三方插件集合；索引：`https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/index.json`
+- [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) — liulei92 维护的第三方插件集合，6 个插件已收录进本索引（见下表），不用另加来源；他仓库的完整索引：`https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/index.json`
 
 ## 仓库结构
 
@@ -65,6 +65,12 @@ aiverseRules/
 | `wxichen.yunget` 云取网盘 | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
 | `wxichen.imbridge` QQ 机器人桥接 | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
 | `plan.planfirst` 先问后做 | mira-dawn | [Mira-dawn/CE](https://github.com/Mira-dawn/CE) |
+| `liulei92.clip` 剪贴板助手 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.dumate-gateway` 百度搭子网关 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.gpt-gateway` GPT 网关 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.teleai-gateway` 电信网关 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.sv-parser` 流式变体解析 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.purge-lab` 清理实验室 | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
 
 ## 上架流程
 
