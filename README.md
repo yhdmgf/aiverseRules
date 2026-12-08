@@ -79,7 +79,7 @@ AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
 
 - [yhdmgf/aiverse-plugins](https://github.com/yhdmgf/aiverse-plugins) — 官方插件 monorepo，7 个插件
 - [jieapi/aicode-plugins](https://github.com/jieapi/aicode-plugins) — 上游插件仓，本索引收录其中 2 个
-- [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) — 3 个
+- [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) — 1 个（`wxichen.dsh-pet`）
 - [Hakusho1dhsj/wuziqi](https://github.com/Hakusho1dhsj/wuziqi) — 1 个
 - [Mira-dawn/CE](https://github.com/Mira-dawn/CE) — 1 个
 
