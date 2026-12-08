@@ -45,16 +45,16 @@
         "zh-CN": "小浣熊网关"
       },
       "description": {
-        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code / SMS login.",
-        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码与短信登录。"
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code, SMS and web login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码、短信与网页登录。"
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "license": "MIT",
       "tags": [],
-      "lastUpdate": 0,
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.gateway_1.0.1.zip"
+      "lastUpdate": 1796705565653,
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/aiverse.gateway_1.0.3.zip"
     },
     {
       "id": "aiverse.env-deps",
@@ -225,6 +225,75 @@
       "lastUpdate": 1796376809739,
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.dsh-pet.png",
       "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.dsh-pet_1.1.0.zip"
+    },
+    {
+      "id": "wxichen.yunget",
+      "name": {
+        "default": "YunGet Netdisk",
+        "zh-CN": "云取网盘"
+      },
+      "description": {
+        "default": "Give the AI netdisk hands: resolve share links from Quark, UC, Xunlei, 123pan, 115, 139, GuangYa, Lanzou and Baidu, download into the working environment, upload local files back, and manage the drive itself - create folders, rename, move, delete, create share links and save other people's shares. SMS-code and password logins included. Protocol layer is an independent TypeScript implementation based on YunGet (AGPL-3.0); UI follows the AiCode plugin design system.",
+        "zh-CN": "让 AI 直接操作网盘：解析夸克、UC、迅雷、123、115、139、光鸭、蓝奏云与百度的分享链接，把文件高速下载到当前环境，把本地文件上传回网盘，还能建文件夹、改名、移动、删除、建分享与转存别人的分享。支持短信验证码与账号密码登录。协议层参考 YunGet（AGPL-3.0）独立用 TypeScript 实现，界面遵循 AiCode 插件设计系统。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.yunget.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/yunget",
+      "license": "AGPL-3.0-only",
+      "tags": [
+        "tool",
+        "integration"
+      ],
+      "version": "1.6.1",
+      "min_plugin_api_version": "1.0.0",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.yunget_1.6.1.zip",
+      "lastUpdate": 1796705519951
+    },
+    {
+      "id": "wxichen.imbridge",
+      "name": {
+        "default": "QQ Bot Bridge",
+        "zh-CN": "QQ 机器人桥接"
+      },
+      "description": {
+        "default": "Drive AiCode from QQ using the official bot. Fill in AppID and AppSecret from q.qq.com and the plugin connects to the QQ gateway itself - no other program, no public IP, no account-ban risk. Only the owner private chat is handled: send plain text to run AiCode sessions and get results back in the chat.",
+        "zh-CN": "用 QQ 官方机器人驱动 AiCode。在 q.qq.com 创建机器人后，把 AppID 与 AppSecret 填进插件，插件自己连 QQ 网关——不用装任何其它程序、不需要公网 IP、没有封号风险。只响应私聊。可开启智能路由：先由插件模型判断意图，问进度和闲聊直接回答不污染上下文，真要干活才交给 AiCode。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.imbridge.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool"
+      ],
+      "version": "1.0.0",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.imbridge_1.0.0.zip",
+      "lastUpdate": 1796705520252
+    },
+    {
+      "id": "plan.planfirst",
+      "name": {
+        "default": "Plan First",
+        "zh-CN": "先问后做"
+      },
+      "description": {
+        "default": "Force every development request through plan-first workflow: propose a plan, ask clarifying questions with selectable options, and only touch files after explicit approval.",
+        "zh-CN": "把「先给方案 → 结构化反问 → 用户同意 → 才开始执行」固化为强制流程：未获批准前拦截写文件与跑命令，每轮对话自动复位批准状态。"
+      },
+      "author": "mira-dawn",
+      "repository": "https://github.com/Mira-dawn/CE",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.1.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/plan.planfirst.png",
+      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/plan.planfirst_1.1.1.zip",
+      "lastUpdate": 1796705520502
     }
   ]
 }

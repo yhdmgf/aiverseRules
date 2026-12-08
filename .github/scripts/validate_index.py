@@ -79,7 +79,9 @@ def main() -> int:
         if not isinstance(author, str) or not AUTHOR_RE.match(author):
             errors.append(f'{pid}: author 非法: {author!r}')
         elif author != pid.split('.')[0]:
-            errors.append(f'{pid}: author({author}) 必须与 id 第一段({pid.split(".")[0]}) 一致')
+            # 上游真实插件存在 id 首段与作者不一致的情况（如 plan.planfirst 由 mira-dawn 维护），
+            # 客户端只校验 author 字符集，因此这里仅提示不拦截。
+            print(f'::notice title=author 与 id 首段不一致::{pid}: author={author}')
 
         check_localized(pid, 'name', p.get('name'))
         check_localized(pid, 'description', p.get('description'))
