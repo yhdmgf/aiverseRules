@@ -4,7 +4,7 @@
 
 # AiVerse 插件商店仓库
 
-本仓库是 [AiVerse](https://github.com/yhdmgf/AiVerse) 的**插件商店**：托管可安装的插件包（zip）与 `index.json` 索引。用户在 App 的插件商店里添加本仓库地址即可浏览与安装。
+本仓库是 [AiVerse](https://github.com/yhdmgf/AiVerse) 的**插件商店索引**，与 AiCode 插件商店（`jieapi/AiCode-Plugins-Store`）保持同一套格式：仓库里只有一份 `index.json`，**不托管插件包本身**——插件包由各插件自己的 GitHub 仓库以 Release 资产的形式发布。
 
 ## 安装方式
 
@@ -14,7 +14,7 @@
 https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
 ```
 
-即可浏览并安装本仓库的插件。安装前会展示插件声明的能力，确认后启用。
+即可浏览并安装本仓库收录的插件。安装前会展示插件声明的能力，确认后启用。
 
 ## 第三方插件仓库
 
@@ -25,110 +25,99 @@ https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
 ## 仓库结构
 
 ```
-aiverserules/
-├── index.json          # 插件索引：名称 / 简介 / 版本 / 分类 / 更新时间
-├── packages/           # 插件包，文件名 {id}_{version}.zip
-│   └── <id>_<version>.zip
-├── sources/            # 插件源码（审核通过时自动解压展开，可直接在线浏览）
-│   └── <id>/…
-└── icons/              # 插件图标，文件名 {id}.png
+aiverseRules/
+├── index.json          # 插件索引：id / 名称 / 简介 / 作者 / 仓库 / 版本 / 分类
+├── schema/
+│   └── index.schema.json
+├── scripts/
+│   ├── validate_index.py        # PR 校验：schema、Release 资产、包内清单一致性
+│   └── test_validate_index.py   # 校验脚本自身的单测
+├── icons/              # 商店展示用图标，文件名 {id}.png
+└── .github/workflows/
+    ├── validate-index.yml
+    └── mirror-gitcode.yml
 ```
 
-## 插件源码
+插件包不在本仓库里。每条索引条目的 `repository` 指向插件自己的仓库，`version` 指定版本；客户端去那个仓库的 **Releases** 里找名为 `{id}_{version}.zip` 的资产。
 
-审核通过的插件，其源码会自动解压到 `sources/<插件id>/`，可直接在 GitHub 上按文件浏览，无需下载 zip：
+## 收录的插件
 
+| 插件 | 作者 | 仓库 |
+|---|---|---|
+| `aiverse.dev-tools` 开发工具 | aiverse | 本仓库 Releases |
+| `aiverse.background-approval` 后台审批 | aiverse | 本仓库 Releases |
+| `aiverse.gateway` 小浣熊网关 | aiverse | 本仓库 Releases |
+| `aiverse.env-deps` 环境依赖查看器 | aiverse | 本仓库 Releases |
+| `aiverse.scientific-mode` 破甲 | aiverse | 本仓库 Releases |
+| `aiverse.doubao-gateway` 豆包网页网关 | aiverse | 本仓库 Releases |
+| `bigorange.github-mcp` GitHub MCP | bigorange | 本仓库 Releases |
+| `jieapi.vue-language` Vue 高亮 | jieapi | [jieapi/aicode-plugins](https://github.com/jieapi/aicode-plugins) |
+| `jieapi.lm-fingerprint` 模型指纹检测 | jieapi | [jieapi/aicode-plugins](https://github.com/jieapi/aicode-plugins) |
+| `lcs.mcp-market` MCP 市场 | lcs | [Hakusho1dhsj/wuziqi](https://github.com/Hakusho1dhsj/wuziqi) |
+| `wxichen.dsh-pet` AiCode 桌宠 | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
+| `wxichen.yunget` 云取网盘 | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
+| `wxichen.imbridge` QQ 机器人桥接 | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
+| `plan.planfirst` 先问后做 | mira-dawn | [Mira-dawn/CE](https://github.com/Mira-dawn/CE) |
+
+## 上架流程
+
+插件的包发布在**插件自己的仓库**里，本仓库只登记一条索引。两步：
+
+### 一、在自己的插件仓库发 Release
+
+1. 把插件目录打成 `{插件id}_{版本}.zip`，**zip 根目录直接是 `plugin.json`**（不要多套一层目录）。
+2. 在插件仓库新建 Release，把 zip 作为资产上传，资产名必须完全等于 `{插件id}_{版本}.zip`，例如 `wxichen.yunget_1.6.1.zip`。
+3. `plugin.json` 里的 `repository` 必须写成这个插件仓库的地址。
+
+### 二、给本仓库提 PR 改 `index.json`
+
+在 `plugins` 数组**末尾**追加一条（`schema_version` 保持 `1`）：
+
+```json
+{
+  "id": "wxichen.demo",
+  "name": { "default": "Demo", "zh-CN": "示例插件" },
+  "description": { "default": "What it does", "zh-CN": "插件用途" },
+  "author": "wxichen",
+  "repository": "https://github.com/wxichen/aicode-plugins",
+  "license": "MIT",
+  "tags": ["tool"],
+  "version": "1.0.0",
+  "min_plugin_api_version": "1.0.0",
+  "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/demo/assets/icon.png"
+}
 ```
-https://github.com/yhdmgf/aiverseRules/tree/main/sources/<插件id>
-```
 
-源码目录与插件 id 同名，路径规则固定，直接在仓库里按目录浏览即可。
+字段说明：
 
-## 贡献插件
+- 必填：`id`、`name`、`description`、`author`、`repository`。
+- `id` 形如 `作者名.插件名`，两段都只能用小写字母、数字、`-`，且 `author` 必须等于 `id` 的第一段。
+- `version` 省略时客户端取该仓库 semver 最高的 `{id}_*.zip`；写了就精确匹配该版本。
+- `tags` 可选 `provider` / `tool` / `skill` / `agent` / `mcp` / `ui` / `integration` / `editor` / `other`，1–4 个。
+- `name` / `description` 支持多语言映射（`default`、`zh-CN`、`en` 等），但**必须与包内 `plugin.json` 的文字逐字一致**，否则校验不通过。
+- 不要写 `package_url`、`lastUpdate` 这类字段，schema 不允许。
 
-### 在源码目录提交 PR
+### 三、CI 会检查什么
 
-适合希望源码公开可审阅、后续持续维护的插件。
+PR 触发 `validate-index`，跑 `scripts/validate_index.py`：
 
-1. **Fork 本仓库**，克隆到本地：
+- `index.json` 符合 `schema/index.schema.json`；
+- **一次 PR 只能新增、更新或删除一个插件**；
+- 新增条目必须在数组末尾；
+- `repository` 是 GitHub 仓库且没被迁移改名；
+- **PR 作者必须是该仓库的所有者**；
+- 去该仓库 Releases 找 `{id}_{version}.zip`（未写版本则取最新），资产 ≤ 16 MiB；
+- 下载后读 zip 根目录的 `plugin.json`，比对 `id` / `version` / `publisher` / `repository` 与 `name` / `description` 文案。
 
-   ```bash
-   git clone https://github.com/<你的用户名>/aiverseRules.git
-   cd aiverseRules
-   ```
+## 本仓库自有插件怎么发版
 
-2. **在 `sources/` 下新建自己的插件目录**，目录名用插件 id：
+`aiverse.*` 与 `bigorange.github-mcp` 的仓库字段指向本仓库，所以它们的包发在本仓库的 **Releases**：
 
-   ```
-   sources/<你的作者名>.<插件名>/
-   ├── plugin.json       # 插件清单（必需）
-   ├── dist/main.js      # 入口脚本（按 plugin.json 的 runtime.entry）
-   ├── assets/           # 静态资源（可选）
-   └── README.md         # 插件说明（建议）
-   ```
+- Release tag 形如 `plugin/<插件短名>/<版本>`，标题 `{插件id} {版本}`；
+- 资产名 `{插件id}_{版本}.zip`。
 
-   插件 id 规则：`作者名.插件名`，两段都只允许字母、数字、`_`、`-`，长度 1–32。作者名可以包含中文。
-
-3. **编写 `plugin.json`**，最小示例：
-
-   ```json
-   {
-     "manifestVersion": 1,
-     "id": "作者名.插件名",
-     "name": { "default": "My Plugin", "zh-CN": "我的插件" },
-     "version": "1.0.0",
-     "publisher": "作者名",
-     "repository": "https://github.com/yhdmgf/aiverseRules",
-     "description": { "default": "What it does", "zh-CN": "插件用途" },
-     "license": "MIT",
-     "engines": { "pluginApi": "^1.0.0" },
-     "runtime": { "type": "javascript", "entry": "dist/main.js" },
-     "contributes": { }
-   }
-   ```
-
-   > `publisher` 必须与 `id` 的第一段完全一致，否则清单校验不通过。
-
-4. **打包**，把插件目录打成 `{id}_{version}.zip`（zip 根目录直接是 `plugin.json`，不要多套一层目录），放到 `packages/`。
-
-5. **在 `index.json` 的 `plugins` 数组里加一条**（保持 `schema_version: 1`）：
-
-   ```json
-   {
-     "id": "作者名.插件名",
-     "name": { "default": "My Plugin", "zh-CN": "我的插件" },
-     "description": { "default": "What it does", "zh-CN": "插件用途" },
-     "author": "作者名",
-     "repository": "https://github.com/yhdmgf/aiverseRules",
-     "version": "1.0.0",
-     "license": "MIT",
-     "tags": ["tool"],
-     "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/作者名.插件名_1.0.0.zip"
-   }
-   ```
-
-   `tags` 可选值：`provider` / `tool` / `skill` / `agent` / `mcp` / `ui` / `integration` / `other`。
-
-6. **提交并开 PR**：
-
-   ```bash
-   git checkout -b feat/add-<插件id>
-   git add sources/ packages/ index.json
-   git commit -m "feat(plugin): 新增 <插件id> v1.0.0"
-   git push origin feat/add-<插件id>
-   ```
-
-   然后在 GitHub 上向本仓库 `main` 分支发起 Pull Request，说明插件用途与所需权限。
-
-
-## 审核标准
-
-- 包内必须含 `plugin.json`，`manifestVersion` 为 `1`，`publisher` 与 `id` 首段一致。
-- 不得包含 `.php` / `.exe` / `.sh` / `.so` / `.dex` / `.apk` / `.jar` / `.wasm` / `.class` / `.py` 等可执行或脚本文件。
-- 不得有路径穿越（`..`、绝对路径、反斜杠）。
-- 单文件 ≤ 2 MB，整包解压后 ≤ 16 MB。
-- 声明所需能力，不得申请与功能无关的权限。
+上线新版本时：先在本仓库发 Release 上传新 zip，再提 PR 把 `index.json` 里那条的 `version` 改掉。
 
 ## 客户端如何拉取
 
-App 读取 `index.json`，按条目的 `package_url`（有则直连）→ GitHub Releases → 仓库 `packages/` 目录的顺序取包，安装前校验清单 `publisher` 与索引 `author` 一致、`repository` 与索引一致。
+App 读取 `index.json`：条目的 `package_url`（若索引里带了直链）→ 该 `repository` 的 GitHub Releases → 该仓库 `main` 分支 `packages/` 目录，逐级回退。安装前校验包内 `publisher` 与索引 `author` 一致、`repository` 与索引一致。

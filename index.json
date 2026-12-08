@@ -13,12 +13,13 @@
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.1.1",
       "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dev-tools.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.dev-tools_1.1.1.zip"
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/aiverse.dev-tools.png"
     },
     {
       "id": "aiverse.background-approval",
@@ -32,11 +33,12 @@
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.1.1",
       "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.background-approval_1.1.1.zip"
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "aiverse.gateway",
@@ -50,11 +52,12 @@
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.3",
       "license": "MIT",
-      "tags": [],
-      "lastUpdate": 1796705565653,
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/aiverse.gateway_1.0.3.zip"
+      "tags": [
+        "provider"
+      ],
+      "version": "1.0.3",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "aiverse.env-deps",
@@ -68,31 +71,32 @@
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.1.0",
       "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "icon": "layers",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.env-deps_1.1.0.zip"
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.0",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "bigorange.github-mcp",
       "name": {
-        "default": "GitHub MCP",
-        "zh-CN": "GitHub MCP"
+        "zh-CN": "GitHub MCP",
+        "default": "GitHub MCP"
       },
       "description": {
-        "default": "GitHub workspace tools after login: dashboard, repositories, branches, commits, issues, pulls, file browsing, search — exposed both as plugin tools and a local MCP server.",
-        "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。"
+        "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。",
+        "default": "GitHub workspace tools after login: dashboard, repositories, branches, commits, issues, pulls, file browsing, search — exposed both as plugin tools and a local MCP server."
       },
       "author": "bigorange",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.5.3",
       "license": "MIT",
-      "tags": [],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/bigorange.github-mcp.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/bigorange.github-mcp_1.5.3.zip"
+      "tags": [
+        "mcp"
+      ],
+      "version": "1.5.3",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/icons/bigorange.github-mcp.png"
     },
     {
       "id": "aiverse.scientific-mode",
@@ -106,44 +110,39 @@
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.0.2",
       "license": "MIT",
       "tags": [
         "ui"
       ],
-      "lastUpdate": 1796101820878,
-      "icon": "book",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.scientific-mode_1.0.2.zip"
+      "version": "1.0.2",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "aiverse.doubao-gateway",
       "name": {
-        "default": "豆包网页网关",
-        "en": "Doubao Web Gateway",
+        "default": "Doubao Web Gateway",
         "zh-CN": "豆包网页网关"
       },
       "description": {
-        "default": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。",
-        "en": "Expose Doubao web (chat \u0026 work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
+        "default": "Expose Doubao web (chat & work modes, third-party models, Seedream drawing) as a local OpenAI-compatible /v1 endpoint, with DeepSeek-style balance at /v1/user/balance.",
         "zh-CN": "把豆包网页（对话/工作模式、第三方模型、Seedream 绘画）反代成本地 OpenAI 兼容 /v1 接口，/v1/user/balance 返回 DeepSeek 同款余额。"
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverserules",
-      "version": "1.1.1",
       "license": "MIT",
       "tags": [
         "tool",
         "provider"
       ],
-      "lastUpdate": 1796132442538,
-      "icon": "zap",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverserules/main/packages/aiverse.doubao-gateway_1.1.1.zip"
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "jieapi.vue-language",
       "name": {
         "default": "Vue Language",
-        "zh-CN": "Vue 高亮"
+        "zh-CN": "Vue 高亮",
+        "en": "Vue Language"
       },
       "description": {
         "default": "Adds Vue single-file component syntax highlighting: template HTML, script (JS/TS), style (CSS), Vue directives and interpolations.",
@@ -151,14 +150,13 @@
       },
       "author": "jieapi",
       "repository": "https://github.com/jieapi/aicode-plugins",
-      "version": "1.0.0",
       "license": "MIT",
       "tags": [
         "other"
       ],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/jieapi.vue-language.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.vue-language_1.0.0.zip"
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.1.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/jieapi.vue-language.png"
     },
     {
       "id": "jieapi.lm-fingerprint",
@@ -172,14 +170,13 @@
       },
       "author": "jieapi",
       "repository": "https://github.com/jieapi/aicode-plugins",
-      "version": "0.2.5",
       "license": "MIT",
       "tags": [
         "tool",
         "ui"
       ],
-      "lastUpdate": 0,
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/jieapi.lm-fingerprint_0.2.5.zip"
+      "version": "0.2.5",
+      "min_plugin_api_version": "1.0.0"
     },
     {
       "id": "lcs.mcp-market",
@@ -193,16 +190,15 @@
       },
       "author": "lcs",
       "repository": "https://github.com/Hakusho1dhsj/wuziqi",
-      "version": "1.0.5",
       "license": "MIT",
       "tags": [
         "mcp",
         "ui",
         "tool"
       ],
-      "lastUpdate": 0,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/lcs.mcp-market.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/lcs.mcp-market_1.0.5.zip"
+      "version": "1.0.5",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/lcs.mcp-market.png"
     },
     {
       "id": "wxichen.dsh-pet",
@@ -216,15 +212,14 @@
       },
       "author": "wxichen",
       "repository": "https://github.com/wxichen/aicode-plugins",
-      "version": "1.1.0",
       "license": "MIT",
       "tags": [
         "ui",
         "other"
       ],
-      "lastUpdate": 1796376809739,
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.dsh-pet.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.dsh-pet_1.1.0.zip"
+      "version": "1.1.0",
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.dsh-pet.png"
     },
     {
       "id": "wxichen.yunget",
@@ -238,8 +233,6 @@
       },
       "author": "wxichen",
       "repository": "https://github.com/wxichen/aicode-plugins",
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.yunget.png",
-      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/yunget",
       "license": "AGPL-3.0-only",
       "tags": [
         "tool",
@@ -247,8 +240,8 @@
       ],
       "version": "1.6.1",
       "min_plugin_api_version": "1.0.0",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.yunget_1.6.1.zip",
-      "lastUpdate": 1796705519951
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.yunget.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/yunget"
     },
     {
       "id": "wxichen.imbridge",
@@ -262,16 +255,15 @@
       },
       "author": "wxichen",
       "repository": "https://github.com/wxichen/aicode-plugins",
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.imbridge.png",
-      "homepage": "https://github.com/wxichen/aicode-plugins",
       "license": "MIT",
       "tags": [
         "integration",
         "tool"
       ],
       "version": "1.0.0",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/wxichen.imbridge_1.0.0.zip",
-      "lastUpdate": 1796705520252
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/wxichen.imbridge.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins"
     },
     {
       "id": "plan.planfirst",
@@ -290,10 +282,8 @@
         "tool"
       ],
       "version": "1.1.1",
-      "min_plugin_api_version": "1.1.0",
-      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/plan.planfirst.png",
-      "package_url": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/packages/plan.planfirst_1.1.1.zip",
-      "lastUpdate": 1796705520502
+      "min_plugin_api_version": "1.0.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/icons/plan.planfirst.png"
     }
   ]
 }
