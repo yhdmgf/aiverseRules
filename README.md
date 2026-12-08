@@ -33,12 +33,15 @@ aiverseRules/
 │   ├── validate_index.py        # PR 校验：schema、Release 资产、包内清单一致性
 │   └── test_validate_index.py   # 校验脚本自身的单测
 ├── icons/              # 商店展示用图标，文件名 {id}.png
+├── sources/            # 本仓库自维护插件的源码（作者归档用，客户端不读取）
 └── .github/workflows/
     ├── validate-index.yml
     └── mirror-gitcode.yml
 ```
 
-插件包不在本仓库里。每条索引条目的 `repository` 指向插件自己的仓库，`version` 指定版本；客户端去那个仓库的 **Releases** 里找名为 `{id}_{version}.zip` 的资产。
+插件**包**不在本仓库里（不再提交 zip）。每条索引条目的 `repository` 指向插件自己的仓库，`version` 指定版本；客户端去那个仓库的 **Releases** 里找名为 `{id}_{version}.zip` 的资产。
+
+`sources/` 只在仓库里保留本仓库自维护插件（`aiverse.*`、`bigorange.github-mcp`）的源码，方便改代码和发新版本；它不是商店安装用的东西，客户端完全不读。
 
 ## 收录的插件
 
