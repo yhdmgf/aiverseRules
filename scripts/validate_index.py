@@ -162,7 +162,7 @@ def repository_key(entry):
     return tuple(part.lower() for part in repository) if repository else None
 
 
-def changed_plugins(base, current):
+def changed_plugins(base, current, allow_bulk=False):
     removed = [base[plugin_id] for plugin_id in sorted(base.keys() - current.keys())]
     changed = []
     for plugin_id, plugin in current.items():
@@ -171,10 +171,18 @@ def changed_plugins(base, current):
             continue
         changed.append(plugin)
     total = len(removed) + len(changed)
-    if total > 1:
+    if total > 1 and not allow_bulk:
         error(f"一个上架 PR 最多只能新增、更新或删除一个插件，本次涉及 {total} 个，请拆分 PR")
         return [], []
-    if changed:
+    if allow_bulk and total > 1:
+        # 维护者批量上架：新增的必须整批追加在数组末尾，且保持原顺序。
+        new_ids = [plugin["id"] for plugin in changed if plugin["id"] not in base]
+        tail_ids = list(current.keys())[-len(new_ids):] if new_ids else []
+        if new_ids and new_ids != tail_ids:
+            error("批量新增时必须整批追加到 plugins 数组末尾，且保持顺序")
+            return [], []
+        print(f"批量变更 {total} 个插件（维护者）")
+    elif changed:
         plugin_id = changed[0]["id"]
         is_new = plugin_id not in base
         if is_new and plugin_id != next(reversed(current)):
@@ -430,7 +438,7 @@ def check_plugin(plugin, pr_author_id=None):
         error(f"{plugin_id}: {exc}")
 
 
-def validate_index(index_path, schema_path, base_path, pr_author_id):
+def validate_index(index_path, schema_path, base_path, pr_author_id, allow_bulk=False):
     index = load_index(index_path)
     if index is None:
         return 0
@@ -443,7 +451,7 @@ def validate_index(index_path, schema_path, base_path, pr_author_id):
         base_plugins = plugins_by_id(base, "目标分支索引")
         if errors:
             return 0
-        plugins, removed = changed_plugins(base_plugins, current)
+        plugins, removed = changed_plugins(base_plugins, current, allow_bulk=allow_bulk)
         if errors:
             return 0
         for old in removed:
@@ -467,13 +475,26 @@ def main():
     parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     parser.add_argument("--base-index", type=Path, help="PR 目标分支的索引文件")
     parser.add_argument("--pr-author-id", type=int, help="GitHub 事件中的 PR 作者账号 ID")
+    parser.add_argument(
+        "--maintainer-id",
+        type=int,
+        help="仓库所有者账号 ID；维护者本人提 PR 时可代他人上架，且允许一次批量",
+    )
     args = parser.parse_args()
     if (args.base_index is None) != (args.pr_author_id is None):
         parser.error("--base-index 和 --pr-author-id 必须一起使用")
     if args.pr_author_id is not None and args.pr_author_id <= 0:
         parser.error("--pr-author-id 必须是正整数")
 
-    count = validate_index(args.index, args.schema, args.base_index, args.pr_author_id)
+    maintainer = args.maintainer_id is not None and args.pr_author_id == args.maintainer_id
+    author_id = None if maintainer else args.pr_author_id
+    count = validate_index(
+        args.index,
+        args.schema,
+        args.base_index,
+        author_id,
+        allow_bulk=maintainer,
+    )
 
     print()
     if warnings:
