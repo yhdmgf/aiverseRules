@@ -259,7 +259,7 @@
         "integration",
         "tool"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "min_plugin_api_version": "1.0.0"
     }
   ]
