@@ -1,0 +1,161 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jieapi/AiCode/main/plugins/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "wxichen.dsh-pet",
+  "name": {
+    "default": "DSH Pet",
+    "zh-CN": "AiCode 桌宠"
+  },
+  "version": "1.1.0",
+  "publisher": "wxichen",
+  "repository": "https://github.com/wxichen/aicode-plugins",
+  "description": {
+    "default": "A floating desktop pet for AiCode with canvas-rendered alpha animations. Follows your agent's activity with mood, sleep, and 106 animations (15 bundled, the rest downloadable). Speech is voiced through your configured TTS.",
+    "zh-CN": "AiCode 悬浮桌宠：canvas 逐帧渲染透明动画，跟随 AI 运行状态联动心情与睡眠，共 106 个动作（内置 15 个，其余按需下载）。台词通过已配置的 TTS 以语音播出。"
+  },
+  "license": "MIT",
+  "icon": "assets/logo.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "contributes": {
+    "modelAccess": {
+      "purpose": "按使用者配置的人设，为桌宠生成语音台词与状态反馈"
+    },
+    "configPage": "pages/config.html",
+    "overlay": {
+      "purpose": "显示 AiCode 桌宠、运行状态与动画反馈",
+      "surfaces": [
+        {
+          "id": "pet",
+          "page": "pages/pet.html",
+          "width": 240,
+          "height": 300,
+          "draggable": true,
+          "snap": "both"
+        }
+      ]
+    },
+    "uiEntries": [
+      {
+        "id": "settings",
+        "title": {
+          "default": "DSH Pet Settings",
+          "zh-CN": "桌宠设置"
+        },
+        "slot": "settings.ai",
+        "page": "pages/config.html",
+        "icon": "zap"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "boot",
+        "event": "app.started",
+        "handler": "hooks.boot"
+      },
+      {
+        "id": "enabled",
+        "event": "plugin.enabled",
+        "handler": "hooks.enabled"
+      },
+      {
+        "id": "disabled",
+        "event": "plugin.disabled",
+        "handler": "hooks.disabled"
+      },
+      {
+        "id": "run-started",
+        "event": "agent.run.started",
+        "handler": "hooks.runStarted"
+      },
+      {
+        "id": "tool-started",
+        "event": "agent.tool.started",
+        "handler": "hooks.toolStarted"
+      },
+      {
+        "id": "tool-finished",
+        "event": "agent.tool.finished",
+        "handler": "hooks.toolFinished"
+      },
+      {
+        "id": "run-finished",
+        "event": "agent.run.finished",
+        "handler": "hooks.runFinished"
+      }
+    ],
+    "tools": [
+      {
+        "id": "say",
+        "title": {
+          "default": "Pet Says",
+          "zh-CN": "让桌宠说话"
+        },
+        "description": {
+          "default": "Have the AiCode pet speak a short line aloud through the configured TTS.",
+          "zh-CN": "让 AiCode 桌宠用已配置的 TTS 说一句简短的话。"
+        },
+        "inputSchema": "schemas/say.input.json",
+        "handler": "tools.say"
+      },
+      {
+        "id": "listAnimations",
+        "title": {
+          "default": "List Pet Animations",
+          "zh-CN": "列出桌宠动画"
+        },
+        "description": {
+          "default": "List the pet animation clips with their categories and whether they are installed.",
+          "zh-CN": "列出桌宠可用的动画素材、所属分类以及是否已下载。"
+        },
+        "inputSchema": "schemas/list-animations.input.json",
+        "handler": "tools.listAnimations"
+      },
+      {
+        "id": "play",
+        "title": {
+          "default": "Play Pet Animation",
+          "zh-CN": "播放桌宠动作"
+        },
+        "description": {
+          "default": "Play one bundled or downloaded pet animation by its name.",
+          "zh-CN": "按素材名播放一段桌宠动画。"
+        },
+        "inputSchema": "schemas/play.input.json",
+        "handler": "tools.play"
+      },
+      {
+        "id": "sleep",
+        "title": {
+          "default": "Toggle Pet Sleep",
+          "zh-CN": "切换桌宠睡眠"
+        },
+        "description": {
+          "default": "Put the pet to sleep, wake it up, or toggle its sleep state.",
+          "zh-CN": "让桌宠睡觉、叫醒，或切换当前睡眠状态。"
+        },
+        "inputSchema": "schemas/sleep.input.json",
+        "handler": "tools.sleep"
+      },
+      {
+        "id": "interact",
+        "title": {
+          "default": "Interact With Pet",
+          "zh-CN": "和桌宠互动"
+        },
+        "description": {
+          "default": "Pet or feed the floating pet, or ask it to cheer you up. Raises its mood and shows a response line.",
+          "zh-CN": "摸头、喂食或请桌宠说句鼓励的话，会提升心情值并显示一句回应。"
+        },
+        "inputSchema": "schemas/interact.input.json",
+        "handler": "tools.interact"
+      }
+    ]
+  }
+}

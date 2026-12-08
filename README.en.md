@@ -33,12 +33,15 @@ aiverseRules/
 │   ├── validate_index.py        # PR validation: schema, release asset, manifest consistency
 │   └── test_validate_index.py   # unit tests for the validator
 ├── icons/              # store icons, file name {id}.png
+├── sources/            # source of the plugins maintained in this repo (archive only, not read by clients)
 └── .github/workflows/
     ├── validate-index.yml
     └── mirror-gitcode.yml
 ```
 
 Packages are not in this repository. Each index entry points `repository` at the plugin's own repository and pins `version`; the client fetches the asset named `{id}_{version}.zip` from that repository's **Releases**.
+
+`sources/` keeps the source of the plugins maintained in this repository (`aiverse.*`, `bigorange.github-mcp`) so they can be edited and released from here. It is an author archive only — clients never read it.
 
 ## Plugins listed here
 
