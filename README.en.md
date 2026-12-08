@@ -65,6 +65,12 @@ To release a plugin maintained here: bump `version` in `sources/<plugin>/plugin.
 | `wxichen.yunget` | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
 | `wxichen.imbridge` | wxichen | [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) |
 | `plan.planfirst` | mira-dawn | [Mira-dawn/CE](https://github.com/Mira-dawn/CE) |
+| `liulei92.clip` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.dumate-gateway` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.gpt-gateway` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.teleai-gateway` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.sv-parser` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
+| `liulei92.purge-lab` | liulei92 | [liulei92/aiverse-plugins](https://github.com/liulei92/aiverse-plugins) |
 
 ## Listing a plugin
 
