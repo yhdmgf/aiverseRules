@@ -1,6 +1,6 @@
 name: Mirror to GitCode
 
-# 触发：任何 push 到 main（含后端审核通过后经 API 发布插件/index.json 的提交）+ 支持手动触发
+# 触发：任何 push 到 main（含索引更新提交）+ 支持手动触发
 on:
   push:
     branches: [main]
