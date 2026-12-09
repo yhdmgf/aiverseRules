@@ -63,6 +63,26 @@
       "min_plugin_api_version": "1.0.0"
     },
     {
+      "id": "jieapi.github",
+      "name": {
+        "default": "GitHub",
+        "zh-CN": "GitHub"
+      },
+      "description": {
+        "default": "Browse and act on pull requests, issues and Actions runs of the current workspace repository with the gh CLI.",
+        "zh-CN": "在当前工作区仓库上查看与处理 Pull request、Issue 与 Actions 运行，数据由容器内 gh CLI 提供。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool"
+      ],
+      "version": "0.1.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
       "id": "jieapi.vue-language",
       "name": {
         "default": "Vue Language",
