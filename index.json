@@ -134,7 +134,7 @@
         "zh-CN": "为当前 Flutter / Android 项目提供构建与清理工具。"
       },
       "author": "community",
-      "repository": "https://github.com/community/dev-tools",
+      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/community.dev-tools_1.1.1.zip",
       "logo": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/icons/community.dev-tools.png",
       "license": "MIT",
@@ -155,7 +155,7 @@
         "zh-CN": "AiCode 在后台时显示悬浮球；AI 需要授权时展开审批面板。App 在前台时直接交回应用内确认框，不阻塞审批。"
       },
       "author": "demo",
-      "repository": "https://github.com/jieapi/AiCode",
+      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/demo.background-approval_1.1.1.zip",
       "license": "MIT",
       "tags": [
@@ -175,7 +175,7 @@
         "zh-CN": "探测并显示当前执行环境里已安装的运行时与依赖，按类别分组并带版本号。作者：惊寒。"
       },
       "author": "jinghan",
-      "repository": "https://github.com/jinghan/env-deps-muse",
+      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/jinghan.env-deps_1.1.0.zip",
       "license": "MIT",
       "tags": [
@@ -195,7 +195,7 @@
         "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码与短信登录。"
       },
       "author": "raccoon",
-      "repository": "https://github.com/raccoon-gateway/raccoon-gateway-plugin",
+      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/raccoon.gateway_1.0.1.zip",
       "license": "MIT",
       "tags": [
@@ -215,7 +215,7 @@
         "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。"
       },
       "author": "bigorange",
-      "repository": "https://github.com/bigorange/nox-github-mcp",
+      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/bigorange.github-mcp_1.5.2.zip",
       "logo": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/icons/bigorange.github-mcp.png",
       "license": "MIT",
