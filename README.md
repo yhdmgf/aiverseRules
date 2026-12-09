@@ -5,7 +5,13 @@
 本仓库是 AiVerse 的插件索引仓库，仅维护一个 `index.json`，用于描述商店里有哪些插件、各自从哪个仓库的哪个 Release 取包。
 
 插件源码与安装包都不在本仓库。官方插件在 [yhdmgf/aiverse-plugins](https://github.com/yhdmgf/aiverse-plugins)，第三方插件由作者维护在自己的仓库；每个插件通过源码仓库的 Release 发布安装包，资产文件名固定为 `{id}_{version}.zip`。
+## 插件源
 
+在 AiVerse 的「插件 → 插件源」里粘贴下面这一条，即可订阅 aiverse 官方插件源：
+
+```text
+https://raw.githubusercontent.com/yhdmgf/aiverseRules/main/index.json
+```
 ## 客户端下载
 
 AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
@@ -74,15 +80,6 @@ AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
 ```
 
 取值顺序：完整标签（`zh-CN`）→ 语言部分（`zh`）→ `default` → `en` → 第一项。标签统一小写、`-` 分隔。
-
-## 已收录的源码仓库
-
-- [yhdmgf/aiverse-plugins](https://github.com/yhdmgf/aiverse-plugins) — 官方插件 monorepo，7 个插件
-- [jieapi/aicode-plugins](https://github.com/jieapi/aicode-plugins) — 上游插件仓，本索引收录其中 2 个
-- [wxichen/aicode-plugins](https://github.com/wxichen/aicode-plugins) — 1 个（`wxichen.dsh-pet`）
-- [Hakusho1dhsj/wuziqi](https://github.com/Hakusho1dhsj/wuziqi) — 1 个
-- [Mira-dawn/CE](https://github.com/Mira-dawn/CE) — 1 个
-
 ## Release 规范
 
 - 资产文件名为 `{id}_{version}.zip`，zip 根目录直接是 `plugin.json`；
