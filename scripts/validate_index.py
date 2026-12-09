@@ -288,6 +288,24 @@ def download_asset(asset, plugin_id):
     return data
 
 
+def download_direct(url, plugin_id):
+    """直链条目（package_url）直接下载，不经过 GitHub Release。"""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        error(f"{plugin_id}: package_url 必须是 https 地址")
+        return None
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            data = response.read(MAX_ARCHIVE_BYTES + 1)
+    except urllib.error.URLError as exc:
+        error(f"{plugin_id}: 下载 package_url 失败: {exc}")
+        return None
+    if len(data) > MAX_ARCHIVE_BYTES:
+        error(f"{plugin_id}: package_url 包超过 16 MiB")
+        return None
+    return data
+
+
 def read_manifest(data, plugin_id):
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -384,6 +402,28 @@ def check_plugin(plugin, pr_author_id=None):
         error(f"{plugin_id}: repository 不是 GitHub 仓库地址")
         return
     owner, repo = repository
+    package_url = plugin.get("package_url")
+    if isinstance(package_url, str) and package_url:
+        # 商店直链条目：包托管在第三方商店的 raw 地址，作者仓库可能没有 release，
+        # 因此只校验包本身（id / version / publisher），仓库与文本差异仅告警。
+        data = download_direct(package_url, plugin_id)
+        if data is None:
+            return
+        manifest = read_manifest(data, plugin_id)
+        if manifest is None:
+            return
+        before = len(errors)
+        if manifest.get("id") != plugin_id:
+            error(f"{plugin_id}: 包内 id 为 {manifest.get('id')!r}")
+        if version and manifest.get("version") != version:
+            error(f"{plugin_id}: 包内 version 为 {manifest.get('version')!r}")
+        if manifest.get("publisher") != plugin.get("author"):
+            error(f"{plugin_id}: 包内 publisher 为 {manifest.get('publisher')!r}")
+        if manifest.get("repository") != plugin.get("repository"):
+            warning(f"{plugin_id}: 包内 repository 与索引不同，按索引展示")
+        if len(errors) == before:
+            print(f"OK: {plugin_id} {version or manifest.get('version')} (直链)")
+        return
     try:
         repository_info = api_get(f"/repos/{owner}/{repo}")
         if repository_info is None:

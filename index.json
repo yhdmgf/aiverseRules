@@ -124,6 +124,108 @@
       "min_plugin_api_version": "1.0.0"
     },
     {
+      "id": "community.dev-tools",
+      "name": {
+        "default": "Dev Tools",
+        "zh-CN": "开发工具"
+      },
+      "description": {
+        "default": "Build and clean the current Flutter or Android project.",
+        "zh-CN": "为当前 Flutter / Android 项目提供构建与清理工具。"
+      },
+      "author": "community",
+      "repository": "https://github.com/community/dev-tools",
+      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/community.dev-tools_1.1.1.zip",
+      "logo": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/icons/community.dev-tools.png",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "demo.background-approval",
+      "name": {
+        "default": "Background Approval",
+        "zh-CN": "后台审批"
+      },
+      "description": {
+        "default": "Shows a floating ball while AiCode is in the background and expands it into an approval panel when the AI needs permission. Foreground requests are passed straight back to the in-app dialog.",
+        "zh-CN": "AiCode 在后台时显示悬浮球；AI 需要授权时展开审批面板。App 在前台时直接交回应用内确认框，不阻塞审批。"
+      },
+      "author": "demo",
+      "repository": "https://github.com/jieapi/AiCode",
+      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/demo.background-approval_1.1.1.zip",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "jinghan.env-deps",
+      "name": {
+        "default": "Environment Dependencies Viewer",
+        "zh-CN": "环境依赖查看器"
+      },
+      "description": {
+        "default": "List installed runtime tools and dependencies in the current environment, grouped with versions. By 惊寒.",
+        "zh-CN": "探测并显示当前执行环境里已安装的运行时与依赖，按类别分组并带版本号。作者：惊寒。"
+      },
+      "author": "jinghan",
+      "repository": "https://github.com/jinghan/env-deps-muse",
+      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/jinghan.env-deps_1.1.0.zip",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "raccoon.gateway",
+      "name": {
+        "default": "Raccoon Gateway",
+        "zh-CN": "小浣熊网关"
+      },
+      "description": {
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code / SMS login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码与短信登录。"
+      },
+      "author": "raccoon",
+      "repository": "https://github.com/raccoon-gateway/raccoon-gateway-plugin",
+      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/raccoon.gateway_1.0.1.zip",
+      "license": "MIT",
+      "tags": [
+        "provider"
+      ],
+      "version": "1.0.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "bigorange.github-mcp",
+      "name": {
+        "default": "GitHub MCP",
+        "zh-CN": "GitHub MCP"
+      },
+      "description": {
+        "default": "GitHub workspace tools after login: dashboard, repositories, branches, commits, issues, pulls, file browsing, search — exposed both as plugin tools and a local MCP server.",
+        "zh-CN": "登录 GitHub 后自动获取你的仓库项目：账号工作台、仓库列表与详情、语言构成、分支、提交、Issue/PR、代码浏览与搜索，全部工具同时以本地 MCP 服务对外提供，可接入任意 MCP 客户端。"
+      },
+      "author": "bigorange",
+      "repository": "https://github.com/bigorange/nox-github-mcp",
+      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/bigorange.github-mcp_1.5.2.zip",
+      "logo": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/icons/bigorange.github-mcp.png",
+      "license": "MIT",
+      "tags": [
+        "mcp"
+      ],
+      "version": "1.5.2",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
       "id": "lcs.mcp-market",
       "name": {
         "default": "MCP Market",
