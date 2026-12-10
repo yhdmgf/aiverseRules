@@ -288,6 +288,27 @@ def download_asset(asset, plugin_id):
     return data
 
 
+def probe_status(url):
+    """只探测地址状态码，不下载内容；HEAD 不支持时退回 GET。
+
+    返回 (状态码, 失败原因)；网络层失败时状态码为 None。
+    """
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return None, "不是 https 地址"
+    for method in ("HEAD", "GET"):
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status, ""
+        except urllib.error.HTTPError as exc:
+            if method == "HEAD" and exc.code in (403, 405, 501):
+                continue
+            return exc.code, ""
+        except urllib.error.URLError as exc:
+            return None, str(exc.reason)
+    return None, "HEAD 与 GET 都无法探测"
+
+
 def download_direct(url, plugin_id):
     """直链条目（package_url）直接下载，不经过 GitHub Release。"""
     if not isinstance(url, str) or not url.startswith("https://"):
@@ -297,11 +318,22 @@ def download_direct(url, plugin_id):
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             data = response.read(MAX_ARCHIVE_BYTES + 1)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            error(f"{plugin_id}: package_url 返回 404，直链已失效（插件可能已下架），请删除该条目或换成可用地址")
+        elif exc.code in (401, 403):
+            error(f"{plugin_id}: package_url 返回 {exc.code}，直链被拒绝访问（可能需要登录或已设为私有）")
+        else:
+            error(f"{plugin_id}: 下载 package_url 失败: HTTP {exc.code}")
+        return None
     except urllib.error.URLError as exc:
         error(f"{plugin_id}: 下载 package_url 失败: {exc}")
         return None
     if len(data) > MAX_ARCHIVE_BYTES:
         error(f"{plugin_id}: package_url 包超过 16 MiB")
+        return None
+    if not data[:2] == b"PK":
+        error(f"{plugin_id}: package_url 返回的内容不是 ZIP 包（可能返回了 404 页面或 HTML）")
         return None
     return data
 
@@ -402,8 +434,22 @@ def check_plugin(plugin, pr_author_id=None):
         error(f"{plugin_id}: repository 不是 GitHub 仓库地址")
         return
     owner, repo = repository
+    logo = plugin.get("logo")
+    if isinstance(logo, str) and logo.startswith("https://"):
+        status, reason = probe_status(logo)
+        if status == 404:
+            warning(f"{plugin_id}: logo 直链 404，商店里会缺图标")
+        elif status is None:
+            warning(f"{plugin_id}: logo 探测失败（{reason}），跳过")
     package_url = plugin.get("package_url")
     if isinstance(package_url, str) and package_url:
+        # 先探测状态码：直链 404 是最常见的“插件已下架但索引没删”，要给出明确提示。
+        status, reason = probe_status(package_url)
+        if status == 404:
+            error(f"{plugin_id}: package_url 返回 404，直链已失效（插件可能已下架），请删除该条目或换成可用地址")
+            return
+        if status is None:
+            warning(f"{plugin_id}: package_url 探测失败（{reason}），继续尝试下载")
         # 商店直链条目：包托管在第三方商店的 raw 地址，作者仓库可能没有 release，
         # 因此只校验包本身（id / version / publisher），仓库与文本差异仅告警。
         data = download_direct(package_url, plugin_id)
