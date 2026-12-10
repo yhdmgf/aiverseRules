@@ -106,7 +106,7 @@
       },
       "description": {
         "default": "破甲",
-        "zh-CN": "注入一句指令。"
+        "zh-CN": "注入内容存放在 content/90-scientific-mode.md，页面负责部署。"
       },
       "author": "aiverse",
       "repository": "https://github.com/yhdmgf/aiverse-plugins",
@@ -114,7 +114,7 @@
       "tags": [
         "ui"
       ],
-      "version": "1.0.2",
+      "version": "1.0.6",
       "min_plugin_api_version": "1.0.0"
     },
     {
