@@ -31,16 +31,34 @@ AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
 │   └── index.schema.json
 ├── scripts/
 │   ├── validate_index.py
-│   └── test_validate_index.py
+│   ├── test_validate_index.py
+│   ├── update_stats.py
+│   └── test_update_stats.py
 └── .github/
     └── workflows/
-        └── validate-index.yml
+        ├── validate-index.yml
+        └── update-stats.yml
 ```
 
 - `index.json`：插件索引的唯一数据文件。
 - `schema/index.schema.json`：索引的 JSON Schema，供编辑器和校验工具检查格式。
 - `scripts/validate_index.py`：本地与 CI 共用的校验脚本。
+- `scripts/update_stats.py`：采集各插件仓库的 Star 与下载量，生成商店热榜快照（发布在 `data` 分支）。
 - `.github/workflows/validate-index.yml`：推送到 `main` 或提交 PR 时自动校验。
+- `.github/workflows/update-stats.yml`：每天 UTC 20:00（北京 04:00）刷新热榜快照。
+
+## 插件热榜数据
+
+App 的商店「热榜」按 6 小时一段轮换，数据来自本仓库 `data` 分支根部的 `stats.json`，地址固定为：
+
+```text
+https://raw.githubusercontent.com/yhdmgf/aiverserules/data/stats.json
+```
+
+- 内容为 `schema_version: 3`，含各插件近期热度 `score`、源码仓库 `repository`，以及当天剩余时段的推荐名单 `periods[].recommendations`；
+- 由 `update-stats.yml` 自动生成：先跑 `scripts/test_update_stats.py`，再执行 `scripts/update_stats.py`，把结果作为单独的快照提交推送到 `data` 分支（`data` 分支只有 `stats.json`，不随 `main` 变化）；
+- 首次运行会自行创建 `data` 分支；仓库没有该分支或没有 `stats.json` 时，App 只是不显示热榜，不影响商店列表正常使用；
+- 本地预览：`GITHUB_TOKEN=... python3 scripts/update_stats.py --dry-run`。
 
 ## 索引格式
 
