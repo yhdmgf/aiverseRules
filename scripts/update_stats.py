@@ -362,8 +362,16 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
     previous = load_previous(output_path)
     last_run = parse_iso(previous.get("generated_at"))
     if last_run is not None and last_run >= start:
-        print("本时段已有统计，保留现有名单")
-        return 0
+        has_scores = any(
+            entry.get("score") is not None
+            for entry in previous.get("plugins", {}).values()
+        )
+        if has_scores:
+            print("本时段已有统计，保留现有名单")
+            return 0
+        # 冷启动快照（全部 score 为 null）不算定稿：再跑一次补采累计下载量，
+        # 让热榜在首日也能排出来。
+        print("本时段只有冷启动名单，重新采样")
 
     fresh, attempted, succeeded = collect_metrics(plugins, token, fetch)
     if attempted > 0 and succeeded == 0:
