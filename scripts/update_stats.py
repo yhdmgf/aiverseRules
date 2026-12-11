@@ -239,7 +239,16 @@ def trend_scores(samples, today):
             medians[offset] = median(values.values())
 
     if not medians:
-        return dict.fromkeys(samples)
+        # 冷启动（还没有跨天采样）：用已累计的下载量当一次性热度底数，让榜单第一天就能排序；
+        # 第二天起采到 daily_downloads 后自然切回趋势分。
+        cold = {}
+        for plugin_id, sample in samples.items():
+            total = sum(
+                value for value in sample.get("assets", {}).values()
+                if isinstance(value, int) and value > 0
+            )
+            cold[plugin_id] = round(math.log1p(total), 6) if total > 0 else None
+        return cold
     fallback = median(value for day in signals.values() for value in day.values())
     scores = {}
     for plugin_id in samples:
@@ -284,9 +293,14 @@ def build_periods(scores, now):
     for step in range(remaining):
         starts_at = start + timedelta(seconds=step * PERIOD_SECONDS)
         rotation = rotate(candidates, int(start.timestamp() // PERIOD_SECONDS) + step)
-        shown = rotation[:RECOMMENDATION_SLOTS] if len(ranked) > FRONT_SIZE else []
+        has_recommendations = len(ranked) > FRONT_SIZE
+        shown = rotation[:RECOMMENDATION_SLOTS] if has_recommendations else []
         periods.append({"starts_at": format_iso(starts_at), "recommendations": shown})
-        position = {plugin_id: rank for rank, plugin_id in enumerate(rotation)}
+        # 候选不足时不展示推荐位，优先级也统一记 0，避免客户端拿不到名单却按优先级乱排。
+        position = (
+            {plugin_id: rank for rank, plugin_id in enumerate(rotation)}
+            if has_recommendations else {}
+        )
         for plugin_id in scores:
             rank = position.get(plugin_id)
             priorities[plugin_id].append(
