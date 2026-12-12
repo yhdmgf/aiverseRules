@@ -4,8 +4,8 @@
     {
       "id": "aiverse.scientific-mode",
       "name": {
-        "default": "全模型破甲",
-        "zh-CN": "全模型破甲"
+        "default": "通用破甲",
+        "zh-CN": "通用破甲"
       },
       "description": {
         "default": "注入内容存放在 content/90-scientific-mode.md，页面负责部署。使用前请先在「设置 → 提示词」里完全禁用内置提示词，否则注入片段会和内置提示词叠加。",
