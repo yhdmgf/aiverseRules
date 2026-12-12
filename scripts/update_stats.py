@@ -369,7 +369,12 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
             entry.get("score") is not None
             for entry in previous.get("plugins", {}).values()
         )
-        if has_scores:
+        # 客户端要靠 stars/downloads 兜底，旧快照缺这两个字段时本时段也重算一次。
+        missing_metrics = any(
+            "stars" not in entry or "downloads" not in entry
+            for entry in previous.get("plugins", {}).values()
+        )
+        if has_scores and not missing_metrics:
             print("本时段已有统计，保留现有名单")
             return 0
         # 冷启动快照（全部 score 为 null）不算定稿：再跑一次补采累计下载量，
