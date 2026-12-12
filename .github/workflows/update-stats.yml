@@ -2,8 +2,8 @@ name: Update plugin stats
 
 on:
   schedule:
-    # 每日 UTC 20:00（北京时间次日 04:00）刷新插件统计
-    - cron: "0 20 * * *"
+    # 每日 UTC 20:47（北京时间次日 04:47）刷新插件统计，与同类索引错峰
+    - cron: "47 20 * * *"
   workflow_dispatch:
 
 permissions:

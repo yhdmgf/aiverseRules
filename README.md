@@ -45,7 +45,7 @@ AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
 - `scripts/validate_index.py`：本地与 CI 共用的校验脚本。
 - `scripts/update_stats.py`：采集各插件仓库的 Star 与下载量，生成商店热榜快照（发布在 `data` 分支）。
 - `.github/workflows/validate-index.yml`：推送到 `main` 或提交 PR 时自动校验。
-- `.github/workflows/update-stats.yml`：每天 UTC 20:00（北京 04:00）刷新热榜快照。
+- `.github/workflows/update-stats.yml`：每天 UTC 20:47（北京 04:47）刷新热榜快照。
 
 ## 插件热榜数据
 
