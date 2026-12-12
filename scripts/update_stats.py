@@ -220,6 +220,9 @@ def update_samples(repositories, fresh, previous, now):
                 "repository": repository,
                 "sampled_at": format_iso(now),
                 "assets": {asset_id: count for asset_id, (count, _) in assets.items()},
+                # 累计指标一并落盘，客户端可以直接读，不必再打 GitHub API 吃匿名限流。
+                "stars": fresh[plugin_id]["metrics"]["stars"],
+                "downloads": sum(count for count, _ in assets.values()),
             }
         samples[plugin_id] = {**sample, "daily_downloads": daily}
     return samples
@@ -392,6 +395,8 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
             "score": scores.get(plugin_id),
             "repository": repository,
             "recommendation": priorities.get(plugin_id, [0] * len(periods)),
+            "stars": samples.get(plugin_id, {}).get("stars"),
+            "downloads": samples.get(plugin_id, {}).get("downloads"),
         }
         for plugin_id, repository in repositories.items()
     }
