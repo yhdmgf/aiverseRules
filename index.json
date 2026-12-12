@@ -266,6 +266,26 @@
       "version": "0.4.1",
       "min_plugin_api_version": "1.0.0",
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.qq-bot/logo.png"
+    },
+    {
+      "id": "losting886.music",
+      "name": {
+        "default": "Cloud Music",
+        "zh-CN": "云音乐"
+      },
+      "description": {
+        "default": "A netease cloud music player inside AiCode: search, rankings, playlists, albums, favorites, downloads with local playback, comments, full-screen lyrics with glow effects, six themes, and a draggable in-app floating lyric bar. QR login and playback position memory included.",
+        "zh-CN": "在 AiCode 内听网易云音乐：搜索、榜单、歌单、专辑、收藏、下载与本地播放、评论、全屏发光歌词、六套主题，以及可拖动的应用内悬浮歌词条。支持扫码登录与播放位置记忆。"
+      },
+      "author": "losting886",
+      "repository": "https://github.com/losting886/cloud-music",
+      "logo": "https://raw.githubusercontent.com/losting886/cloud-music/main/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "tool"
+      ],
+      "version": "1.6.0"
     }
   ]
 }
