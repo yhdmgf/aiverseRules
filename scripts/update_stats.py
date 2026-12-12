@@ -33,6 +33,8 @@ PERIODS_PER_DAY = 4
 DAY_START_HOUR = 20
 MAX_PRIORITY = 1_000_000_000
 PRIORITY_STEP = 1_000_000
+# 兜底更新日志的正文上限：只够看清这一版改了什么，避免快照被 changelog 撑大。
+MAX_LATEST_NOTES = 1200
 
 
 class RateLimitError(RuntimeError):
@@ -43,11 +45,9 @@ def escape_annotation(text):
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
-def error(message):
-    print(f"::error file=stats.json::{escape_annotation(message)}", file=sys.stderr)
-
-
 def warning(message):
+    # 只用 warning：这个脚本的任何一项抓取失败都只跳过该项，不能把工作流染红，
+    # 否则 data 分支不更新，客户端热榜会停在旧数据上。
     print(f"::warning file=stats.json::{escape_annotation(message)}", file=sys.stderr)
 
 
@@ -124,6 +124,45 @@ def plugin_assets(plugin_id, releases):
     return assets, released_at
 
 
+def latest_release(plugin_id, releases):
+    """取该插件最新一版，供客户端发布列表拉不到时兜底展示。
+
+    只保留一条：版本号、标题、发布时间、该版本 zip 的下载量与正文（截断）。
+    全量历史日志不放进快照——它随「插件数 × 版本数」线性增长，几万行只是起点。
+    """
+    candidates = []
+    for release in releases:
+        if release.get("draft"):
+            continue
+        matched = [
+            asset for asset in (release.get("assets") or [])
+            if asset_version(plugin_id, asset.get("name", "")) is not None
+        ]
+        if not matched:
+            continue
+        candidates.append((parse_iso(release.get("published_at")), release, matched))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: item[0] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    published_at, release, matched = candidates[0]
+    downloads = 0
+    for asset in matched:
+        count = asset.get("download_count")
+        if type(count) is not int or count < 0:
+            raise RuntimeError("Release 下载计数无效")
+        downloads += count
+    name = release.get("name")
+    notes = (release.get("body") or "").strip()
+    return {
+        "version": release.get("tag_name") or "",
+        "name": name if isinstance(name, str) and name else None,
+        "published_at": format_iso(published_at) if published_at else None,
+        "downloads": downloads,
+        "notes": notes[:MAX_LATEST_NOTES],
+        "truncated": len(notes) > MAX_LATEST_NOTES,
+    }
+
+
 def download_delta(previous, current, before, now):
     deltas = []
     for asset_id, (count, available_at) in current.items():
@@ -151,7 +190,11 @@ def fetch_releases(fetch, owner, repo, token):
 
 
 def collect_metrics(plugins, token, fetch=None):
-    """按仓库去重抓取，返回 (统计结果, 仓库组数, 成功仓库数)；限流直接抛出。"""
+    """按仓库去重抓取，返回 (统计结果, 仓库组数, 成功仓库数)。
+
+    逐项容错：某个仓库、某个插件的某一项抓不到，就跳过这一项、保留旧值，
+    绝不让整轮统计失败——工作流一旦退出非零，data 分支就不会更新，热榜会停在旧数据上。
+    """
     fetch = fetch or api_get
     groups = {}
     for plugin in plugins:
@@ -177,19 +220,36 @@ def collect_metrics(plugins, token, fetch=None):
             repo_metrics = {}
             for plugin in entries:
                 plugin_id = plugin["id"]
-                assets, released_at = plugin_assets(plugin_id, releases)
+                try:
+                    assets, released_at = plugin_assets(plugin_id, releases)
+                except RuntimeError as exc:
+                    # 单项失败只跳这一项：星标与兜底摘要照常更新，下载量沿用上次采样。
+                    warning(f"{plugin_id}: 资产统计失败，本次跳过下载量: {exc}")
+                    assets, released_at = None, None
+                try:
+                    latest = latest_release(plugin_id, releases)
+                except RuntimeError as exc:
+                    warning(f"{plugin_id}: 最新版本摘要失败，本次跳过: {exc}")
+                    latest = None
                 repo_metrics[plugin_id] = {
                     "metrics": {
                         "stars": stars,
-                        "downloads": sum(count for count, _ in assets.values()),
+                        "downloads": (
+                            None if assets is None
+                            else sum(count for count, _ in assets.values())
+                        ),
                         "released_at": format_iso(released_at) if released_at else None,
+                        "latest_release": latest,
                     },
                     "assets": assets,
                 }
             fresh.update(repo_metrics)
             succeeded += 1
-        except RateLimitError:
-            raise
+        except RateLimitError as exc:
+            # 限流是全局的，后面的仓库同样拿不到，直接结束本轮收集；
+            # 已收集到的仓库照常发布，没收集到的沿用旧快照。
+            warning(f"{owner}/{repo}: {exc}，跳过剩余仓库")
+            break
         except RuntimeError as exc:
             warning(f"{owner}/{repo}: 抓取失败，保留旧统计: {exc}")
     return fresh, len(groups), succeeded
@@ -208,7 +268,17 @@ def update_samples(repositories, fresh, previous, now):
             if cutoff <= day <= today.isoformat()
         }
         if plugin_id in fresh:
-            assets = fresh[plugin_id]["assets"]
+            entry = fresh[plugin_id]
+            assets = entry["assets"]
+            metrics = entry["metrics"]
+            if assets is None:
+                # 这一轮下载量没采到：保留旧的采样基线、资产快照与当日增量，
+                # 只把确认拿到的星标、最新版本摘要刷上去。
+                sample = {**sample, "repository": repository, "stars": metrics["stars"]}
+                if metrics["latest_release"] is not None:
+                    sample["latest_release"] = metrics["latest_release"]
+                samples[plugin_id] = {**sample, "daily_downloads": daily}
+                continue
             before = parse_iso(sample.get("sampled_at"))
             # 跨缺采日或过短采样间隔的差值不代表一天的下载量。
             if (before is not None and (today - before.date()).days == 1
@@ -223,6 +293,7 @@ def update_samples(repositories, fresh, previous, now):
                 # 累计指标一并落盘，客户端可以直接读，不必再打 GitHub API 吃匿名限流。
                 "stars": fresh[plugin_id]["metrics"]["stars"],
                 "downloads": sum(count for count, _ in assets.values()),
+                "latest_release": metrics["latest_release"],
             }
         samples[plugin_id] = {**sample, "daily_downloads": daily}
     return samples
@@ -343,11 +414,11 @@ def load_plugins(index_path):
     try:
         index = json.loads(index_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        error(f"读取 {index_path.name} 失败: {exc}")
+        warning(f"读取 {index_path.name} 失败，本轮跳过: {exc}")
         return None
     plugins = index.get("plugins") if isinstance(index, dict) else None
     if not isinstance(plugins, list):
-        error(f"{index_path.name} 缺少 plugins 数组")
+        warning(f"{index_path.name} 缺少 plugins 数组，本轮跳过")
         return None
     return plugins
 
@@ -355,7 +426,8 @@ def load_plugins(index_path):
 def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
     plugins = load_plugins(index_path)
     if plugins is None:
-        return 1
+        # 索引读不到不是这一轮的问题：跳过，让 data 分支保持原快照，热榜继续用旧数据。
+        return 0
     if not plugins:
         warning("index.json 没有插件，跳过统计")
         return 0
@@ -382,9 +454,13 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
         print("本时段只有冷启动名单，重新采样")
 
     fresh, attempted, succeeded = collect_metrics(plugins, token, fetch)
-    if attempted > 0 and succeeded == 0:
-        error("所有仓库统计抓取失败，保留现有 stats.json")
-        return 1
+    if succeeded == 0:
+        if not previous:
+            # 一个仓库都没抓到、也没有历史快照：发出去只会是一张空榜，不如让 data 分支保持原样。
+            warning("本轮没有任何仓库抓取成功，且无历史快照可沿用，跳过发布")
+            return 0
+        # 全部抓取失败时照常发布：榜单与累计指标都沿用历史快照，热榜不受影响。
+        warning("本轮没有任何仓库抓取成功，沿用历史快照里的累计指标继续发布")
 
     repositories = {
         plugin["id"]: "/".join(repository).lower()
@@ -393,8 +469,18 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
     }
     previous_samples = previous.get("state", {}).get("samples", {})
     samples = update_samples(repositories, fresh, previous_samples, now)
-    scores = trend_scores(samples, now.date())
-    periods, priorities = build_periods(scores, now)
+    try:
+        scores = trend_scores(samples, now.date())
+        periods, priorities = build_periods(scores, now)
+    except Exception as exc:
+        # 排名算不出来不该拖倒整轮发布：先只更新累计指标，推荐位留空。
+        warning(f"计算热榜失败，本轮只更新累计指标: {exc}")
+        scores = {plugin_id: None for plugin_id in repositories}
+        try:
+            periods, priorities = build_periods(scores, now)
+        except Exception as nested:
+            warning(f"生成推荐位失败，本轮不带推荐: {nested}")
+            periods, priorities = [], {plugin_id: [] for plugin_id in repositories}
     merged = {
         plugin_id: {
             "score": scores.get(plugin_id),
@@ -402,6 +488,7 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
             "recommendation": priorities.get(plugin_id, [0] * len(periods)),
             "stars": samples.get(plugin_id, {}).get("stars"),
             "downloads": samples.get(plugin_id, {}).get("downloads"),
+            "latest_release": samples.get(plugin_id, {}).get("latest_release"),
         }
         for plugin_id, repository in repositories.items()
     }
@@ -438,9 +525,11 @@ def main():
 
     try:
         return run(args.index, args.output, args.token, now, args.dry_run)
-    except RateLimitError as exc:
-        error(str(exc))
-        return 1
+    except Exception as exc:
+        # 兜底：采集侧的任何意外都不让工作流退出非零。data 分支保持原快照，
+        # 客户端继续用上一次发布的榜单，热榜不会因为一次抓取异常而停更。
+        warning(f"本轮统计跳过，保留现有快照: {exc}")
+        return 0
 
 
 if __name__ == "__main__":
