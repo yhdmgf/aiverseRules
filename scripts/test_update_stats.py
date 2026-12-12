@@ -16,11 +16,14 @@ def plugin(plugin_id, repository="https://github.com/owner/plugins"):
     return {"id": plugin_id, "repository": repository}
 
 
-def release(published_at, *assets):
+def release(published_at, *assets, tag="demo.p01_1.0.0", name=None, body=None):
     return {
         "draft": False,
         "prerelease": False,
         "published_at": published_at,
+        "tag_name": tag,
+        "name": name,
+        "body": body,
         "assets": [
             {"id": crc32(name.encode()), "name": name, "download_count": count, "created_at": published_at}
             for name, count in assets
@@ -157,6 +160,51 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(set(first["plugins"]), set(second["plugins"]))
         self.assertTrue(any(entry["score"] is not None for entry in first["plugins"].values()))
         self.assertEqual(first["state"]["samples"].keys(), second["state"]["samples"].keys())
+
+    def test_snapshot_carries_one_latest_release_per_plugin(self):
+        self.write_index(SCORE_POOL)
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
+        document = self.document()
+
+        for plugin_id, entry in document["plugins"].items():
+            latest = entry["latest_release"]
+            self.assertEqual(
+                {"version", "name", "published_at", "downloads", "notes", "truncated"},
+                set(latest),
+            )
+            index = int(plugin_id.rsplit("p", 1)[1])
+            # 只留该插件自己的 zip，下载量与资产一一对应。
+            self.assertEqual(100 * index + 1, latest["downloads"])
+            self.assertEqual("2026-12-01T00:00:00Z", latest["published_at"])
+            self.assertFalse(latest["truncated"])
+
+    def test_latest_release_picks_newest_published_version(self):
+        releases = [
+            release("2026-12-05T00:00:00Z", ("demo.p01_1.0.1.zip", 7), tag="demo.p01_1.0.1", body="新版"),
+            release("2026-12-01T00:00:00Z", ("demo.p01_1.0.0.zip", 3), tag="demo.p01_1.0.0"),
+            # 同仓库其它插件的发版不该被当成这个插件的版本。
+            release("2026-12-09T00:00:00Z", ("demo.p02_2.0.0.zip", 9), tag="demo.p02_2.0.0"),
+        ]
+
+        latest = stats.latest_release("demo.p01", releases)
+
+        self.assertEqual("demo.p01_1.0.1", latest["version"])
+        self.assertEqual(7, latest["downloads"])
+        self.assertEqual("新版", latest["notes"])
+
+    def test_latest_release_notes_are_truncated(self):
+        body = "改" * (stats.MAX_LATEST_NOTES + 50)
+        releases = [release("2026-12-05T00:00:00Z", ("demo.p01_1.0.0.zip", 1), body=body)]
+
+        latest = stats.latest_release("demo.p01", releases)
+
+        self.assertEqual(stats.MAX_LATEST_NOTES, len(latest["notes"]))
+        self.assertTrue(latest["truncated"])
+
+    def test_plugin_without_matching_asset_has_no_latest_release(self):
+        releases = [release("2026-12-05T00:00:00Z", ("other_1.0.0.zip", 1))]
+
+        self.assertIsNone(stats.latest_release("demo.p01", releases))
 
     def test_periods_are_deterministic_for_the_same_clock(self):
         now = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)

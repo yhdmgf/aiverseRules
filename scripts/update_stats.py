@@ -33,6 +33,8 @@ PERIODS_PER_DAY = 4
 DAY_START_HOUR = 20
 MAX_PRIORITY = 1_000_000_000
 PRIORITY_STEP = 1_000_000
+# 兜底更新日志的正文上限：只够看清这一版改了什么，避免快照被 changelog 撑大。
+MAX_LATEST_NOTES = 1200
 
 
 class RateLimitError(RuntimeError):
@@ -124,6 +126,45 @@ def plugin_assets(plugin_id, releases):
     return assets, released_at
 
 
+def latest_release(plugin_id, releases):
+    """取该插件最新一版，供客户端发布列表拉不到时兜底展示。
+
+    只保留一条：版本号、标题、发布时间、该版本 zip 的下载量与正文（截断）。
+    全量历史日志不放进快照——它随「插件数 × 版本数」线性增长，几万行只是起点。
+    """
+    candidates = []
+    for release in releases:
+        if release.get("draft"):
+            continue
+        matched = [
+            asset for asset in (release.get("assets") or [])
+            if asset_version(plugin_id, asset.get("name", "")) is not None
+        ]
+        if not matched:
+            continue
+        candidates.append((parse_iso(release.get("published_at")), release, matched))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: item[0] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    published_at, release, matched = candidates[0]
+    downloads = 0
+    for asset in matched:
+        count = asset.get("download_count")
+        if type(count) is not int or count < 0:
+            raise RuntimeError("Release 下载计数无效")
+        downloads += count
+    name = release.get("name")
+    notes = (release.get("body") or "").strip()
+    return {
+        "version": release.get("tag_name") or "",
+        "name": name if isinstance(name, str) and name else None,
+        "published_at": format_iso(published_at) if published_at else None,
+        "downloads": downloads,
+        "notes": notes[:MAX_LATEST_NOTES],
+        "truncated": len(notes) > MAX_LATEST_NOTES,
+    }
+
+
 def download_delta(previous, current, before, now):
     deltas = []
     for asset_id, (count, available_at) in current.items():
@@ -183,6 +224,7 @@ def collect_metrics(plugins, token, fetch=None):
                         "stars": stars,
                         "downloads": sum(count for count, _ in assets.values()),
                         "released_at": format_iso(released_at) if released_at else None,
+                        "latest_release": latest_release(plugin_id, releases),
                     },
                     "assets": assets,
                 }
@@ -223,6 +265,7 @@ def update_samples(repositories, fresh, previous, now):
                 # 累计指标一并落盘，客户端可以直接读，不必再打 GitHub API 吃匿名限流。
                 "stars": fresh[plugin_id]["metrics"]["stars"],
                 "downloads": sum(count for count, _ in assets.values()),
+                "latest_release": fresh[plugin_id]["metrics"]["latest_release"],
             }
         samples[plugin_id] = {**sample, "daily_downloads": daily}
     return samples
@@ -402,6 +445,7 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
             "recommendation": priorities.get(plugin_id, [0] * len(periods)),
             "stars": samples.get(plugin_id, {}).get("stars"),
             "downloads": samples.get(plugin_id, {}).get("downloads"),
+            "latest_release": samples.get(plugin_id, {}).get("latest_release"),
         }
         for plugin_id, repository in repositories.items()
     }
