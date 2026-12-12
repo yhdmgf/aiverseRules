@@ -1,0 +1,443 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-12-12T10:29:41Z",
+  "plugins": {
+    "aiverse.scientific-mode": {
+      "score": 4.007333,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 4,
+      "downloads": 54,
+      "latest_release": {
+        "version": "aiverse.scientific-mode/1.0.9",
+        "name": "aiverse.scientific-mode 1.0.9",
+        "published_at": "2026-12-11T08:27:56Z",
+        "downloads": 54,
+        "notes": "aiverse.scientific-mode 1.0.9",
+        "truncated": false
+      }
+    },
+    "aiverse.doubao-gateway": {
+      "score": 4.158883,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 4,
+      "downloads": 63,
+      "latest_release": {
+        "version": "plugin/doubao-gateway/1.1.1",
+        "name": "aiverse.doubao-gateway 1.1.1",
+        "published_at": "2026-12-08T06:54:03Z",
+        "downloads": 63,
+        "notes": "aiverse.doubao-gateway 1.1.1",
+        "truncated": false
+      }
+    },
+    "jieapi.cpa-gateway": {
+      "score": 6.063785,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 429,
+      "latest_release": {
+        "version": "plugin/cpa-gateway/0.1.0",
+        "name": "jieapi.cpa-gateway 0.1.0",
+        "published_at": "2026-11-27T14:31:49Z",
+        "downloads": 429,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "jieapi.github": {
+      "score": 6.021023,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 411,
+      "latest_release": {
+        "version": "plugin/github/0.1.0",
+        "name": "jieapi.github 0.1.0",
+        "published_at": "2026-11-28T08:52:58Z",
+        "downloads": 411,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "jieapi.vue-language": {
+      "score": 6.267201,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 526,
+      "latest_release": {
+        "version": "plugin/vue-language/1.0.0",
+        "name": "jieapi.vue-language 1.0.0",
+        "published_at": "2026-12-02T15:36:34Z",
+        "downloads": 526,
+        "notes": "# Vue Language 1.0.0\n\n首个版本，为 Vue 单文件组件（`.vue`）提供语法高亮。\n\n## 新增\n\n- `<template>`：复用内置 HTML 语法，并高亮 `v-*`、`:prop`、`@event` 指令与 `{{ }}` 插值。\n- `<script>`：JavaScript 语法；`<script lang=\"ts\">` 使用 TypeScript 语法。\n- `<style>`：CSS 语法。\n- 支持 `.vue` 扩展名，启用插件后打开文件即生效。\n- 插件图标使用 Vue 官方 logo。\n\n## 限制\n\n- `lang=\"scss\"`、`lang=\"less\"`、`lang=\"pug\"` 等预处理器暂按 CSS/HTML 处理。\n\n---\n\n## English\n\nFirst release. Adds syntax highlighting for Vue single-file components.\n\n### Added\n\n- `<template>` uses the built-in HTML grammar plus Vue directives and `{{ }}` interpolations.\n- `<script>` uses JavaScript; `<script lang=\"ts\">` uses TypeScript.\n- `<style>` uses CSS.\n- Highlights `.vue` files as soon as the plugin is enabled.\n- Uses the official Vue logo as the plugin icon.\n\n### Limitations\n\nPreprocessors such as `lang=\"scss\"`, `lang=\"less\"` and `lang=\"pug\"` are currently highlighted as CSS/HTML.",
+        "truncated": false
+      }
+    },
+    "jieapi.lm-fingerprint": {
+      "score": 6.154858,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 470,
+      "latest_release": {
+        "version": "plugin/lm-fingerprint/0.2.5",
+        "name": "jieapi.lm-fingerprint 0.2.5",
+        "published_at": "2026-11-29T08:04:31Z",
+        "downloads": 470,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "community.dev-tools": {
+      "score": null,
+      "repository": "xzyy03/nox-plugins-store",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 0,
+      "latest_release": null
+    },
+    "demo.background-approval": {
+      "score": null,
+      "repository": "xzyy03/nox-plugins-store",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 0,
+      "latest_release": null
+    },
+    "jinghan.env-deps": {
+      "score": null,
+      "repository": "xzyy03/nox-plugins-store",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 0,
+      "latest_release": null
+    },
+    "raccoon.gateway": {
+      "score": null,
+      "repository": "xzyy03/nox-plugins-store",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 0,
+      "latest_release": null
+    },
+    "lcs.mcp-market": {
+      "score": 6.033086,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 2,
+      "downloads": 416,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 416,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "wxichen.dsh-pet": {
+      "score": 6.725034,
+      "repository": "wxichen/aicode-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 2,
+      "downloads": 832,
+      "latest_release": {
+        "version": "dsh-pet-v1.5.7",
+        "name": "DSH Pet 1.5.7",
+        "published_at": "2026-12-11T11:44:15Z",
+        "downloads": 51,
+        "notes": "工作状态文字（位置/字号/描边/投影/颜色可调，超长滚动）、语音支持自定义服务与 MCP 语音工具、修复插件更新后尺寸不对。",
+        "truncated": false
+      }
+    },
+    "aiverse.qq-bot": {
+      "score": 4.158883,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        0,
+        0
+      ],
+      "stars": 4,
+      "downloads": 63,
+      "latest_release": {
+        "version": "aiverse.qq-bot/0.4.0",
+        "name": "aiverse.qq-bot 0.4.0",
+        "published_at": "2026-12-11T09:23:51Z",
+        "downloads": 63,
+        "notes": "aiverse.qq-bot 0.4.0",
+        "truncated": false
+      }
+    }
+  },
+  "periods": [
+    {
+      "starts_at": "2026-12-12T08:00:00Z",
+      "recommendations": []
+    },
+    {
+      "starts_at": "2026-12-12T14:00:00Z",
+      "recommendations": []
+    }
+  ],
+  "state": {
+    "samples": {
+      "aiverse.scientific-mode": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "864452055": 54
+        },
+        "stars": 4,
+        "downloads": 54,
+        "latest_release": {
+          "version": "aiverse.scientific-mode/1.0.9",
+          "name": "aiverse.scientific-mode 1.0.9",
+          "published_at": "2026-12-11T08:27:56Z",
+          "downloads": 54,
+          "notes": "aiverse.scientific-mode 1.0.9",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "aiverse.doubao-gateway": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "849186099": 63
+        },
+        "stars": 4,
+        "downloads": 63,
+        "latest_release": {
+          "version": "plugin/doubao-gateway/1.1.1",
+          "name": "aiverse.doubao-gateway 1.1.1",
+          "published_at": "2026-12-08T06:54:03Z",
+          "downloads": 63,
+          "notes": "aiverse.doubao-gateway 1.1.1",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "jieapi.cpa-gateway": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "800818148": 429
+        },
+        "stars": 0,
+        "downloads": 429,
+        "latest_release": {
+          "version": "plugin/cpa-gateway/0.1.0",
+          "name": "jieapi.cpa-gateway 0.1.0",
+          "published_at": "2026-11-27T14:31:49Z",
+          "downloads": 429,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "jieapi.github": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "803903317": 411
+        },
+        "stars": 0,
+        "downloads": 411,
+        "latest_release": {
+          "version": "plugin/github/0.1.0",
+          "name": "jieapi.github 0.1.0",
+          "published_at": "2026-11-28T08:52:58Z",
+          "downloads": 411,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "jieapi.vue-language": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "822886505": 526
+        },
+        "stars": 0,
+        "downloads": 526,
+        "latest_release": {
+          "version": "plugin/vue-language/1.0.0",
+          "name": "jieapi.vue-language 1.0.0",
+          "published_at": "2026-12-02T15:36:34Z",
+          "downloads": 526,
+          "notes": "# Vue Language 1.0.0\n\n首个版本，为 Vue 单文件组件（`.vue`）提供语法高亮。\n\n## 新增\n\n- `<template>`：复用内置 HTML 语法，并高亮 `v-*`、`:prop`、`@event` 指令与 `{{ }}` 插值。\n- `<script>`：JavaScript 语法；`<script lang=\"ts\">` 使用 TypeScript 语法。\n- `<style>`：CSS 语法。\n- 支持 `.vue` 扩展名，启用插件后打开文件即生效。\n- 插件图标使用 Vue 官方 logo。\n\n## 限制\n\n- `lang=\"scss\"`、`lang=\"less\"`、`lang=\"pug\"` 等预处理器暂按 CSS/HTML 处理。\n\n---\n\n## English\n\nFirst release. Adds syntax highlighting for Vue single-file components.\n\n### Added\n\n- `<template>` uses the built-in HTML grammar plus Vue directives and `{{ }}` interpolations.\n- `<script>` uses JavaScript; `<script lang=\"ts\">` uses TypeScript.\n- `<style>` uses CSS.\n- Highlights `.vue` files as soon as the plugin is enabled.\n- Uses the official Vue logo as the plugin icon.\n\n### Limitations\n\nPreprocessors such as `lang=\"scss\"`, `lang=\"less\"` and `lang=\"pug\"` are currently highlighted as CSS/HTML.",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "jieapi.lm-fingerprint": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "807609689": 470
+        },
+        "stars": 0,
+        "downloads": 470,
+        "latest_release": {
+          "version": "plugin/lm-fingerprint/0.2.5",
+          "name": "jieapi.lm-fingerprint 0.2.5",
+          "published_at": "2026-11-29T08:04:31Z",
+          "downloads": 470,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "community.dev-tools": {
+        "repository": "xzyy03/nox-plugins-store",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {},
+        "stars": 0,
+        "downloads": 0,
+        "latest_release": null,
+        "daily_downloads": {}
+      },
+      "demo.background-approval": {
+        "repository": "xzyy03/nox-plugins-store",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {},
+        "stars": 0,
+        "downloads": 0,
+        "latest_release": null,
+        "daily_downloads": {}
+      },
+      "jinghan.env-deps": {
+        "repository": "xzyy03/nox-plugins-store",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {},
+        "stars": 0,
+        "downloads": 0,
+        "latest_release": null,
+        "daily_downloads": {}
+      },
+      "raccoon.gateway": {
+        "repository": "xzyy03/nox-plugins-store",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {},
+        "stars": 0,
+        "downloads": 0,
+        "latest_release": null,
+        "daily_downloads": {}
+      },
+      "lcs.mcp-market": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "801710565": 12,
+          "807037444": 404
+        },
+        "stars": 2,
+        "downloads": 416,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 416,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "wxichen.dsh-pet": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "865146643": 51,
+          "825274850": 44,
+          "824716973": 10,
+          "829930168": 280,
+          "762568257": 382,
+          "762549371": 1,
+          "762534313": 1,
+          "762508452": 1,
+          "762453111": 1,
+          "762391867": 7,
+          "762353156": 1,
+          "759873837": 11,
+          "759861333": 1,
+          "759840142": 1,
+          "759825852": 4,
+          "759784538": 2,
+          "759753070": 2,
+          "759672229": 6,
+          "755373449": 26
+        },
+        "stars": 2,
+        "downloads": 832,
+        "latest_release": {
+          "version": "dsh-pet-v1.5.7",
+          "name": "DSH Pet 1.5.7",
+          "published_at": "2026-12-11T11:44:15Z",
+          "downloads": 51,
+          "notes": "工作状态文字（位置/字号/描边/投影/颜色可调，超长滚动）、语音支持自定义服务与 MCP 语音工具、修复插件更新后尺寸不对。",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      },
+      "aiverse.qq-bot": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2026-12-12T10:29:41Z",
+        "assets": {
+          "864641954": 63
+        },
+        "stars": 4,
+        "downloads": 63,
+        "latest_release": {
+          "version": "aiverse.qq-bot/0.4.0",
+          "name": "aiverse.qq-bot 0.4.0",
+          "published_at": "2026-12-11T09:23:51Z",
+          "downloads": 63,
+          "notes": "aiverse.qq-bot 0.4.0",
+          "truncated": false
+        },
+        "daily_downloads": {}
+      }
+    }
+  }
+}
