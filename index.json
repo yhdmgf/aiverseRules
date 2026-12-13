@@ -134,7 +134,7 @@
         "zh-CN": "为当前 Flutter / Android 项目提供构建与清理工具。"
       },
       "author": "community",
-      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
+      "repository": "https://github.com/community/dev-tools",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/community.dev-tools_1.1.1.zip",
       "logo": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/icons/community.dev-tools.png",
       "license": "MIT",
@@ -155,7 +155,7 @@
         "zh-CN": "AiCode 在后台时显示悬浮球；AI 需要授权时展开审批面板。App 在前台时直接交回应用内确认框，不阻塞审批。"
       },
       "author": "demo",
-      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
+      "repository": "https://github.com/jieapi/AiCode",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/demo.background-approval_1.1.1.zip",
       "license": "MIT",
       "tags": [
@@ -175,7 +175,7 @@
         "zh-CN": "探测并显示当前执行环境里已安装的运行时与依赖，按类别分组并带版本号。作者：惊寒。"
       },
       "author": "jinghan",
-      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
+      "repository": "https://github.com/jinghan/env-deps-muse",
       "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/jinghan.env-deps_1.1.0.zip",
       "license": "MIT",
       "tags": [
@@ -191,18 +191,18 @@
         "zh-CN": "小浣熊网关"
       },
       "description": {
-        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code / SMS login.",
-        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码与短信登录。"
+        "default": "Runs a local OpenAI-compatible gateway for SenseNova Raccoon Work in the container, with a pooled account pool, automatic token refresh, daily check-in, and QR-code, SMS and web login.",
+        "zh-CN": "在容器内运行商汤小浣熊（Raccoon Work）的本地 OpenAI 兼容网关，支持账号池轮换、令牌自动续期、每日自动签到，以及扫码、短信与网页登录。"
       },
       "author": "raccoon",
-      "repository": "https://github.com/xzyy03/Nox-Plugins-Store",
-      "package_url": "https://raw.githubusercontent.com/xzyy03/Nox-Plugins-Store/main/packages/raccoon.gateway_1.0.1.zip",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/raccoon.gateway/icons/icon.png",
       "license": "MIT",
       "tags": [
-        "provider"
+        "provider",
+        "integration"
       ],
-      "version": "1.0.1",
-      "min_plugin_api_version": "1.0.0"
+      "version": "1.0.3"
     },
     {
       "id": "lcs.mcp-market",
@@ -232,19 +232,18 @@
         "zh-CN": "AiCode 桌宠"
       },
       "description": {
-        "default": "A floating desktop pet for AiCode with canvas-rendered alpha animations. Follows your agent's activity with mood, sleep, and 106 animations (15 bundled, the rest downloadable). Speech is voiced through your configured TTS.",
-        "zh-CN": "AiCode 悬浮桌宠：canvas 逐帧渲染透明动画，跟随 AI 运行状态联动心情与睡眠，共 106 个动作（内置 15 个，其余按需下载）。台词通过已配置的 TTS 以语音播出。"
+        "default": "A floating desktop pet for AiCode: alpha animations that follow agent activity with mood and sleep, 106 clips. Shows work-status text, and speaks model-written lines via TTS or an MCP voice tool.",
+        "zh-CN": "AiCode 悬浮桌宠：透明动画跟随 AI 运行状态联动心情与睡眠，106 个动作（内置 15 个）。可在头顶或脚底显示工作状态文字，台词由模型生成并经 TTS 或 MCP 语音朗读。"
       },
       "author": "wxichen",
       "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/dsh-pet/assets/logo.png",
       "license": "MIT",
       "tags": [
         "ui",
         "other"
       ],
-      "version": "1.1.0",
-      "min_plugin_api_version": "1.0.0",
-      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/dsh-pet/assets/logo.png"
+      "version": "1.5.7"
     },
     {
       "id": "aiverse.qq-bot",
@@ -285,7 +284,49 @@
         "ui",
         "tool"
       ],
-      "version": "1.6.0"
+      "version": "1.6.1"
+    },
+    {
+      "id": "lianghuan2191-hub.novel-workshop",
+      "name": {
+        "default": "Chapter Workshop",
+        "zh-CN": "拾章小说工坊"
+      },
+      "description": {
+        "default": "A fiction workshop for author-controlled story planning, chapter drafting, continuity, revision, and review.",
+        "zh-CN": "拾章小说工坊：开书策划、章节执行卡、正文与续写、连续性记录、修订和本地文本审读。创作节奏与故事正史由作者决定。"
+      },
+      "author": "lianghuan2191-hub",
+      "repository": "https://github.com/lianghuan2191-hub/aicode-xiaoshuogonfan",
+      "homepage": "https://github.com/lianghuan2191-hub/aicode-xiaoshuogonfan",
+      "license": "MIT",
+      "tags": [
+        "skill",
+        "ui",
+        "tool"
+      ],
+      "version": "1.2.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "adcc.mmsp-bridge",
+      "name": {
+        "default": "MMSP Bridge",
+        "zh-CN": "MMSP 协议桥"
+      },
+      "description": {
+        "default": "Local MMSP protocol bridge for AiCode: converts Chat Completions to MMSP /stream, with chat, image input, tool calls and signature replay. Node.js 22+ required.",
+        "zh-CN": "填写 MMSP 服务地址和密钥，检查连接后按引导接入 AiCode。支持多服务、聊天、图片输入、工具调用及签名回放。需 Node.js 22+。"
+      },
+      "author": "adcc",
+      "repository": "https://github.com/qq1316174657/mmsp-bridge",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "1.2.0",
+      "min_plugin_api_version": "1.0.0"
     }
   ]
 }
