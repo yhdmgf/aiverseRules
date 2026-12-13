@@ -131,6 +131,10 @@ class SnapshotTest(unittest.TestCase):
     def document(self):
         return json.loads(self.output.read_text(encoding="utf-8"))
 
+    def state(self):
+        path = self.output.with_name(stats.STATE_NAME)
+        return json.loads(path.read_text(encoding="utf-8"))
+
     def prepare(self, now):
         """先跑前一天留下采样基线，再跑目标时刻，趋势分数才有可比的两天数据。"""
         self.write_index(SCORE_POOL)
@@ -216,7 +220,9 @@ class SnapshotTest(unittest.TestCase):
 
         self.assertEqual(set(first["plugins"]), set(second["plugins"]))
         self.assertTrue(any(entry["score"] is not None for entry in first["plugins"].values()))
-        self.assertEqual(first["state"]["samples"].keys(), second["state"]["samples"].keys())
+        self.assertEqual(set(first["plugins"]), set(second["plugins"]))
+        self.assertEqual(self.state()["state"]["samples"].keys(),
+                         self.state()["state"]["samples"].keys())
 
     def test_snapshot_carries_one_latest_release_per_plugin(self):
         self.write_index(SCORE_POOL)
@@ -325,6 +331,47 @@ class SnapshotTest(unittest.TestCase):
         # 索引文件缺失属于「本轮跳过」，退出码必须是 0，否则整个工作流会红。
         self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
         self.assertFalse(self.output.exists())
+
+    def test_snapshot_leaves_samples_to_the_state_file(self):
+        self.write_index(SCORE_POOL)
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
+
+        document = self.document()
+        state_path = self.output.with_name(stats.STATE_NAME)
+        self.assertNotIn("state", document)
+        self.assertTrue(state_path.is_file())
+        state = self.state()
+        self.assertEqual(3, state["schema_version"])
+        self.assertEqual(document["generated_at"], state["generated_at"])
+        self.assertEqual(set(document["plugins"]), set(state["state"]["samples"]))
+
+    def test_legacy_snapshot_with_embedded_samples_is_migrated(self):
+        self.write_index(SCORE_POOL)
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
+        legacy = self.document()
+        legacy["state"] = self.state()["state"]
+        self.output.write_text(json.dumps(legacy), encoding="utf-8")
+        self.output.with_name(stats.STATE_NAME).unlink()
+
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc),
+                                            FakeGitHub({})))
+        migrated = self.state()
+        self.assertEqual(set(legacy["plugins"]), set(migrated["state"]["samples"]))
+        self.assertNotIn("state", self.document())
+        # 迁移后历史样本仍在，趋势分不应退化成冷启动
+        self.assertTrue(any(entry["score"] is not None
+                            for entry in self.document()["plugins"].values()))
+
+    def test_missing_state_file_restarts_samples_without_losing_snapshot(self):
+        self.write_index(SCORE_POOL)
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
+        self.output.with_name(stats.STATE_NAME).unlink()
+
+        self.assertEqual(0, self.run_script(datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc),
+                                            FakeGitHub({})))
+        document = self.document()
+        self.assertTrue(document["plugins"])
+        self.assertTrue(self.state()["state"]["samples"])
 
     def test_periods_are_deterministic_for_the_same_clock(self):
         now = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)

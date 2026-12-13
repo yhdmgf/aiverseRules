@@ -17,6 +17,8 @@ from validate_index import asset_version, parse_repository
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INDEX = ROOT / "index.json"
 DEFAULT_OUTPUT = ROOT / "stats.json"
+# 采样状态单独成文件：客户端只读 stats.json，历史样本不必跟着下发。
+STATE_NAME = "stats-state.json"
 API = "https://api.github.com"
 USER_AGENT = "aicode-plugin-stats"
 PER_PAGE = 100
@@ -383,7 +385,8 @@ def build_periods(scores, now):
     return periods, priorities
 
 
-def load_previous(path):
+def load_snapshot(path):
+    """读上一轮的榜单快照，只关心对外字段。"""
     if not path.is_file():
         return {}
     try:
@@ -393,12 +396,48 @@ def load_previous(path):
         return {}
     if not isinstance(document, dict) or document.get("schema_version") != SCHEMA_VERSION:
         return {}
-    state = document.get("state")
-    if not isinstance(document.get("plugins"), dict) or not isinstance(state, dict) \
-            or not isinstance(state.get("samples"), dict):
-        warning(f"{path.name} 统计状态不完整，将重新采样")
+    if not isinstance(document.get("plugins"), dict):
+        warning(f"{path.name} 统计快照不完整，将重新采样")
         return {}
     return document
+
+
+def load_samples(path):
+    """读采样状态；文件不存在返回 None，存在但坏掉按空状态继续。"""
+    if not path.is_file():
+        return None
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        warning(f"读取 {path.name} 失败，趋势重新累积: {exc}")
+        return {}
+    if not isinstance(document, dict) or document.get("schema_version") != SCHEMA_VERSION:
+        return {}
+    state = document.get("state")
+    if not isinstance(state, dict) or not isinstance(state.get("samples"), dict):
+        warning(f"{path.name} 统计状态不完整，趋势重新累积")
+        return {}
+    return state["samples"]
+
+
+def load_previous(path, state_path):
+    snapshot = load_snapshot(path)
+    if not snapshot:
+        return {}
+    samples = load_samples(state_path)
+    if samples is None:
+        # 旧版把样本嵌在 stats.json 里，首次拆分时直接沿用，别把历史丢掉。
+        embedded = snapshot.get("state")
+        if isinstance(embedded, dict) and isinstance(embedded.get("samples"), dict):
+            warning(f"未找到 {state_path.name}，沿用 {path.name} 内嵌的历史样本")
+            samples = embedded["samples"]
+        else:
+            samples = {}
+    return {
+        "generated_at": snapshot.get("generated_at"),
+        "plugins": snapshot.get("plugins", {}),
+        "state": {"samples": samples},
+    }
 
 
 def write_atomic(path, document):
@@ -423,7 +462,7 @@ def load_plugins(index_path):
     return plugins
 
 
-def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
+def run(index_path, output_path, token, now=None, dry_run=False, fetch=None, state_path=None):
     plugins = load_plugins(index_path)
     if plugins is None:
         # 索引读不到不是这一轮的问题：跳过，让 data 分支保持原快照，热榜继续用旧数据。
@@ -434,7 +473,8 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
 
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     start, _ = period_bounds(now)
-    previous = load_previous(output_path)
+    state_path = state_path or output_path.with_name(STATE_NAME)
+    previous = load_previous(output_path, state_path)
     last_run = parse_iso(previous.get("generated_at"))
     if last_run is not None and last_run >= start:
         has_scores = any(
@@ -493,18 +533,27 @@ def run(index_path, output_path, token, now=None, dry_run=False, fetch=None):
         for plugin_id, repository in repositories.items()
     }
 
+    generated_at = format_iso(now)
     document = {
         "schema_version": SCHEMA_VERSION,
-        "generated_at": format_iso(now),
+        "generated_at": generated_at,
         "plugins": merged,
         "periods": periods,
+    }
+    state_document = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": generated_at,
         "state": {"samples": samples},
     }
     if dry_run:
         print(json.dumps(document, ensure_ascii=False, indent=2))
         return 0
     write_atomic(output_path, document)
-    print(f"已更新 {output_path.name}: {len(merged)} 个插件，{len(periods)} 个时段")
+    write_atomic(state_path, state_document)
+    print(
+        f"已更新 {output_path.name}: {len(merged)} 个插件，{len(periods)} 个时段；"
+        f"采样状态写入 {state_path.name}"
+    )
     return 0
 
 
@@ -512,6 +561,11 @@ def main():
     parser = argparse.ArgumentParser(description="生成插件趋势统计与按时段轮换的推荐名单")
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--state",
+        type=Path,
+        help=f"采样状态文件，默认与 --output 同目录的 {STATE_NAME}",
+    )
     parser.add_argument("--token", default=os.environ.get("GITHUB_TOKEN"))
     parser.add_argument("--now", help="ISO 8601 时间，仅用于本地调试")
     parser.add_argument("--dry-run", action="store_true")
@@ -524,7 +578,7 @@ def main():
             parser.error("--now 必须是 ISO 8601 时间")
 
     try:
-        return run(args.index, args.output, args.token, now, args.dry_run)
+        return run(args.index, args.output, args.token, now, args.dry_run, state_path=args.state)
     except Exception as exc:
         # 兜底：采集侧的任何意外都不让工作流退出非零。data 分支保持原快照，
         # 客户端继续用上一次发布的榜单，热榜不会因为一次抓取异常而停更。

@@ -61,9 +61,12 @@ https://raw.githubusercontent.com/yhdmgf/aiverserules/data/stats.json
 ```
 
 - 内容为 `schema_version: 3`，含各插件近期热度 `score`、源码仓库 `repository`，以及当天剩余时段的推荐名单 `periods[].recommendations`；
-- 由 `update-stats.yml` 自动生成：先跑 `scripts/test_update_stats.py`，再执行 `scripts/update_stats.py`，把结果作为单独的快照提交推送到 `data` 分支（`data` 分支只有 `stats.json`，不随 `main` 变化）；
+- 由 `update-stats.yml` 自动生成：先跑 `scripts/test_update_stats.py`，再执行 `scripts/update_stats.py`，把结果作为单独的快照提交推送到 `data` 分支（`data` 分支只有热榜文件，不随 `main` 变化）；
+- `data` 分支根部是两个文件：`stats.json` 给客户端读（榜单、时段推荐、累计 Star 与下载量），`stats-state.json` 只给采集脚本读（每天/每段的历史采样，用来算增速）。历史样本单独存放，客户端下载的 `stats.json` 就不会随天数变大；
+- 旧的单文件布局（样本嵌在 `stats.json` 的 `state` 里）会被自动迁移：首次运行发现没有 `stats-state.json` 时，直接沿用嵌入的历史样本，趋势不会从零重算；
 - 首次运行会自行创建 `data` 分支；仓库没有该分支或没有 `stats.json` 时，App 只是不显示热榜，不影响商店列表正常使用；
-- 本地预览：`GITHUB_TOKEN=... python3 scripts/update_stats.py --dry-run`。
+- 本地预览：`GITHUB_TOKEN=... python3 scripts/update_stats.py --dry-run`（只打印对外快照，不写状态文件）；
+- 想连状态一起写到别处：`--output stats.json --state stats-state.json`，`--state` 默认与 `--output` 同目录。
 
 ## 索引格式
 
