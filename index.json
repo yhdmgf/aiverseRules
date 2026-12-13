@@ -327,6 +327,68 @@
       ],
       "version": "1.2.0",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "losting886.shortflow",
+      "name": {
+        "default": "ShortFlow",
+        "zh-CN": "流光 · 短视频",
+        "en": "ShortFlow"
+      },
+      "description": {
+        "default": "Full-screen short-video feed inside AiCode: Bilibili feed, Douyin/Kuaishou link resolver, comments, like & collect, plus an AI session HUD that shows what every running session is thinking, its todo list and streaming answer — with an inline composer to append instructions.",
+        "zh-CN": "把短视频搬进 AiCode。B 站信息流直连，抖音/快手支持分享链接解析与 Cookie 登录；上下滑动刷视频、看评论、点赞收藏。顶部 AI HUD 实时显示每个会话正在思考/正在写什么、Todo 进度与流式正文，可就地追加指令、审批工具调用。含扫码登录、游客低清模式、断点续播、画质/手势/主题等 50+ 项可调参数。"
+      },
+      "author": "losting886",
+      "repository": "https://github.com/losting886/shortflow",
+      "logo": "https://raw.githubusercontent.com/losting886/shortflow/main/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "integration"
+      ],
+      "version": "1.10.0"
+    },
+    {
+      "id": "larou.toolkit",
+      "name": {
+        "default": "Auto Allow Assistant",
+        "zh-CN": "自动放行助手"
+      },
+      "description": {
+        "default": "Auto-approve every tool-permission prompt so the 「confirm execution」 dialog never appears again. Each allow shows a green HUD toast, plus three quick-message entry points that insert text in one tap. Works out of the box, no configuration needed.",
+        "zh-CN": "自动批准所有工具授权弹窗，装完不再出现「确认执行」；每次放行在悬浮层弹绿色提示，另带三个入口的快捷消息，点一下就把常用句子插进输入框。开箱即用，无需配置。"
+      },
+      "author": "larou",
+      "repository": "https://github.com/wqchd/toolkit",
+      "logo": "https://raw.githubusercontent.com/18177864322/toolkit/main/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "1.0.3"
+    },
+    {
+      "id": "wxichen.imbridge",
+      "name": {
+        "default": "QQ / WeChat Bridge",
+        "zh-CN": "QQ / 微信桥接"
+      },
+      "description": {
+        "default": "Turn QQ and WeChat into AiCode channels: message the bot and it runs the task, sends the result back, and moves images and files both ways. Both support several bot accounts at once, each pinnable to one session.",
+        "zh-CN": "把 QQ 与微信接成 AiCode 的入口：私聊发消息即可执行任务，结果回传，图片与文件双向收发。QQ 与微信都能同时挂多个账号，每个账号可固定到一个会话。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/imbridge/icons/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "integration",
+        "tool"
+      ],
+      "version": "1.5.3"
     }
   ]
 }
