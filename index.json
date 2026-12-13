@@ -389,6 +389,89 @@
         "tool"
       ],
       "version": "1.5.3"
+    },
+    {
+      "id": "jieapi.remote-ports",
+      "name": {
+        "default": "Remote Ports",
+        "zh-CN": "远程端口",
+        "en": "Remote Ports"
+      },
+      "description": {
+        "default": "Expose ports from the remote SSH server on the phone's loopback, so the AI and the on-device browser can open dev servers behind NAT.",
+        "zh-CN": "把远程 SSH 服务器上的端口映射到手机本地，让 AI 与手机上的浏览器能打开 NAT 后面的开发服务器。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "wxichen.yunget",
+      "name": {
+        "default": "YunGet Netdisk",
+        "zh-CN": "云取网盘"
+      },
+      "description": {
+        "default": "Give the AI netdisk hands: resolve share links from Quark, UC, Xunlei, 123pan, 115, 139, GuangYa, Lanzou and Baidu, download into the working environment, upload local files back, and manage the drive itself - create folders, rename, move, delete, create share links and save other people's shares. SMS-code and password logins included. Protocol layer is an independent TypeScript implementation based on YunGet (AGPL-3.0); UI follows the AiCode plugin design system.",
+        "zh-CN": "让 AI 直接操作网盘：解析夸克、UC、迅雷、123、115、139、光鸭、蓝奏云与百度的分享链接，把文件高速下载到当前环境，把本地文件上传回网盘，还能建文件夹、改名、移动、删除、建分享与转存别人的分享。支持短信验证码与账号密码登录。协议层参考 YunGet（AGPL-3.0）独立用 TypeScript 实现，界面遵循 AiCode 插件设计系统。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/yunget/assets/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/yunget",
+      "license": "AGPL-3.0-only",
+      "tags": [
+        "tool",
+        "integration"
+      ],
+      "version": "1.6.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "plan.planfirst",
+      "name": {
+        "default": "Plan First",
+        "zh-CN": "先问后做"
+      },
+      "description": {
+        "default": "Force every development request through plan-first workflow: propose a plan, ask clarifying questions with selectable options, and only touch files after explicit approval.",
+        "zh-CN": "把「先给方案 → 结构化反问 → 用户同意 → 才开始执行」固化为强制流程：未获批准前拦截写文件与跑命令，每轮对话自动复位批准状态。"
+      },
+      "author": "mira-dawn",
+      "repository": "https://github.com/Mira-dawn/CE",
+      "license": "MIT",
+      "tags": [
+        "tool"
+      ],
+      "version": "1.1.1",
+      "min_plugin_api_version": "1.1.0"
+    },
+    {
+      "id": "wxichen.guizang-design",
+      "name": {
+        "default": "Design Studio",
+        "zh-CN": "设计工坊"
+      },
+      "description": {
+        "default": "Port of the guizang-design DSH plugin: web decks, social cards, page layout, de-AI editing and a voice profile, sharing one design system, plus a work library that keeps every piece you deliver.",
+        "zh-CN": "从 DSH 插件移植：网页 PPT、图文卡片、网页排版、去 AI 味四个技能，外加一个学你写作语气的语气档案；五个技能共用一套设计系统，做过的作品自动收进作品库，可以一键做同款。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/guizang-design/assets/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/guizang-design",
+      "license": "AGPL-3.0-only",
+      "tags": [
+        "skill",
+        "ui",
+        "tool"
+      ],
+      "version": "1.1.3"
     }
   ]
 }
