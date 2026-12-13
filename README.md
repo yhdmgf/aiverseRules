@@ -32,19 +32,24 @@ AiVerse 安装包不在本仓库，去应用仓库的 Releases 取最新版：
 ├── scripts/
 │   ├── validate_index.py
 │   ├── test_validate_index.py
+│   ├── sync_upstream.py
+│   ├── test_sync_upstream.py
 │   ├── update_stats.py
 │   └── test_update_stats.py
 └── .github/
     └── workflows/
         ├── validate-index.yml
+        ├── sync-upstream.yml
         └── update-stats.yml
 ```
 
 - `index.json`：插件索引的唯一数据文件。
 - `schema/index.schema.json`：索引的 JSON Schema，供编辑器和校验工具检查格式。
 - `scripts/validate_index.py`：本地与 CI 共用的校验脚本。
+- `scripts/sync_upstream.py`：按上游商店索引同步版本，只升不降，写入前读包内清单校正仓库地址。
 - `scripts/update_stats.py`：采集各插件仓库的 Star 与下载量，生成商店热榜快照（发布在 `data` 分支）。
 - `.github/workflows/validate-index.yml`：推送到 `main` 或提交 PR 时自动校验。
+- `.github/workflows/sync-upstream.yml`：每天 UTC 19:47（北京 03:47）从上游索引同步版本，校验通过后直接提交。
 - `.github/workflows/update-stats.yml`：每天 UTC 20:47（北京 04:47）刷新热榜快照。
 
 ## 插件热榜数据
@@ -108,7 +113,8 @@ https://raw.githubusercontent.com/yhdmgf/aiverserules/data/stats.json
 
 - 一个插件对应 `plugins` 数组中的一个对象；多个对象可以共享同一个 `repository`。
 - 新增插件时将条目追加到 `plugins` 数组末尾；更新时保留原有 `id`。
-- 提交 PR 后工作流会自动校验：索引格式、`id` 唯一性、仓库归属、Release 资产是否存在、包内 `plugin.json` 的 `id` / `version` / `publisher` / `repository` 与索引是否一致。
+- 提交 PR 后工作流会自动校验：索引格式、`id` 唯一性、仓库归属、Release 资产是否存在、包内 `plugin.json` 的 `id` / `version` / `publisher` / `repository` 与索引是否一致。直链条目（`package_url`）同样比对 `repository`，不一致直接报错——客户端安装时会比对这两处，不一致即拒绝安装。
+- 上游版本同步：`GITHUB_TOKEN=... python3 scripts/sync_upstream.py --dry-run` 先看差异，`--apply` 写回；默认只更新已有条目，加 `--add-new` 才补充上游独有的插件。
 - 删除插件或更换源码仓库地址时，PR 作者必须是原仓库的个人所有者。
 - 推送到 `main` 或手动触发工作流时，执行全量索引校验。
 - 提交前可本地跑：`python3 -m pip install jsonschema`，然后 `GITHUB_TOKEN=... python3 scripts/validate_index.py`。

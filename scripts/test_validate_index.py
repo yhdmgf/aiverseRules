@@ -281,5 +281,43 @@ class ValidateIndexTest(unittest.TestCase):
         self.assertEqual(self.download.call_count, 2)
 
 
+class DirectLinkRepositoryTest(unittest.TestCase):
+    def setUp(self):
+        validator.errors.clear()
+        validator.warnings.clear()
+        self.enterContext(redirect_stdout(io.StringIO()))
+
+    def check(self, manifest_repository):
+        plugin = {
+            "id": "demo.link",
+            "name": "Demo",
+            "description": "Demo plugin",
+            "author": "demo",
+            "repository": "https://github.com/Owner/repo",
+            "version": "1.0.0",
+            "package_url": "https://example.com/demo.zip",
+        }
+        manifest = {
+            "id": "demo.link",
+            "version": "1.0.0",
+            "publisher": "demo",
+            "repository": manifest_repository,
+        }
+        with patch.object(validator, "probe_status", return_value=(200, "")), patch.object(
+            validator, "download_direct", return_value=b"PK"
+        ), patch.object(validator, "read_manifest", return_value=manifest):
+            validator.check_plugin(plugin)
+
+    def test_matching_repository_passes(self):
+        self.check("https://github.com/Owner/repo")
+        self.assertEqual(validator.errors, [])
+
+    def test_mismatched_repository_fails(self):
+        self.check("https://github.com/Other/repo")
+        self.assertTrue(
+            any("不一致" in message and "拒绝安装" in message for message in validator.errors)
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

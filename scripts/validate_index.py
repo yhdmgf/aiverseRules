@@ -466,7 +466,12 @@ def check_plugin(plugin, pr_author_id=None):
         if manifest.get("publisher") != plugin.get("author"):
             error(f"{plugin_id}: 包内 publisher 为 {manifest.get('publisher')!r}")
         if manifest.get("repository") != plugin.get("repository"):
-            warning(f"{plugin_id}: 包内 repository 与索引不同，按索引展示")
+            # 客户端安装时会比对这两个地址，不一致直接拒绝安装（「源码仓库与商店登记不一致」），
+            # 所以这里必须和包内一致，不能只告警。
+            error(
+                f"{plugin_id}: 包内 repository={manifest.get('repository')!r} 与索引 "
+                f"{plugin.get('repository')!r} 不一致，客户端会拒绝安装；请把索引改成包内地址"
+            )
         if len(errors) == before:
             print(f"OK: {plugin_id} {version or manifest.get('version')} (直链)")
         return
