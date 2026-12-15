@@ -7,9 +7,11 @@ import json
 import os
 import re
 import sys
+import threading
 import urllib.error
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,18 +33,32 @@ REPOSITORY = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]
 errors = []
 warnings = []
 
+# 每个插件一条的校验丢进线程池并发跑：网络等待占绝大部分耗时，
+# 5 路并发能把全量校验从 20 多秒压到几秒。并发任务的报错先写进线程本地缓冲，
+# 结束后按插件顺序合并回全局列表，输出顺序稳定、也不会互相抢计数。
+_local = threading.local()
+
+
+def _sink(name):
+    local = getattr(_local, name, None)
+    return local if local is not None else (errors if name == "errors" else warnings)
+
+
+def error_count():
+    return len(_sink("errors"))
+
 
 def escape_annotation(text):
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
 def error(message):
-    errors.append(message)
+    _sink("errors").append(message)
     print(f"::error file=index.json::{escape_annotation(message)}")
 
 
 def warning(message):
-    warnings.append(message)
+    _sink("warnings").append(message)
     print(f"::warning file=index.json::{escape_annotation(message)}")
 
 
@@ -458,7 +474,7 @@ def check_plugin(plugin, pr_author_id=None):
         manifest = read_manifest(data, plugin_id)
         if manifest is None:
             return
-        before = len(errors)
+        before = error_count()
         if manifest.get("id") != plugin_id:
             error(f"{plugin_id}: 包内 id 为 {manifest.get('id')!r}")
         if version and manifest.get("version") != version:
@@ -472,7 +488,7 @@ def check_plugin(plugin, pr_author_id=None):
                 f"{plugin_id}: 包内 repository={manifest.get('repository')!r} 与索引 "
                 f"{plugin.get('repository')!r} 不一致，客户端会拒绝安装；请把索引改成包内地址"
             )
-        if len(errors) == before:
+        if error_count() == before:
             print(f"OK: {plugin_id} {version or manifest.get('version')} (直链)")
         return
     try:
@@ -513,9 +529,9 @@ def check_plugin(plugin, pr_author_id=None):
         manifest = read_manifest(data, plugin_id)
         if manifest is None:
             return
-        before = len(errors)
+        before = error_count()
         check_manifest(plugin, manifest, resolved_version)
-        if len(errors) == before:
+        if error_count() == before:
             print(f"OK: {plugin_id} {resolved_version}")
     except RuntimeError as exc:
         error(f"{plugin_id}: {exc}")
@@ -547,9 +563,36 @@ def validate_index(index_path, schema_path, base_path, pr_author_id):
             return 0
     else:
         plugins, removed = list(current.values()), []
-    for plugin in plugins:
-        check_plugin(plugin, pr_author_id)
+    run_checks(plugins, pr_author_id)
     return len(plugins) + len(removed)
+
+
+MAX_WORKERS = 5
+
+
+def _check_one(plugin, pr_author_id):
+    """在独立线程里跑一条插件的校验，报错先攒到线程本地列表，避免和别的线程抢计数。"""
+    _local.errors = []
+    _local.warnings = []
+    try:
+        check_plugin(plugin, pr_author_id)
+    except Exception as exc:  # 单条插件的意外异常不能带走整轮校验
+        error(f"{plugin.get('id')}: 校验异常: {exc}")
+    local_errors, local_warnings = _local.errors, _local.warnings
+    _local.errors = _local.warnings = None
+    return local_errors, local_warnings
+
+
+def run_checks(plugins, pr_author_id=None):
+    """并发校验插件（最多 5 路），结果按插件原顺序合并，输出顺序与串行时一致。"""
+    if not plugins:
+        return
+    workers = min(MAX_WORKERS, len(plugins))
+    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="validate") as pool:
+        results = list(pool.map(lambda item: _check_one(item, pr_author_id), plugins))
+    for local_errors, local_warnings in results:
+        errors.extend(local_errors)
+        warnings.extend(local_warnings)
 
 
 def main():
