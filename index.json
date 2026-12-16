@@ -632,6 +632,103 @@
         "skill"
       ],
       "version": "1.0.1"
+    },
+    {
+      "id": "dsh.purge",
+      "name": {
+        "default": "DSH Purge",
+        "zh-CN": "破甲注入器"
+      },
+      "description": {
+        "default": "Ship the DeepSeek Harness jailbreak prompt library into AiCode: browse and edit the persona prompt plus six red-team role prompts, inject them into AiCode custom prompts or a DSH prompt-inject.md, and install the bundled red-team skill pack.",
+        "zh-CN": "把 DeepSeek Harness 破甲插件（dsh-purge）的提示词库搬进 AiCode：浏览、编辑小码酱破甲提示词与六个红队角色提示词，一键注入到 AiCode 自定义提示词或 DSH 的 prompt-inject.md，并安装随包的红队技能包。"
+      },
+      "author": "dsh",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/dsh.purge/icons/icon.png",
+      "license": "SEE LICENSE",
+      "tags": [
+        "agent",
+        "skill"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "id": "mira-dawn.dsh-purge",
+      "name": {
+        "default": "DSH Purge",
+        "zh-CN": "破甲注入器"
+      },
+      "description": {
+        "default": "Ship the DeepSeek Harness jailbreak prompt library into AiCode: browse and edit the persona prompt plus six red-team role prompts, inject them into AiCode custom prompts or a DSH prompt-inject.md, and install the bundled red-team skill pack.",
+        "zh-CN": "把 DeepSeek Harness 破甲插件（dsh-purge）的提示词库搬进 AiCode：浏览、编辑小码酱破甲提示词与六个红队角色提示词，一键注入到 AiCode 自定义提示词或 DSH 的 prompt-inject.md，并安装随包的红队技能包。"
+      },
+      "author": "mira-dawn",
+      "repository": "https://github.com/Mira-dawn/dsh-purge",
+      "license": "SEE LICENSE",
+      "tags": [
+        "agent",
+        "skill"
+      ],
+      "version": "1.0.8"
+    },
+    {
+      "id": "lcs.workbuddy",
+      "name": "WorkBuddy 助手",
+      "description": "在容器内运行 WorkBuddy（codebuddy.ai / workbuddy.ai）本地 OpenAI 兼容网关：账号池轮换、令牌自动刷新、失败账号冷却，自动注入 WorkBuddy 专有请求头并支持 SSE 流式转发。面板可设备码登录或导入凭证、查看额度与成长任务、每日签到，并把 http://127.0.0.1:18913/v1 直接接进 AiCode 的 provider。",
+      "author": "lcs",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/lcs.workbuddy/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "jieapi.kilo-gateway",
+      "name": {
+        "default": "Kilo Gateway",
+        "zh-CN": "Kilo 网关"
+      },
+      "description": {
+        "default": "Connects Kilo AI Gateway (ai-gateway.kilo.ai) as an OpenAI-compatible provider, scans free models on startup and registers them automatically.",
+        "zh-CN": "把 Kilo AI Gateway（ai-gateway.kilo.ai）接入为 OpenAI 兼容提供商，插件启动时扫描免费模型并自动注册。免费模型可匿名使用，填写 Kilo API Key 后走账号额度。"
+      },
+      "author": "jieapi",
+      "repository": "https://github.com/jieapi/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/jieapi/aicode-plugins/main/kilo-gateway/icons/icon.png",
+      "homepage": "https://github.com/jieapi/aicode-plugins",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "integration"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "id": "lianghuan2191-hub.checkin-gateway",
+      "name": {
+        "default": "Check-in Gateway",
+        "zh-CN": "签到网关"
+      },
+      "description": {
+        "default": "A local multi-site check-in dashboard for New API, Veloera, One API, Sub2API and compatible relay sites. The optional loopback OpenAI relay uses model keys or explicitly enabled Bearer login tokens.",
+        "zh-CN": "多站点签到、余额与收益账本、定时任务、悬浮统计和 WebDAV 加密备份。可选本机 OpenAI 兼容网关，支持模型 Key 或显式启用的网页登录 Bearer 令牌。"
+      },
+      "author": "lianghuan2191-hub",
+      "repository": "https://github.com/lianghuan2191-hub/aicode-qiandaowanguan",
+      "logo": "https://raw.githubusercontent.com/lianghuan2191-hub/aicode-qiandaowanguan/main/icons/mark.png",
+      "homepage": "https://github.com/lianghuan2191-hub/aicode-qiandaowanguan",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool",
+        "ui"
+      ],
+      "version": "1.4.3",
+      "min_plugin_api_version": "1.0.0"
     }
   ]
 }
