@@ -8,7 +8,7 @@ on:
       - schema/**
       - scripts/**
       - .github/workflows/**
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: python3 -m pip install --quiet jsonschema==4.23.0
       - name: Validate PR changes
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,7 +70,7 @@ jobs:
           python3 scripts/validate_index.py --index "$candidate" --base-index index.json \
             --pr-author-id "$PR_AUTHOR_ID"
       - name: Validate full index
-        if: github.event_name != 'pull_request_target'
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/validate_index.py
