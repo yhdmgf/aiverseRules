@@ -120,8 +120,7 @@
         "tool",
         "ui"
       ],
-      "version": "0.2.5",
-      "min_plugin_api_version": "1.0.0"
+      "version": "0.3.0"
     },
     {
       "id": "community.dev-tools",
