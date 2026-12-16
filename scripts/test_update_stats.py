@@ -172,8 +172,7 @@ class SnapshotTest(unittest.TestCase):
         self.assertGreater(len({tuple(ids) for ids in shown}), 1)
 
     def test_small_catalog_has_no_recommendations(self):
-        # 候选池为空（有分数的插件数不超过趋势位）时不排推荐位。
-        self.write_index(stats.TREND_SIZE)
+        self.write_index(stats.FRONT_SIZE)
         self.assertEqual(0, self.run_script(datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)))
         document = self.document()
 

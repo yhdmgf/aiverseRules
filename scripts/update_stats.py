@@ -369,9 +369,8 @@ def build_periods(scores, now):
     for step in range(remaining):
         starts_at = start + timedelta(seconds=step * PERIOD_SECONDS)
         rotation = rotate(candidates, int(start.timestamp() // PERIOD_SECONDS) + step)
-        # 门槛按「趋势位之外还有没有候选」算：只要候选池非空就启用推荐位，
-        # 小库（例如只有十几个插件）也能排出按时段轮转的推荐名单。
-        has_recommendations = len(ranked) > TREND_SIZE
+        # 与上游一致：有分数的插件数超过前 10 名名额才启用推荐位。
+        has_recommendations = len(ranked) > FRONT_SIZE
         shown = rotation[:RECOMMENDATION_SLOTS] if has_recommendations else []
         periods.append({"starts_at": format_iso(starts_at), "recommendations": shown})
         # 候选不足时不展示推荐位，优先级也统一记 0，避免客户端拿不到名单却按优先级乱排。
