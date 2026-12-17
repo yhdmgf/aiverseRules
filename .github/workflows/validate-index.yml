@@ -45,28 +45,37 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
         run: |
+          set -euo pipefail
           base="$(git rev-parse HEAD)"
           merge_ref="refs/pull/${PR_NUMBER}/merge"
           gh api --silent "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}"
-          for attempt in {1..5}; do
-            # Fetch the test merge as objects; never check out PR-controlled files.
-            if git fetch --no-tags --depth=2 origin "$merge_ref" &&
-              [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base $PR_HEAD" ]]; then
-              break
-            fi
-            if [[ "$attempt" == 5 ]]; then
-              echo '::error::无法获取匹配当前 PR 的试合并结果，请解决冲突或更新 PR 分支后重试。'
-              exit 1
-            fi
-            sleep 2
-          done
 
-          if [[ "$(git ls-tree --format='%(objectmode)' FETCH_HEAD -- index.json)" != 100644 ]]; then
+          # 优先拉取 GitHub 生成的试合并引用；仓库重命名、PR 被合并或分支删除后，
+          # 该引用可能已不存在。退回本地临时隔离工作树合并 base 与 PR_HEAD，
+          # 避免纯文档 PR 也卡在试合并引用上。
+          source_ref=""
+          if git fetch --no-tags --depth=2 origin "$merge_ref"; then
+            parents="$(git show -s --format=%P FETCH_HEAD)"
+            if [[ "$parents" == "$base $PR_HEAD" || "$parents" == "$PR_HEAD $base" ]]; then
+              source_ref="FETCH_HEAD"
+            fi
+          fi
+
+          if [[ -z "$source_ref" ]]; then
+            git fetch --no-tags --depth=2 origin "$PR_HEAD"
+            worktree="$RUNNER_TEMP/pr-merge-worktree"
+            rm -rf "$worktree"
+            git worktree add --detach "$worktree" "$base"
+            git -C "$worktree" merge --no-commit --no-ff "$PR_HEAD"
+            source_ref="$(git -C "$worktree" rev-parse HEAD)"
+          fi
+
+          if [[ "$(git ls-tree --format='%(objectmode)' "$source_ref" -- index.json)" != 100644 ]]; then
             echo '::error file=index.json::索引必须是普通 JSON 文件。'
             exit 1
           fi
           candidate="$RUNNER_TEMP/pr-index.json"
-          git show FETCH_HEAD:index.json > "$candidate"
+          git show "$source_ref:index.json" > "$candidate"
           python3 scripts/validate_index.py --index "$candidate" --base-index index.json \
             --pr-author-id "$PR_AUTHOR_ID"
       - name: Validate full index
