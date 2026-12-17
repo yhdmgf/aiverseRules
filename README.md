@@ -5,6 +5,9 @@
 本仓库是 AiVerse 的插件索引仓库，仅维护一个 `index.json`，用于描述商店里有哪些插件、各自从哪个仓库的哪个 Release 取包。
 
 插件源码与安装包都不在本仓库。官方插件在 [yhdmgf/aiverse-plugins](https://github.com/yhdmgf/aiverse-plugins)，第三方插件由作者维护在自己的仓库；每个插件通过源码仓库的 Release 发布安装包，资产文件名固定为 `{id}_{version}.zip`。
+
+插件开发 Skill 仓库：[yhdmgf/aiverse-plugin-skill](https://github.com/yhdmgf/aiverse-plugin-skill)。
+
 ## 插件源
 
 在 AiVerse 的「插件 → 插件源」里粘贴下面这一条，即可订阅 aiverse 官方插件源：
