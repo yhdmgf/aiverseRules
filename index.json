@@ -744,6 +744,7 @@
       "repository": "https://github.com/yhdmgf/aiverse-plugins",
       "version": "1.0.0",
       "license": "MIT",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.plugin-dev/assets/icon.png",
       "min_plugin_api_version": "1.0.0"
     }
   ]
