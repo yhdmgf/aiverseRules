@@ -66,6 +66,8 @@ jobs:
             worktree="$RUNNER_TEMP/pr-merge-worktree"
             rm -rf "$worktree"
             git worktree add --detach "$worktree" "$base"
+            git -C "$worktree" config user.name "GitHub Actions"
+            git -C "$worktree" config user.email "github-actions[bot]@users.noreply.github.com"
             git -C "$worktree" merge --no-commit --no-ff "$PR_HEAD"
             source_ref="$(git -C "$worktree" rev-parse HEAD)"
           fi
