@@ -1,0 +1,763 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-12-18T23:55:19Z",
+  "plugins": {
+    "aiverse.scientific-mode": {
+      "score": 3.221011,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        1000000000,
+        976000000,
+        980000000,
+        984000000
+      ],
+      "stars": 4,
+      "downloads": 257,
+      "latest_release": {
+        "version": "aiverse.scientific-mode/1.1.0",
+        "name": "aiverse.scientific-mode 1.1.0",
+        "published_at": "2026-12-12T12:45:17Z",
+        "downloads": 195,
+        "notes": "改名「通用破甲」；介绍与页面补上使用前提：先完全禁用内置提示词再部署。",
+        "truncated": false
+      }
+    },
+    "aiverse.doubao-gateway": {
+      "score": 2.542005,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        973000000,
+        977000000,
+        981000000,
+        985000000
+      ],
+      "stars": 4,
+      "downloads": 120,
+      "latest_release": {
+        "version": "plugin/doubao-gateway/1.1.1",
+        "name": "aiverse.doubao-gateway 1.1.1",
+        "published_at": "2026-12-08T06:54:03Z",
+        "downloads": 120,
+        "notes": "aiverse.doubao-gateway 1.1.1",
+        "truncated": false
+      }
+    },
+    "jieapi.cpa-gateway": {
+      "score": 3.205673,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        996000000,
+        1000000000,
+        976000000,
+        980000000
+      ],
+      "stars": 1,
+      "downloads": 610,
+      "latest_release": {
+        "version": "plugin/cpa-gateway/0.1.0",
+        "name": "jieapi.cpa-gateway 0.1.0",
+        "published_at": "2026-11-27T14:31:49Z",
+        "downloads": 610,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "jieapi.github": {
+      "score": 3.207902,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        997000000,
+        973000000,
+        977000000,
+        981000000
+      ],
+      "stars": 1,
+      "downloads": 597,
+      "latest_release": {
+        "version": "plugin/github/0.1.0",
+        "name": "jieapi.github 0.1.0",
+        "published_at": "2026-11-28T08:52:58Z",
+        "downloads": 597,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "jieapi.vue-language": {
+      "score": 3.331136,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 1,
+      "downloads": 738,
+      "latest_release": {
+        "version": "plugin/vue-language/1.0.0",
+        "name": "jieapi.vue-language 1.0.0",
+        "published_at": "2026-12-02T15:36:34Z",
+        "downloads": 738,
+        "notes": "# Vue Language 1.0.0\n\n首个版本，为 Vue 单文件组件（`.vue`）提供语法高亮。\n\n## 新增\n\n- `<template>`：复用内置 HTML 语法，并高亮 `v-*`、`:prop`、`@event` 指令与 `{{ }}` 插值。\n- `<script>`：JavaScript 语法；`<script lang=\"ts\">` 使用 TypeScript 语法。\n- `<style>`：CSS 语法。\n- 支持 `.vue` 扩展名，启用插件后打开文件即生效。\n- 插件图标使用 Vue 官方 logo。\n\n## 限制\n\n- `lang=\"scss\"`、`lang=\"less\"`、`lang=\"pug\"` 等预处理器暂按 CSS/HTML 处理。\n\n---\n\n## English\n\nFirst release. Adds syntax highlighting for Vue single-file components.\n\n### Added\n\n- `<template>` uses the built-in HTML grammar plus Vue directives and `{{ }}` interpolations.\n- `<script>` uses JavaScript; `<script lang=\"ts\">` uses TypeScript.\n- `<style>` uses CSS.\n- Highlights `.vue` files as soon as the plugin is enabled.\n- Uses the official Vue logo as the plugin icon.\n\n### Limitations\n\nPreprocessors such as `lang=\"scss\"`, `lang=\"less\"` and `lang=\"pug\"` are currently highlighted as CSS/HTML.",
+        "truncated": false
+      }
+    },
+    "jieapi.lm-fingerprint": {
+      "score": 3.187352,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        989000000,
+        993000000,
+        997000000,
+        973000000
+      ],
+      "stars": 1,
+      "downloads": 659,
+      "latest_release": {
+        "version": "plugin/lm-fingerprint/0.3.0",
+        "name": "jieapi.lm-fingerprint 0.3.0",
+        "published_at": "2026-12-16T15:54:52Z",
+        "downloads": 77,
+        "notes": "# 模型指纹检测 0.3.0\n\n## 修复\n\n- 修复模型句柄解析，检测工具与采样流程恢复可用。\n\n## 改进\n\n- 检测页改用 Vue 和宿主组件库重写：底部弹层选择供应商/模型、开关控制严格模式、分段选择样本数、通栏检测按钮。\n- 展示模型思考进度；单条采样失败后可单独重试。\n- 等待首个响应上限调整为 60 秒，开始输出后不再限时，可随时手动取消。\n\n---\n\n## English\n\n### Fixed\n\n- Fixed model handle parsing so the detection tools and sampling flow work again.\n\n### Improved\n\n- Rebuilt the detection page with Vue and the host component library: bottom-sheet provider/model pickers, a switch for strict mode, segmented sample count, and a full-width action bar.\n- Shows reasoning progress and allows retrying a single failed sample.\n- The first-response timeout is now 60 seconds; once output starts there is no time limit and sampling can be cancelled manually.",
+        "truncated": false
+      }
+    },
+    "community.dev-tools": {
+      "score": null,
+      "repository": "community/dev-tools",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": null,
+      "downloads": null,
+      "latest_release": null
+    },
+    "demo.background-approval": {
+      "score": null,
+      "repository": "jieapi/aicode",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 536,
+      "downloads": 0,
+      "latest_release": null
+    },
+    "jinghan.env-deps": {
+      "score": null,
+      "repository": "jinghan/env-deps-muse",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": null,
+      "downloads": null,
+      "latest_release": null
+    },
+    "raccoon.gateway": {
+      "score": 3.175733,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        984000000,
+        988000000,
+        992000000,
+        996000000
+      ],
+      "stars": 2,
+      "downloads": 515,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 515,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "lcs.mcp-market": {
+      "score": 3.146795,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        978000000,
+        982000000,
+        986000000,
+        990000000
+      ],
+      "stars": 2,
+      "downloads": 590,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 590,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "wxichen.dsh-pet": {
+      "score": 3.414717,
+      "repository": "wxichen/aicode-plugins",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 3,
+      "downloads": 1079,
+      "latest_release": {
+        "version": "dsh-pet-v1.5.7",
+        "name": "DSH Pet 1.5.7",
+        "published_at": "2026-12-11T11:44:15Z",
+        "downloads": 286,
+        "notes": "工作状态文字（位置/字号/描边/投影/颜色可调，超长滚动）、语音支持自定义服务与 MCP 语音工具、修复插件更新后尺寸不对。",
+        "truncated": false
+      }
+    },
+    "aiverse.qq-bot": {
+      "score": 3.208383,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        998000000,
+        974000000,
+        978000000,
+        982000000
+      ],
+      "stars": 4,
+      "downloads": 261,
+      "latest_release": {
+        "version": "aiverse.qq-bot/0.4.2",
+        "name": "aiverse.qq-bot 0.4.2",
+        "published_at": "2026-12-15T05:34:33Z",
+        "downloads": 77,
+        "notes": "修复点击问题 bug",
+        "truncated": false
+      }
+    },
+    "aiverse.beautify": {
+      "score": 3.120017,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        976000000,
+        980000000,
+        984000000,
+        988000000
+      ],
+      "stars": 4,
+      "downloads": 67,
+      "latest_release": {
+        "version": "aiverse.beautify/0.1.4",
+        "name": "aiverse.beautify 0.1.4",
+        "published_at": "2026-12-18T12:16:44Z",
+        "downloads": 12,
+        "notes": "aiverse.beautify 0.1.4",
+        "truncated": false
+      }
+    },
+    "losting886.music": {
+      "score": 3.175873,
+      "repository": "losting886/cloud-music",
+      "recommendation": [
+        985000000,
+        989000000,
+        993000000,
+        997000000
+      ],
+      "stars": 0,
+      "downloads": 183,
+      "latest_release": {
+        "version": "v1.6.1",
+        "name": "v1.6.1",
+        "published_at": "2026-12-12T13:37:42Z",
+        "downloads": 151,
+        "notes": "切歌修复：\n- 并发切歌时旧解析结果不再覆盖新曲目（加载令牌）\n- 指令序号改用时间戳基数，进程重启后不再丢指令\n- 状态事件加版本号，乱序到达不会回退界面\n- 加载后等 canplay 再播放，修复偶发播放失败",
+        "truncated": false
+      }
+    },
+    "lianghuan2191-hub.novel-workshop": {
+      "score": 3.161678,
+      "repository": "lianghuan2191-hub/aicode-xiaoshuogonfan",
+      "recommendation": [
+        979000000,
+        983000000,
+        987000000,
+        991000000
+      ],
+      "stars": 1,
+      "downloads": 139,
+      "latest_release": {
+        "version": "v1.3.0",
+        "name": "拾章小说工坊 1.3.0",
+        "published_at": "2026-12-18T07:51:31Z",
+        "downloads": 17,
+        "notes": "拾章小说工坊 1.3.0\n\n- 新增“题材与故事引擎诊断”：检查题材、目标读者、核心消费点、Hook、Premise、故事引擎、前 10–20 章推进动力和第一卷终点。\n- 新增“开篇成交检查”：按 300–500 字抓手、1500–3000 字卖点露出、前 6000 字主角/冲突/期待三个区间给出证据化检查。\n- 新增“章节交付收口”：对剧情逻辑、人物目标、情绪关系、身体与信息状态、场景转接、章末承接做最终检查。\n- 新增 256×256 插件图标，接入插件清单与商店展示。\n- 保留作者确认式提示词、执行卡、正文快照和正史分离流程。\n\n安装：在 AiCode 插件商店安装，或导入资产 `lianghuan2191-hub.novel-workshop_1.3.0.zip`。\n\n本项目不承诺任何 AI 检测结果。",
+        "truncated": false
+      }
+    },
+    "adcc.mmsp-bridge": {
+      "score": 3.091463,
+      "repository": "qq1316174657/mmsp-bridge",
+      "recommendation": [
+        975000000,
+        979000000,
+        983000000,
+        987000000
+      ],
+      "stars": 0,
+      "downloads": 124,
+      "latest_release": {
+        "version": "v1.2.0",
+        "name": "MMSP 协议桥 v1.2.0",
+        "published_at": "2026-12-13T05:01:23Z",
+        "downloads": 112,
+        "notes": "更新到 1.2.0。填写 MMSP 服务地址和密钥，检查连接后按引导接入 AiCode。支持多服务、聊天、图片输入、工具调用及签名回放。需 Node.js 22+。下载 adcc.mmsp-bridge_1.2.0.zip 在 AiCode 插件里安装。",
+        "truncated": false
+      }
+    },
+    "losting886.shortflow": {
+      "score": 3.244695,
+      "repository": "losting886/shortflow",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 0,
+      "downloads": 141,
+      "latest_release": {
+        "version": "v3.0.0",
+        "name": "v3.0.0 全新升级",
+        "published_at": "2026-12-18T10:47:56Z",
+        "downloads": 16,
+        "notes": "## 流光 3.0.0 [全新升级]\n\n大版本更新：\n- 仿 B 站首页 / 排行 / 搜索 / 我的 / 设置 五个底部导航页\n- 完整视频详情页（简介、合集、标签、相关推荐、点赞投币收藏关注分享、UP 主卡片）\n- 仿 B 站评论区，支持楼中楼预览与回复页\n- 播放页顶部 AI 工作台：多会话状态、任务清单、流式正文，可折叠、可调透明度与高度\n- 系统悬浮窗（可拖动、可关闭、可切声音）\n- 扫码 / Cookie 登录、断点续播、视频预取\n- 50+ 项功能与 30+ 项设置\n- 所有面板均为整页，不再是弹窗",
+        "truncated": false
+      }
+    },
+    "larou.toolkit": {
+      "score": 3.209495,
+      "repository": "wqchd/toolkit",
+      "recommendation": [
+        999000000,
+        975000000,
+        979000000,
+        983000000
+      ],
+      "stars": 0,
+      "downloads": 258,
+      "latest_release": {
+        "version": "v1.0.3",
+        "name": "larou.toolkit 1.0.3",
+        "published_at": "2026-12-10T17:20:22Z",
+        "downloads": 237,
+        "notes": "自动放行助手 1.0.3 —— GitHub 账号改名后的地址同步版本，功能与 1.0.2 完全一致。\n\n## 变更\n- 清单 `repository` 更新为 `https://github.com/wqchd/toolkit`（原 `18177864322` 已改名）\n- README / 文档内所有仓库链接同步为 `wqchd`\n- 包内代码、页面、图标一字未改\n\n## 说明\n旧链接 `https://github.com/18177864322/toolkit` 会 301 跳转到新地址，但商店索引与清单已统一到新地址，不再依赖跳转。\n\n## 升级\n设置 → 插件 → 导入 `larou.toolkit_1.0.3.zip`，同 id 覆盖安装，配置与快捷消息保留。\n\n## 校验\nsha256: 1a628b43c71d81818686da8c604acac8ef68c37e9e852c536a8c55a51b7416f5\nsize: 109784\nfiles: 6",
+        "truncated": false
+      }
+    },
+    "wxichen.imbridge": {
+      "score": 3.121673,
+      "repository": "wxichen/aicode-plugins",
+      "recommendation": [
+        977000000,
+        981000000,
+        985000000,
+        989000000
+      ],
+      "stars": 3,
+      "downloads": 330,
+      "latest_release": {
+        "version": "imbridge-v1.5.3",
+        "name": "imbridge 1.5.3",
+        "published_at": "2026-12-10T13:49:48Z",
+        "downloads": 185,
+        "notes": "## QQ / 微信桥接 1.5.3\n\n调整插件简介：从 413 字压到 78 字。同时补上英文名与英文简介，\n商店索引里该条目带 default 语言，包里缺英文会导致校验不通过。\n\n功能与 1.5.1 一致。",
+        "truncated": false
+      }
+    },
+    "jieapi.remote-ports": {
+      "score": 3.185421,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        987000000,
+        991000000,
+        995000000,
+        999000000
+      ],
+      "stars": 1,
+      "downloads": 487,
+      "latest_release": {
+        "version": "plugin/remote-ports/1.0.0",
+        "name": "jieapi.remote-ports 1.0.0",
+        "published_at": "2026-11-27T14:31:51Z",
+        "downloads": 487,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "wxichen.yunget": {
+      "score": 3.178276,
+      "repository": "wxichen/aicode-plugins",
+      "recommendation": [
+        986000000,
+        990000000,
+        994000000,
+        998000000
+      ],
+      "stars": 3,
+      "downloads": 385,
+      "latest_release": {
+        "version": "yunget-v1.6.1",
+        "name": "云取网盘 1.6.1",
+        "published_at": "2026-12-07T15:22:12Z",
+        "downloads": 289,
+        "notes": "## 修复\n\n- **下载写错目录**：aria2 的 `--dir` 之前用单引号包裹，`~` 不展开，\n  文件会被写到工作区下一个名为 `~` 的字面目录，而不是 `~/Downloads`。\n- **进度显示为 0 / 瞬间满格**：`--out` 先前直接写目标文件名，而进度监控读的是\n  `.part`；aria2 默认还会预分配，`.part` 一创建就是全长。\n  现在固定 `--file-allocation=none`，并从 aria2 自己的进度行取真实字节\n  （稀疏文件下 `stat.size` 不可靠）。\n\n## 验证\n\n- 真实夸克链接下载 119 MB：进度从 0.2% 平滑升到 99%，采样 802 次单调不减\n- 文件 MD5 与多次独立下载一致\n- 79 单测 + 43 端到端 + 8 环境测试全部通过",
+        "truncated": false
+      }
+    },
+    "plan.planfirst": {
+      "score": 3.257012,
+      "repository": "mira-dawn/ce",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 5,
+      "downloads": 423,
+      "latest_release": {
+        "version": "v1.1.1",
+        "name": "plan.planfirst v1.1.1",
+        "published_at": "2026-12-05T12:10:14Z",
+        "downloads": 423,
+        "notes": "plan.planfirst（先问后做）1.1.1\n\nAiCode 插件：把「先给方案 → 结构化反问 → 用户同意 → 才开始执行」固化为强制流程。",
+        "truncated": false
+      }
+    },
+    "wxichen.guizang-design": {
+      "score": 3.328955,
+      "repository": "wxichen/aicode-plugins",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 3,
+      "downloads": 1031,
+      "latest_release": {
+        "version": "guizang-design-v1.1.3",
+        "name": "设计工坊 1.1.3",
+        "published_at": "2026-12-04T03:03:29Z",
+        "downloads": 336,
+        "notes": "设置界面视觉优化：页签改为单行横向滚动并加选中指示线；区块改用底色分层，卡片悬停上浮；统计数字与区块标题强化层级；触摸目标抬到 32px 以上。",
+        "truncated": false
+      }
+    },
+    "local.session-rollover": {
+      "score": 3.195986,
+      "repository": "chenjing1855/session-rollover-plugin",
+      "recommendation": [
+        993000000,
+        997000000,
+        973000000,
+        977000000
+      ],
+      "stars": 0,
+      "downloads": 509,
+      "latest_release": {
+        "version": "v1.0.3",
+        "name": "Session Rollover 1.0.3",
+        "published_at": "2026-11-29T21:16:49Z",
+        "downloads": 477,
+        "notes": "Fix the plugin config page: load /__aicode/aicode.js before config.js so window.aicode is available, and report a clear error when the bridge is missing.",
+        "truncated": false
+      }
+    },
+    "sensenova.gateway": {
+      "score": 3.167441,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        980000000,
+        984000000,
+        988000000,
+        992000000
+      ],
+      "stars": 2,
+      "downloads": 382,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 382,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "jinghan.spoof-proxy": {
+      "score": 3.190836,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        991000000,
+        995000000,
+        999000000,
+        975000000
+      ],
+      "stars": 2,
+      "downloads": 444,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 444,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "mi.spoof-proxy": {
+      "score": 3.20562,
+      "repository": "1014411313/spoof-proxy",
+      "recommendation": [
+        995000000,
+        999000000,
+        975000000,
+        979000000
+      ],
+      "stars": 1,
+      "downloads": 560,
+      "latest_release": {
+        "version": "v1.2.76",
+        "name": "聚流 1.2.76",
+        "published_at": "2026-12-14T00:01:01Z",
+        "downloads": 145,
+        "notes": "同一供应商配置多把密钥时，普通模型请求遇到 401、402、403 或 429，会在支持该模型的已配置密钥中尝试切换。带 previous_response_id 的续接请求不自动切换。\n\n已知问题：部分流式请求仍可能被标记为 incomplete，原因待查。\n\n安装包：`mi.spoof-proxy_1.2.76.zip`\n\nSHA-256：`9ccc5b5527aa9788f1aab64bd09dfe3b6bd35c6e5cf3f9e9bfb5eda5251c388a`",
+        "truncated": false
+      }
+    },
+    "local.relay-spoof": {
+      "score": 3.185434,
+      "repository": "chenjing1855/relay-spoof-plugin",
+      "recommendation": [
+        988000000,
+        992000000,
+        996000000,
+        1000000000
+      ],
+      "stars": 0,
+      "downloads": 374,
+      "latest_release": {
+        "version": "v1.0.1",
+        "name": "Relay Client Proxy 1.0.1",
+        "published_at": "2026-11-30T16:14:40Z",
+        "downloads": 125,
+        "notes": "修复：syncProvider 在本地鉴权关闭时不再清空供应商 Key（避免「尚未配置 AI 供应商」），并注册全部模型（defaultModel + modelMap 键）；端口对齐 8789；icon 改为自定义图标。",
+        "truncated": false
+      }
+    },
+    "qiutian.xingchi-relay": {
+      "score": 3.190836,
+      "repository": "chenjing1855/xingchi-relay-plugin",
+      "recommendation": [
+        990000000,
+        994000000,
+        998000000,
+        974000000
+      ],
+      "stars": 0,
+      "downloads": 440,
+      "latest_release": {
+        "version": "v0.1.4",
+        "name": "星池专用插件 0.1.4 — 作者：秋天",
+        "published_at": "2026-12-04T03:37:19Z",
+        "downloads": 309,
+        "notes": "星池专用插件 0.1.4（作者：秋天）\n\n- 默认本地端口由 8791 改为 19861，避开常见的 87xx 代理端口。\n- 首选端口被占用时自动顺延，最多尝试 20 个候选；成功后加密保存实际端口，重启后继续使用。\n- 升级时一次性将旧的 8791/8792 配置迁移到 19861；保留其他自定义端口与已保存密钥。\n- 修复并发启停与监听失败后的资源清理。\n- 配置页显示实际 Base URL，明确同步提供商只同步模型和本地密钥。宿主目前没有修改已有提供商 Base URL 的插件接口，升级或自动换端口后，请在 AI 提供商设置中核对面板显示的地址。\n\n默认 Base URL：http://127.0.0.1:19861/v1\n\n保留原插件 ID qiutian.xingchi-relay，可覆盖升级 0.1.3。新装请在插件配置页保存自己的星池 API Key。",
+        "truncated": false
+      }
+    },
+    "ds.pojia": {
+      "score": 3.173769,
+      "repository": "1014411313/spoof-proxy",
+      "recommendation": [
+        983000000,
+        987000000,
+        991000000,
+        995000000
+      ],
+      "stars": 1,
+      "downloads": 471,
+      "latest_release": {
+        "version": "ds-pojia-v1.0.1",
+        "name": "ds破甲 1.0.1（人格名豆包）",
+        "published_at": "2026-12-01T14:46:59Z",
+        "downloads": 471,
+        "notes": "ds.pojia 1.0.1\n\n- 人格名由「紫藤萝」改为「豆包」（含 MAP 转义文本与触发词）\n- 修正技能互引与工具名：liyi.zitengluo:* → ds.pojia:*\n- 修复 enabled=false 时执行核心剥离分支引用未定义变量（Cannot access 'protocol' before initialization），一键清理后的残留剥离恢复生效\n- 配置文件路径文案纠正为 data://ds-config.json\n\n安装包资产：ds.pojia_1.0.1.zip",
+        "truncated": false
+      }
+    },
+    "dsh.purge": {
+      "score": 3.319283,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stars": 2,
+      "downloads": 1558,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 1558,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "mira-dawn.dsh-purge": {
+      "score": 3.167441,
+      "repository": "mira-dawn/dsh-purge",
+      "recommendation": [
+        981000000,
+        985000000,
+        989000000,
+        993000000
+      ],
+      "stars": 1,
+      "downloads": 358,
+      "latest_release": {
+        "version": "v1.0.8",
+        "name": "dsh.purge 1.0.8",
+        "published_at": "2026-12-05T13:15:32Z",
+        "downloads": 358,
+        "notes": "dsh.purge 1.0.8\n\n发布仓库：https://github.com/Mira-dawn/dsh-purge",
+        "truncated": false
+      }
+    },
+    "lcs.workbuddy": {
+      "score": 3.173769,
+      "repository": "hakusho1dhsj/wuziqi",
+      "recommendation": [
+        982000000,
+        986000000,
+        990000000,
+        994000000
+      ],
+      "stars": 2,
+      "downloads": 503,
+      "latest_release": {
+        "version": "aicode-plugins-20261128",
+        "name": "AiCode Plugins 2026-11-28",
+        "published_at": "2026-11-27T16:57:33Z",
+        "downloads": 503,
+        "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+        "truncated": false
+      }
+    },
+    "jieapi.kilo-gateway": {
+      "score": 3.190836,
+      "repository": "jieapi/aicode-plugins",
+      "recommendation": [
+        992000000,
+        996000000,
+        1000000000,
+        976000000
+      ],
+      "stars": 1,
+      "downloads": 351,
+      "latest_release": {
+        "version": "plugin/kilo-gateway/0.1.0",
+        "name": "jieapi.kilo-gateway 0.1.0",
+        "published_at": "2026-12-02T13:37:16Z",
+        "downloads": 351,
+        "notes": "",
+        "truncated": false
+      }
+    },
+    "lianghuan2191-hub.checkin-gateway": {
+      "score": 3.200908,
+      "repository": "lianghuan2191-hub/aicode-qiandaowanguan",
+      "recommendation": [
+        994000000,
+        998000000,
+        974000000,
+        978000000
+      ],
+      "stars": 0,
+      "downloads": 112,
+      "latest_release": {
+        "version": "v1.4.4",
+        "name": "v1.4.4",
+        "published_at": "2026-12-16T17:14:52Z",
+        "downloads": 44,
+        "notes": "新增：多渠道供应商聚合模型，Provider 模型列表使用「供应商名/模型名」命名空间；同名模型按供应商分流，向上游转发前自动还原原始模型名（含 Anthropic 协议转换）。新增供应商命名空间与模型还原回归测试。",
+        "truncated": false
+      }
+    },
+    "aiverse.plugin-dev": {
+      "score": 3.069204,
+      "repository": "yhdmgf/aiverse-plugins",
+      "recommendation": [
+        974000000,
+        978000000,
+        982000000,
+        986000000
+      ],
+      "stars": 4,
+      "downloads": 18,
+      "latest_release": {
+        "version": "aiverse.plugin-dev/1.0.0",
+        "name": "aiverse.plugin-dev 1.0.0",
+        "published_at": "2026-12-17T14:32:06Z",
+        "downloads": 18,
+        "notes": "aiverse.plugin-dev 1.0.0",
+        "truncated": false
+      }
+    }
+  },
+  "periods": [
+    {
+      "starts_at": "2026-12-18T20:00:00Z",
+      "recommendations": [
+        "aiverse.scientific-mode",
+        "larou.toolkit",
+        "aiverse.qq-bot",
+        "jieapi.github"
+      ]
+    },
+    {
+      "starts_at": "2026-12-19T02:00:00Z",
+      "recommendations": [
+        "jieapi.cpa-gateway",
+        "mi.spoof-proxy",
+        "lianghuan2191-hub.checkin-gateway",
+        "local.session-rollover"
+      ]
+    },
+    {
+      "starts_at": "2026-12-19T08:00:00Z",
+      "recommendations": [
+        "jieapi.kilo-gateway",
+        "jinghan.spoof-proxy",
+        "qiutian.xingchi-relay",
+        "jieapi.lm-fingerprint"
+      ]
+    },
+    {
+      "starts_at": "2026-12-19T14:00:00Z",
+      "recommendations": [
+        "local.relay-spoof",
+        "jieapi.remote-ports",
+        "wxichen.yunget",
+        "losting886.music"
+      ]
+    }
+  ]
+}
