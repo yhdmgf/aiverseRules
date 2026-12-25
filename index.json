@@ -241,7 +241,7 @@
         "ui",
         "other"
       ],
-      "version": "1.6.10"
+      "version": "1.6.13"
     },
     {
       "id": "aiverse.qq-bot",
@@ -406,7 +406,7 @@
         "integration",
         "tool"
       ],
-      "version": "1.6.1"
+      "version": "1.6.2"
     },
     {
       "id": "jieapi.remote-ports",
@@ -447,7 +447,7 @@
         "tool",
         "integration"
       ],
-      "version": "1.6.2",
+      "version": "1.6.3",
       "min_plugin_api_version": "1.0.0"
     },
     {
@@ -489,7 +489,7 @@
         "ui",
         "tool"
       ],
-      "version": "1.1.4"
+      "version": "1.1.5"
     },
     {
       "id": "local.session-rollover",
