@@ -746,6 +746,27 @@
       "license": "MIT",
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.plugin-dev/assets/icon.png",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "aiverse.mode-manager",
+      "name": {
+        "default": "Mode Manager",
+        "zh-CN": "模式管理器"
+      },
+      "description": {
+        "default": "Create, edit and manage custom AI chat modes (prompt, base permission mode, tool allow/deny lists) with a built-in visual editor.",
+        "zh-CN": "通过内置可视化编辑器创建、编辑和管理自定义 AI 聊天模式，可配置系统提示词、基础权限模式以及工具白名单/黑名单。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "agent",
+        "ui"
+      ],
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.1.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.mode-manager/assets/icon.png"
     }
   ]
 }
