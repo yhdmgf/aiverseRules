@@ -746,6 +746,27 @@
       "license": "MIT",
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.plugin-dev/assets/icon.png",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "aiverse.research-mode",
+      "name": {
+        "default": "Research Mode",
+        "zh-CN": "深度研究模式"
+      },
+      "description": {
+        "default": "A read-only research mode plugin example: gathers evidence from files and the web, then produces a cited report.",
+        "zh-CN": "只读深度研究模式示例插件：从本地文件与网页收集证据，输出带引用的研究结论。"
+      },
+      "author": "aiverse",
+      "repository": "https://github.com/yhdmgf/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "agent",
+        "tool"
+      ],
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.1.0",
+      "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.research-mode/assets/icon.png"
     }
   ]
 }
