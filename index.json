@@ -1022,6 +1022,26 @@
       ],
       "version": "1.5.2",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "yg.token-compass",
+      "name": {
+        "default": "Token Compass",
+        "zh-CN": "用量罗盘"
+      },
+      "description": {
+        "default": "A live token-and-cost compass: a dashboard panel above the chat input shows this session's spend, context pressure, cache hit rate and today's running total, a toolbar sheet lets you set budgets and per-model prices, and three tools let the AI read the report, set a budget and compare costs. Everything is stored in the plugin's own data directory; no extra permission is required.",
+        "zh-CN": "聊天输入框上方的用量罗盘：实时显示本会话花费、上下文压力、缓存命中率与今日累计；工具栏弹层可设预算与按模型单价；另给 AI 三个工具（读报表、设预算、比价）。数据只写在插件自己的数据目录，安装不需要额外授权。"
+      },
+      "author": "yg",
+      "repository": "https://github.com/keltux/keltuxPlugins",
+      "version": "1.0.0",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "min_plugin_api_version": "1.1.0"
     }
   ]
 }
