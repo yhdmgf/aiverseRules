@@ -1008,8 +1008,8 @@
         "zh-CN": "金羊迎春"
       },
       "description": {
-        "default": "Year of the Goat theme with a custom sticker icon set via glyphs for 112 Feather icons, plus cinnabar, honey-gold and jade palettes. Happy Year of the Goat!",
-        "zh-CN": "丁未羊年新春主题：朱砂、蜜金、青玉配色，通过 glyphs 为 112 个 Feather 图标提供小羊年味贴纸图标（不做位置精细覆盖）。羊年快乐。"
+        "default": "Year of the Goat theme with a custom sticker icon set via glyphs for 113 Feather icons plus the magic wand icon, along with cinnabar, honey-gold and jade palettes. Happy Year of the Goat!",
+        "zh-CN": "丁未羊年新春主题：朱砂、蜜金、青玉配色，通过 glyphs 为 113 个 Feather 图标和魔法棒图标提供小羊年味贴纸图标（不做位置精细覆盖）。羊年快乐。"
       },
       "author": "jieapi",
       "repository": "https://github.com/yhdmgf/aiverse-plugins",
@@ -1019,7 +1019,7 @@
         "ui",
         "other"
       ],
-      "version": "1.5.2",
+      "version": "1.5.3",
       "min_plugin_api_version": "1.0.0"
     },
     {
