@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-stats
@@ -26,6 +27,7 @@ jobs:
       - name: Test stats script
         run: python3 scripts/test_update_stats.py
       - name: Publish stats snapshot to data branch
+        id: publish
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -65,12 +67,14 @@ jobs:
           python3 scripts/update_stats.py --output "$snapshot" --state "$state"
           if [[ ! -f "$snapshot" ]]; then
             echo "没有可发布的排行快照"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           blob=$(git hash-object -w -- "$snapshot")
           state_blob=$(git hash-object -w -- "$state")
           if [[ "$blob" == "$previous_blob" && "$state_blob" == "$previous_state_blob" ]]; then
             echo "统计快照无变化"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -80,3 +84,11 @@ jobs:
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit-tree "$tree" -m "chore(stats): refresh plugin stats")
           git push --force-with-lease="$ref:$previous" origin "$commit:$ref"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Gitee and GitCode mirror sync
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run sync-gitee.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run sync-gitcode.yml --repo "$GITHUB_REPOSITORY" --ref main

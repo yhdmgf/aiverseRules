@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sync-upstream-liulei92
@@ -36,11 +37,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/validate_index.py
       - name: Commit changes
+        id: commit
         shell: bash
         run: |
           set -euo pipefail
           if git diff --quiet -- index.json; then
             echo "索引已是最新，无需提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "yhdmgf"
@@ -48,3 +51,11 @@ jobs:
           git add index.json
           git commit -m "index: 同步 liulei92 上游版本"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Gitee and GitCode mirror sync
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run sync-gitee.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run sync-gitcode.yml --repo "$GITHUB_REPOSITORY" --ref main
