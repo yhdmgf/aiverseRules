@@ -1,0 +1,1660 @@
+{
+  "schema_version": 3,
+  "generated_at": "2027-01-02T03:12:23Z",
+  "state": {
+    "samples": {
+      "aiverse.scientific-mode": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "928641436": 277,
+          "870156262": 279,
+          "864452055": 62
+        },
+        "stars": 5,
+        "downloads": 618,
+        "latest_release": {
+          "version": "aiverse.scientific-mode/1.1.1",
+          "name": "aiverse.scientific-mode 1.1.1",
+          "published_at": "2026-12-23T14:56:45Z",
+          "downloads": 277,
+          "notes": "页面改为自行打包 Vue",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 63,
+          "2026-12-14": 23,
+          "2026-12-15": 41,
+          "2026-12-16": 8,
+          "2026-12-18": 23,
+          "2026-12-19": 24,
+          "2026-12-20": 18,
+          "2026-12-23": 8,
+          "2026-12-24": 30,
+          "2026-12-25": 33,
+          "2026-12-26": 17,
+          "2026-12-27": 25,
+          "2026-12-28": 13,
+          "2026-12-29": 24,
+          "2026-12-30": 58,
+          "2026-12-31": 22,
+          "2027-01-01": 41,
+          "2027-01-02": 28
+        }
+      },
+      "aiverse.doubao-gateway": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "960260870": 85,
+          "928858662": 28,
+          "849186099": 129
+        },
+        "stars": 5,
+        "downloads": 242,
+        "latest_release": {
+          "version": "aiverse.doubao-gateway/1.2.6",
+          "name": "aiverse.doubao-gateway 1.2.6",
+          "published_at": "2026-12-28T18:50:08Z",
+          "downloads": 85,
+          "notes": "aiverse.doubao-gateway 1.2.6\r\n# 豆包网页网关 更新公告\r\n\r\n- 新增每日签到：用已导入的登录 Cookie 直接调用豆包官方接口，无需手机控制、无障碍或浏览器\r\n- 支持多账号依次签到，单个失败不影响其他账号，结果按账号显示\r\n- 支持每日自动签到（北京时间，默认关闭，仅在 AiVerse 前台触发，同一天不重复）\r\n- 配置页显示今日签到状态、最近时间、触发方式和各账号结果\r\n- 新增聊天工具 checkin（立即签到）与 checkin_status（查看状态）\r\n- 修复签到提示「未获得手机控制权限」的问题，已移除手机控制与无障碍\r\n- 移除内置浏览器签到（没有登录态，且活动仅限电脑版）\r\n- 插件名去掉「签到版」，作者与 ID 改为 aiverse / aiverse.doubao-gateway\r\n- 模型为豆包聊天（默认）、豆包专家、豆包绘画，保留 DeepSeek / GLM / Kimi / Qwen / MiMo，旧模型名自动兼容\r\n- 模型列表尝试动态刷新，拿不到时回退内置列表\r\n- 兼容旧版签到记录，升级无需清数据\r\n- 网关默认 127.0.0.1:6768，只用签到无需启动网关；自动签到默认关闭",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 14,
+          "2026-12-14": 7,
+          "2026-12-15": 13,
+          "2026-12-16": 2,
+          "2026-12-18": 5,
+          "2026-12-19": 3,
+          "2026-12-20": 3,
+          "2026-12-23": 1,
+          "2026-12-24": 4,
+          "2026-12-25": 14,
+          "2026-12-26": 1,
+          "2026-12-27": 7,
+          "2026-12-28": 1,
+          "2026-12-29": 9,
+          "2026-12-30": 25,
+          "2026-12-31": 12,
+          "2027-01-01": 29,
+          "2027-01-02": 11
+        }
+      },
+      "aiverse.plugin-dev": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "946812485": 101,
+          "945782303": 8,
+          "934755792": 16,
+          "934712636": 5,
+          "934690015": 3,
+          "934645337": 4,
+          "928641516": 10,
+          "896221694": 28
+        },
+        "stars": 5,
+        "downloads": 175,
+        "latest_release": {
+          "version": "aiverse.plugin-dev/1.0.7",
+          "name": "aiverse.plugin-dev 1.0.7",
+          "published_at": "2026-12-26T14:12:14Z",
+          "downloads": 101,
+          "notes": "aiverse.plugin-dev 1.0.7",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 6,
+          "2026-12-19": 4,
+          "2026-12-20": 3,
+          "2026-12-23": 1,
+          "2026-12-24": 8,
+          "2026-12-25": 24,
+          "2026-12-26": 5,
+          "2026-12-27": 18,
+          "2026-12-28": 4,
+          "2026-12-29": 7,
+          "2026-12-30": 29,
+          "2026-12-31": 11,
+          "2027-01-01": 26,
+          "2027-01-02": 15
+        }
+      },
+      "jieapi.cpa-gateway": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "928797289": 244,
+          "800818148": 708
+        },
+        "stars": 3,
+        "downloads": 952,
+        "latest_release": {
+          "version": "plugin/cpa-gateway/0.1.1",
+          "name": "jieapi.cpa-gateway 0.1.1",
+          "published_at": "2026-12-23T15:26:57Z",
+          "downloads": 244,
+          "notes": "# CPA 网关 0.1.1\n\n## 修复\n\n- 修复宿主 1.14.1 上启动时提示 `provider not declared by this plugin`、以及新版宿主上提示 `provider not registered by this plugin` 的问题：保留清单中的提供商声明，同时在运行时登记提供商，兼容 1.0.0 与 1.1.0 两套插件 API。\n\n---\n\n## English\n\n### Fixed\n\n- Fixed `provider not declared by this plugin` on host 1.14.1 and `provider not registered by this plugin` on newer hosts: keep the provider declaration in the manifest and register the provider at runtime, supporting both plugin API 1.0.0 and 1.1.0.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 36,
+          "2026-12-14": 23,
+          "2026-12-15": 32,
+          "2026-12-16": 17,
+          "2026-12-18": 22,
+          "2026-12-19": 23,
+          "2026-12-20": 19,
+          "2026-12-23": 21,
+          "2026-12-24": 30,
+          "2026-12-25": 27,
+          "2026-12-26": 28,
+          "2026-12-27": 25,
+          "2026-12-28": 18,
+          "2026-12-29": 18,
+          "2026-12-30": 38,
+          "2026-12-31": 25,
+          "2027-01-01": 35,
+          "2027-01-02": 17
+        }
+      },
+      "jieapi.github": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "803903317": 953
+        },
+        "stars": 3,
+        "downloads": 953,
+        "latest_release": {
+          "version": "plugin/github/0.1.0",
+          "name": "jieapi.github 0.1.0",
+          "published_at": "2026-11-28T08:52:58Z",
+          "downloads": 953,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 51,
+          "2026-12-14": 22,
+          "2026-12-15": 29,
+          "2026-12-16": 14,
+          "2026-12-18": 22,
+          "2026-12-19": 22,
+          "2026-12-20": 20,
+          "2026-12-23": 14,
+          "2026-12-24": 29,
+          "2026-12-25": 25,
+          "2026-12-26": 22,
+          "2026-12-27": 23,
+          "2026-12-28": 25,
+          "2026-12-29": 22,
+          "2026-12-30": 48,
+          "2026-12-31": 24,
+          "2027-01-01": 39,
+          "2027-01-02": 22
+        }
+      },
+      "jieapi.vue-language": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "822886505": 1039
+        },
+        "stars": 3,
+        "downloads": 1039,
+        "latest_release": {
+          "version": "plugin/vue-language/1.0.0",
+          "name": "jieapi.vue-language 1.0.0",
+          "published_at": "2026-12-02T15:36:34Z",
+          "downloads": 1039,
+          "notes": "# Vue Language 1.0.0\n\n首个版本，为 Vue 单文件组件（`.vue`）提供语法高亮。\n\n## 新增\n\n- `<template>`：复用内置 HTML 语法，并高亮 `v-*`、`:prop`、`@event` 指令与 `{{ }}` 插值。\n- `<script>`：JavaScript 语法；`<script lang=\"ts\">` 使用 TypeScript 语法。\n- `<style>`：CSS 语法。\n- 支持 `.vue` 扩展名，启用插件后打开文件即生效。\n- 插件图标使用 Vue 官方 logo。\n\n## 限制\n\n- `lang=\"scss\"`、`lang=\"less\"`、`lang=\"pug\"` 等预处理器暂按 CSS/HTML 处理。\n\n---\n\n## English\n\nFirst release. Adds syntax highlighting for Vue single-file components.\n\n### Added\n\n- `<template>` uses the built-in HTML grammar plus Vue directives and `{{ }}` interpolations.\n- `<script>` uses JavaScript; `<script lang=\"ts\">` uses TypeScript.\n- `<style>` uses CSS.\n- Highlights `.vue` files as soon as the plugin is enabled.\n- Uses the official Vue logo as the plugin icon.\n\n### Limitations\n\nPreprocessors such as `lang=\"scss\"`, `lang=\"less\"` and `lang=\"pug\"` are currently highlighted as CSS/HTML.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 57,
+          "2026-12-14": 39,
+          "2026-12-15": 28,
+          "2026-12-16": 27,
+          "2026-12-18": 19,
+          "2026-12-19": 18,
+          "2026-12-20": 21,
+          "2026-12-23": 14,
+          "2026-12-24": 27,
+          "2026-12-25": 21,
+          "2026-12-26": 20,
+          "2026-12-27": 19,
+          "2026-12-28": 17,
+          "2026-12-29": 16,
+          "2026-12-30": 37,
+          "2026-12-31": 17,
+          "2027-01-01": 36,
+          "2027-01-02": 18
+        }
+      },
+      "jieapi.lm-fingerprint": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "891217307": 435,
+          "807609689": 582
+        },
+        "stars": 3,
+        "downloads": 1017,
+        "latest_release": {
+          "version": "plugin/lm-fingerprint/0.3.0",
+          "name": "jieapi.lm-fingerprint 0.3.0",
+          "published_at": "2026-12-16T15:54:52Z",
+          "downloads": 435,
+          "notes": "# 模型指纹检测 0.3.0\n\n## 修复\n\n- 修复模型句柄解析，检测工具与采样流程恢复可用。\n\n## 改进\n\n- 检测页改用 Vue 和宿主组件库重写：底部弹层选择供应商/模型、开关控制严格模式、分段选择样本数、通栏检测按钮。\n- 展示模型思考进度；单条采样失败后可单独重试。\n- 等待首个响应上限调整为 60 秒，开始输出后不再限时，可随时手动取消。\n\n---\n\n## English\n\n### Fixed\n\n- Fixed model handle parsing so the detection tools and sampling flow work again.\n\n### Improved\n\n- Rebuilt the detection page with Vue and the host component library: bottom-sheet provider/model pickers, a switch for strict mode, segmented sample count, and a full-width action bar.\n- Shows reasoning progress and allows retrying a single failed sample.\n- The first-response timeout is now 60 seconds; once output starts there is no time limit and sampling can be cancelled manually.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 44,
+          "2026-12-14": 16,
+          "2026-12-15": 27,
+          "2026-12-16": 14,
+          "2026-12-18": 31,
+          "2026-12-19": 30,
+          "2026-12-20": 24,
+          "2026-12-23": 18,
+          "2026-12-24": 28,
+          "2026-12-25": 24,
+          "2026-12-26": 23,
+          "2026-12-27": 27,
+          "2026-12-28": 21,
+          "2026-12-29": 15,
+          "2026-12-30": 44,
+          "2026-12-31": 21,
+          "2027-01-01": 32,
+          "2027-01-02": 27
+        }
+      },
+      "community.dev-tools": {
+        "repository": "community/dev-tools",
+        "daily_downloads": {}
+      },
+      "demo.background-approval": {
+        "repository": "jieapi/aicode",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {},
+        "stars": 569,
+        "downloads": 0,
+        "latest_release": null,
+        "daily_downloads": {}
+      },
+      "jinghan.env-deps": {
+        "repository": "jinghan/env-deps-muse",
+        "daily_downloads": {}
+      },
+      "raccoon.gateway": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "801303573": 15,
+          "801395204": 24,
+          "807037737": 768
+        },
+        "stars": 2,
+        "downloads": 807,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 807,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-14": 16,
+          "2026-12-15": 43,
+          "2026-12-16": 13,
+          "2026-12-18": 16,
+          "2026-12-19": 17,
+          "2026-12-20": 14,
+          "2026-12-23": 14,
+          "2026-12-24": 26,
+          "2026-12-25": 18,
+          "2026-12-26": 18,
+          "2026-12-27": 18,
+          "2026-12-28": 23,
+          "2026-12-29": 22,
+          "2026-12-30": 40,
+          "2026-12-31": 18,
+          "2027-01-01": 34,
+          "2027-01-02": 17
+        }
+      },
+      "lcs.mcp-market": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "801710565": 15,
+          "807037444": 884
+        },
+        "stars": 2,
+        "downloads": 899,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 899,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 49,
+          "2026-12-14": 15,
+          "2026-12-15": 32,
+          "2026-12-16": 14,
+          "2026-12-18": 17,
+          "2026-12-19": 22,
+          "2026-12-20": 16,
+          "2026-12-23": 13,
+          "2026-12-24": 24,
+          "2026-12-25": 23,
+          "2026-12-26": 19,
+          "2026-12-27": 18,
+          "2026-12-28": 17,
+          "2026-12-29": 23,
+          "2026-12-30": 46,
+          "2026-12-31": 16,
+          "2027-01-01": 38,
+          "2027-01-02": 18
+        }
+      },
+      "wxichen.dsh-pet": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "968075189": 82,
+          "963210478": 34,
+          "961605954": 17,
+          "949216686": 68,
+          "943321577": 31,
+          "941048484": 27,
+          "939320187": 4,
+          "927491857": 58,
+          "910317290": 68,
+          "865146643": 330,
+          "825274850": 46,
+          "824716973": 10,
+          "829930168": 289,
+          "762568257": 383,
+          "762549371": 1,
+          "762534313": 1,
+          "762508452": 1,
+          "762453111": 1,
+          "762391867": 7,
+          "762353156": 1,
+          "759873837": 11,
+          "759861333": 1,
+          "759840142": 1,
+          "759825852": 4,
+          "759784538": 2,
+          "759753070": 2,
+          "759672229": 6,
+          "755373449": 27
+        },
+        "stars": 5,
+        "downloads": 1513,
+        "latest_release": {
+          "version": "dsh-pet-v3.1.2",
+          "name": "AiCode 桌宠 3.1.2",
+          "published_at": "2026-12-29T23:12:51Z",
+          "downloads": 82,
+          "notes": "更新帮助与反馈面板：修复切换服务后的旧凭证残留、提交期间草稿丢失和查询结果错配。\n\n此版本还包含此前帮助与反馈界面修复；自动发送默认关闭，需要用户授权。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 70,
+          "2026-12-14": 34,
+          "2026-12-15": 35,
+          "2026-12-16": 27,
+          "2026-12-18": 31,
+          "2026-12-19": 22,
+          "2026-12-20": 36,
+          "2026-12-23": 18,
+          "2026-12-24": 32,
+          "2026-12-25": 21,
+          "2026-12-26": 41,
+          "2026-12-27": 36,
+          "2026-12-28": 27,
+          "2026-12-29": 22,
+          "2026-12-30": 66,
+          "2026-12-31": 26,
+          "2027-01-01": 36,
+          "2027-01-02": 26
+        }
+      },
+      "aiverse.qq-bot": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "883492556": 294,
+          "870318082": 78,
+          "864641954": 106
+        },
+        "stars": 5,
+        "downloads": 478,
+        "latest_release": {
+          "version": "aiverse.qq-bot/0.4.2",
+          "name": "aiverse.qq-bot 0.4.2",
+          "published_at": "2026-12-15T05:34:33Z",
+          "downloads": 294,
+          "notes": "修复点击问题 bug",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-13": 83,
+          "2026-12-14": 22,
+          "2026-12-15": 38,
+          "2026-12-16": 10,
+          "2026-12-18": 14,
+          "2026-12-19": 13,
+          "2026-12-20": 13,
+          "2026-12-23": 8,
+          "2026-12-24": 18,
+          "2026-12-25": 17,
+          "2026-12-26": 13,
+          "2026-12-27": 16,
+          "2026-12-28": 10,
+          "2026-12-29": 8,
+          "2026-12-30": 34,
+          "2026-12-31": 11,
+          "2027-01-01": 29,
+          "2027-01-02": 16
+        }
+      },
+      "aiverse.beautify": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "900958686": 225,
+          "884821054": 55
+        },
+        "stars": 5,
+        "downloads": 280,
+        "latest_release": {
+          "version": "aiverse.beautify/0.1.4",
+          "name": "aiverse.beautify 0.1.4",
+          "published_at": "2026-12-18T12:16:44Z",
+          "downloads": 225,
+          "notes": "aiverse.beautify 0.1.4",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-16": 7,
+          "2026-12-18": 17,
+          "2026-12-19": 15,
+          "2026-12-20": 17,
+          "2026-12-23": 9,
+          "2026-12-24": 11,
+          "2026-12-25": 16,
+          "2026-12-26": 10,
+          "2026-12-27": 13,
+          "2026-12-28": 11,
+          "2026-12-29": 12,
+          "2026-12-30": 27,
+          "2026-12-31": 15,
+          "2027-01-01": 32,
+          "2027-01-02": 14
+        }
+      },
+      "losting886.music": {
+        "repository": "losting886/cloud-music",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "908356318": 266,
+          "906116987": 31,
+          "905774409": 1,
+          "905647485": 2,
+          "905492166": 1,
+          "905414790": 1,
+          "904613148": 2,
+          "870256695": 164,
+          "870181399": 19,
+          "870130792": 9,
+          "870108472": 4
+        },
+        "stars": 0,
+        "downloads": 500,
+        "latest_release": {
+          "version": "v2.0.6",
+          "name": "v2.0.6 · MV 影院上线",
+          "published_at": "2026-12-20T00:33:29Z",
+          "downloads": 266,
+          "notes": "## 云音乐 · 极光 2.0.6 · MV 影院上线\n\n### 新增\n- **MV 影院（MvView）**：有 MV 的歌曲条带金色「MV」徽标，一键进入影院级播放页\n  - 播放前显示封面海报 + 呼吸光环播放键，不黑屏干等\n  - 缓冲转圈、失败/版权受限有蒙层提示与一键重试\n  - **清晰度切换**：1080P / 720P / 480P / 240P 手动切换，切换保持播放进度\n  - **沉浸模式**：视频区一键铺满整页，并尝试锁定横屏\n- 播放页快捷区新增「看 MV」入口\n- 搜索结果 / 歌单 / 专辑 / 排行榜 / 曲库列表均显示 MV 徽标\n\n### 改进\n- **歌词整行高亮**：当前行整行纯白高亮带柔光，切换只过渡透明度与位移，不重排不抖动\n- 歌词舞台自适应字号，长句不拆行不溢出\n- **悬浮歌词点击修复**、逐字扫光修复\n- Cookie 登录指纹修复、扫码失败引导\n\n### 说明\n- 介绍顶部：**！MV影院上线！**",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-14": 24,
+          "2026-12-15": 30,
+          "2026-12-16": 9,
+          "2026-12-18": 22,
+          "2026-12-19": 38,
+          "2026-12-20": 27,
+          "2026-12-23": 10,
+          "2026-12-24": 23,
+          "2026-12-25": 18,
+          "2026-12-26": 17,
+          "2026-12-27": 22,
+          "2026-12-28": 18,
+          "2026-12-29": 13,
+          "2026-12-30": 42,
+          "2026-12-31": 16,
+          "2027-01-01": 31,
+          "2027-01-02": 23
+        }
+      },
+      "lianghuan2191-hub.novel-workshop": {
+        "repository": "lianghuan2191-hub/aicode-xiaoshuogonfan",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "949991328": 127,
+          "899988973": 164,
+          "887855045": 55,
+          "873058827": 54,
+          "871024063": 14
+        },
+        "stars": 1,
+        "downloads": 414,
+        "latest_release": {
+          "version": "v1.4.0",
+          "name": "拾章小说工坊 1.4.0",
+          "published_at": "2026-12-27T03:03:24Z",
+          "downloads": 127,
+          "notes": "# 拾章小说工坊 1.4.0\n\n- 工作台升级为 React + Vite + Tailwind CSS，保留八项写作、审读、资料与收口功能。\n- 新手导航适配宿主 WebView：手机端约 92vw × 500px、桌面端约 860px × 78vh，修复被压缩或比例异常的问题。\n- 统一输入框与操作按钮行间距；增加当前工作区名称与路径标识。\n- 项目资料改为串行局部更新并在写后回读校验；执行卡统一使用 chapterLedger，正文保存增加编辑版本保护。\n- 项目和章节写入限制统一为 UTF-8 500 KiB，避免写入后超过宿主读取上限。\n- 补齐章节收口审批门槛、前序审读报告不可信边界，以及 runtime、存储与清单资源回归测试。\n\n安装包根目录直接包含 `plugin.json`，适用于 AiCode 插件安装。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-14": 15,
+          "2026-12-15": 27,
+          "2026-12-16": 13,
+          "2026-12-18": 24,
+          "2026-12-19": 21,
+          "2026-12-20": 19,
+          "2026-12-23": 13,
+          "2026-12-24": 21,
+          "2026-12-25": 20,
+          "2026-12-26": 15,
+          "2026-12-27": 17,
+          "2026-12-28": 21,
+          "2026-12-29": 13,
+          "2026-12-30": 35,
+          "2026-12-31": 16,
+          "2027-01-01": 30,
+          "2027-01-02": 17
+        }
+      },
+      "adcc.mmsp-bridge": {
+        "repository": "qq1316174657/mmsp-bridge",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "873124667": 357,
+          "872747971": 2,
+          "872289160": 10
+        },
+        "stars": 0,
+        "downloads": 369,
+        "latest_release": {
+          "version": "v1.2.0",
+          "name": "MMSP 协议桥 v1.2.0",
+          "published_at": "2026-12-13T05:01:23Z",
+          "downloads": 357,
+          "notes": "更新到 1.2.0。填写 MMSP 服务地址和密钥，检查连接后按引导接入 AiCode。支持多服务、聊天、图片输入、工具调用及签名回放。需 Node.js 22+。下载 adcc.mmsp-bridge_1.2.0.zip 在 AiCode 插件里安装。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-14": 20,
+          "2026-12-15": 21,
+          "2026-12-16": 9,
+          "2026-12-18": 17,
+          "2026-12-19": 15,
+          "2026-12-20": 16,
+          "2026-12-23": 10,
+          "2026-12-24": 20,
+          "2026-12-25": 18,
+          "2026-12-26": 15,
+          "2026-12-27": 17,
+          "2026-12-28": 14,
+          "2026-12-29": 12,
+          "2026-12-30": 34,
+          "2026-12-31": 14,
+          "2027-01-01": 29,
+          "2027-01-02": 17
+        }
+      },
+      "losting886.shortflow": {
+        "repository": "losting886/shortflow",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "949547573": 139,
+          "944717350": 7,
+          "900632298": 168,
+          "873226192": 126
+        },
+        "stars": 0,
+        "downloads": 440,
+        "latest_release": {
+          "version": "v3.1.3",
+          "name": "v3.1.3 · 修复工具 schema 报错",
+          "published_at": "2026-12-27T01:02:35Z",
+          "downloads": 139,
+          "notes": "## 流光 3.1.3 · 修复工具 schema 报错\n\n### 修复\n- **`resolve_link` / `save_video` 的输入 schema 去掉顶层 `anyOf`**\n  - 之前 schema 在根级用了 `anyOf: [{required:[\"url\"]}, {required:[\"platform\",\"id\"]}]`，部分模型供应商（如 Anthropic）拒绝这种根级 union，报错：\n    `invalid_client_tool_schema: plugin__losting886_shortflow__resolve_link: tool parameter root must be an object type (root schema is an anyOf/oneOf union with a non-object branch)`\n  - 现在改为纯 object 根级 schema，二选一的约束写进 `description`，由 handler 内部校验（`url` 为空时读 `id`，都没有则报 PARAM）\n  - 调用行为不变：传 `url`，或传 `platform` + `id`，都照常工作\n\n### 说明\n- 3.1.2 的功能不变（扩展插件自动挂载、Toy 导航栏等）",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 36,
+          "2026-12-16": 12,
+          "2026-12-18": 29,
+          "2026-12-19": 32,
+          "2026-12-20": 18,
+          "2026-12-23": 10,
+          "2026-12-24": 22,
+          "2026-12-25": 24,
+          "2026-12-26": 16,
+          "2026-12-27": 18,
+          "2026-12-28": 20,
+          "2026-12-29": 13,
+          "2026-12-30": 40,
+          "2026-12-31": 17,
+          "2027-01-01": 32,
+          "2027-01-02": 18
+        }
+      },
+      "larou.toolkit": {
+        "repository": "wqchd/toolkit",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "861427787": 569,
+          "861272348": 7,
+          "861026410": 14
+        },
+        "stars": 0,
+        "downloads": 590,
+        "latest_release": {
+          "version": "v1.0.3",
+          "name": "larou.toolkit 1.0.3",
+          "published_at": "2026-12-10T17:20:22Z",
+          "downloads": 569,
+          "notes": "自动放行助手 1.0.3 —— GitHub 账号改名后的地址同步版本，功能与 1.0.2 完全一致。\n\n## 变更\n- 清单 `repository` 更新为 `https://github.com/wqchd/toolkit`（原 `18177864322` 已改名）\n- README / 文档内所有仓库链接同步为 `wqchd`\n- 包内代码、页面、图标一字未改\n\n## 说明\n旧链接 `https://github.com/18177864322/toolkit` 会 301 跳转到新地址，但商店索引与清单已统一到新地址，不再依赖跳转。\n\n## 升级\n设置 → 插件 → 导入 `larou.toolkit_1.0.3.zip`，同 id 覆盖安装，配置与快捷消息保留。\n\n## 校验\nsha256: 1a628b43c71d81818686da8c604acac8ef68c37e9e852c536a8c55a51b7416f5\nsize: 109784\nfiles: 6",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 34,
+          "2026-12-16": 11,
+          "2026-12-18": 24,
+          "2026-12-19": 26,
+          "2026-12-20": 24,
+          "2026-12-23": 16,
+          "2026-12-24": 28,
+          "2026-12-25": 22,
+          "2026-12-26": 21,
+          "2026-12-27": 22,
+          "2026-12-28": 15,
+          "2026-12-29": 18,
+          "2026-12-30": 41,
+          "2026-12-31": 23,
+          "2027-01-01": 31,
+          "2027-01-02": 23
+        }
+      },
+      "wxichen.imbridge": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "971698885": 34,
+          "968080007": 31,
+          "963278338": 18,
+          "961612249": 10,
+          "939324363": 76,
+          "927496057": 37,
+          "860599038": 237,
+          "860527529": 2,
+          "860483178": 3,
+          "859660772": 3,
+          "837124749": 137
+        },
+        "stars": 5,
+        "downloads": 588,
+        "latest_release": {
+          "version": "imbridge-v1.7.3",
+          "name": "QQ / 微信桥接 1.7.3",
+          "published_at": "2026-12-30T12:55:39Z",
+          "downloads": 34,
+          "notes": "修复 QQ / 微信连接状态与重连处理，并更新反馈入口与页面。\n\n包含反馈入口；自动发送默认关闭，需用户授权。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 24,
+          "2026-12-16": 9,
+          "2026-12-18": 18,
+          "2026-12-19": 11,
+          "2026-12-20": 10,
+          "2026-12-23": 9,
+          "2026-12-24": 25,
+          "2026-12-25": 17,
+          "2026-12-26": 17,
+          "2026-12-27": 17,
+          "2026-12-28": 14,
+          "2026-12-29": 14,
+          "2026-12-30": 45,
+          "2026-12-31": 20,
+          "2027-01-01": 35,
+          "2027-01-02": 14
+        }
+      },
+      "jieapi.remote-ports": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "800818229": 817
+        },
+        "stars": 3,
+        "downloads": 817,
+        "latest_release": {
+          "version": "plugin/remote-ports/1.0.0",
+          "name": "jieapi.remote-ports 1.0.0",
+          "published_at": "2026-11-27T14:31:51Z",
+          "downloads": 817,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 31,
+          "2026-12-16": 11,
+          "2026-12-18": 21,
+          "2026-12-19": 20,
+          "2026-12-20": 20,
+          "2026-12-23": 15,
+          "2026-12-24": 27,
+          "2026-12-25": 25,
+          "2026-12-26": 21,
+          "2026-12-27": 21,
+          "2026-12-28": 21,
+          "2026-12-29": 14,
+          "2026-12-30": 42,
+          "2026-12-31": 24,
+          "2027-01-01": 35,
+          "2027-01-02": 25
+        }
+      },
+      "wxichen.yunget": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "968079366": 71,
+          "963277727": 22,
+          "961611801": 15,
+          "939324154": 84,
+          "927496364": 44,
+          "846134694": 362,
+          "832697506": 82,
+          "831566591": 14
+        },
+        "stars": 5,
+        "downloads": 694,
+        "latest_release": {
+          "version": "yunget-v1.7.2",
+          "name": "云取网盘 1.7.2",
+          "published_at": "2026-12-29T23:13:43Z",
+          "downloads": 71,
+          "notes": "更新帮助与反馈面板：修复切换服务后的旧凭证残留、提交期间草稿丢失和查询结果错配。\n\n此版本还包含此前帮助与反馈界面修复；自动发送默认关闭，需要用户授权。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 29,
+          "2026-12-16": 11,
+          "2026-12-18": 21,
+          "2026-12-19": 19,
+          "2026-12-20": 19,
+          "2026-12-23": 10,
+          "2026-12-24": 28,
+          "2026-12-25": 23,
+          "2026-12-26": 20,
+          "2026-12-27": 18,
+          "2026-12-28": 16,
+          "2026-12-29": 15,
+          "2026-12-30": 52,
+          "2026-12-31": 18,
+          "2027-01-01": 38,
+          "2027-01-02": 18
+        }
+      },
+      "plan.planfirst": {
+        "repository": "mira-dawn/ce",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "836550316": 760
+        },
+        "stars": 6,
+        "downloads": 760,
+        "latest_release": {
+          "version": "v1.1.1",
+          "name": "plan.planfirst v1.1.1",
+          "published_at": "2026-12-05T12:10:14Z",
+          "downloads": 760,
+          "notes": "plan.planfirst（先问后做）1.1.1\n\nAiCode 插件：把「先给方案 → 结构化反问 → 用户同意 → 才开始执行」固化为强制流程。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 35,
+          "2026-12-16": 13,
+          "2026-12-18": 31,
+          "2026-12-19": 22,
+          "2026-12-20": 27,
+          "2026-12-23": 13,
+          "2026-12-24": 25,
+          "2026-12-25": 21,
+          "2026-12-26": 22,
+          "2026-12-27": 22,
+          "2026-12-28": 19,
+          "2026-12-29": 15,
+          "2026-12-30": 52,
+          "2026-12-31": 21,
+          "2027-01-01": 34,
+          "2027-01-02": 21
+        }
+      },
+      "wxichen.guizang-design": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "968076506": 74,
+          "963244475": 28,
+          "961609331": 13,
+          "939321858": 101,
+          "927493673": 49,
+          "830199811": 406,
+          "825927117": 470,
+          "825898649": 4,
+          "825679086": 6,
+          "777844769": 578
+        },
+        "stars": 5,
+        "downloads": 1729,
+        "latest_release": {
+          "version": "guizang-design-v1.2.2",
+          "name": "设计工坊 1.2.2",
+          "published_at": "2026-12-29T23:13:35Z",
+          "downloads": 74,
+          "notes": "更新帮助与反馈面板：修复切换服务后的旧凭证残留、提交期间草稿丢失和查询结果错配。\n\n此版本还包含此前帮助与反馈界面修复；自动发送默认关闭，需要用户授权。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-15": 32,
+          "2026-12-16": 23,
+          "2026-12-18": 38,
+          "2026-12-19": 41,
+          "2026-12-20": 48,
+          "2026-12-23": 38,
+          "2026-12-24": 66,
+          "2026-12-25": 41,
+          "2026-12-26": 48,
+          "2026-12-27": 54,
+          "2026-12-28": 59,
+          "2026-12-29": 37,
+          "2026-12-30": 75,
+          "2026-12-31": 55,
+          "2027-01-01": 56,
+          "2027-01-02": 40
+        }
+      },
+      "local.session-rollover": {
+        "repository": "chenjing1855/session-rollover-plugin",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "809919386": 804,
+          "807971387": 32
+        },
+        "stars": 0,
+        "downloads": 836,
+        "latest_release": {
+          "version": "v1.0.3",
+          "name": "Session Rollover 1.0.3",
+          "published_at": "2026-11-29T21:16:49Z",
+          "downloads": 804,
+          "notes": "Fix the plugin config page: load /__aicode/aicode.js before config.js so window.aicode is available, and report a clear error when the bridge is missing.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 21,
+          "2026-12-19": 22,
+          "2026-12-20": 24,
+          "2026-12-23": 16,
+          "2026-12-24": 27,
+          "2026-12-25": 23,
+          "2026-12-26": 23,
+          "2026-12-27": 18,
+          "2026-12-28": 19,
+          "2026-12-29": 18,
+          "2026-12-30": 41,
+          "2026-12-31": 21,
+          "2027-01-01": 32,
+          "2027-01-02": 23
+        }
+      },
+      "sensenova.gateway": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "807037863": 623
+        },
+        "stars": 2,
+        "downloads": 623,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 623,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 16,
+          "2026-12-19": 13,
+          "2026-12-20": 16,
+          "2026-12-23": 15,
+          "2026-12-24": 22,
+          "2026-12-25": 21,
+          "2026-12-26": 13,
+          "2026-12-27": 13,
+          "2026-12-28": 13,
+          "2026-12-29": 11,
+          "2026-12-30": 34,
+          "2026-12-31": 13,
+          "2027-01-01": 31,
+          "2027-01-02": 15
+        }
+      },
+      "jinghan.spoof-proxy": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "807037279": 721
+        },
+        "stars": 2,
+        "downloads": 721,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 721,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 20,
+          "2026-12-19": 15,
+          "2026-12-20": 18,
+          "2026-12-23": 10,
+          "2026-12-24": 23,
+          "2026-12-25": 22,
+          "2026-12-26": 15,
+          "2026-12-27": 16,
+          "2026-12-28": 18,
+          "2026-12-29": 9,
+          "2026-12-30": 40,
+          "2026-12-31": 24,
+          "2027-01-01": 34,
+          "2027-01-02": 18
+        }
+      },
+      "mi.spoof-proxy": {
+        "repository": "1014411313/spoof-proxy",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "983242394": 15,
+          "976353744": 49,
+          "975004940": 25,
+          "974976962": 4,
+          "876984434": 461,
+          "876870697": 3,
+          "870492548": 38,
+          "870235787": 17,
+          "868388924": 42,
+          "812719385": 306,
+          "807968841": 11
+        },
+        "stars": 1,
+        "downloads": 971,
+        "latest_release": {
+          "version": "v1.3.0",
+          "name": "聚流 1.3.0",
+          "published_at": "2027-01-01T10:53:38Z",
+          "downloads": 15,
+          "notes": "归档请求自动重试与说明更新。\n\n- AiCode 压缩摘要请求（含分块）默认先试原连接和模型；失败时自动尝试该连接其他模型，再尝试其他兼容连接。历史回退拒绝及普通参数错误不重试。\n- 保留宿主 `/compress`、自动压缩与满轮续跑；移除聚流额外折叠、工具输出截断与压缩后归档替换。\n- 识别上游历史回退拒绝，停止该会话自动恢复并提示新建会话；自动压缩后仍有大量助手消息且本轮有有效交接时，按宿主父子关系停止原主会话与可见子代理后新建会话发送交接。\n- 同步更新插件说明。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 23,
+          "2026-12-19": 26,
+          "2026-12-20": 30,
+          "2026-12-23": 19,
+          "2026-12-24": 27,
+          "2026-12-25": 21,
+          "2026-12-26": 28,
+          "2026-12-27": 23,
+          "2026-12-28": 22,
+          "2026-12-29": 18,
+          "2026-12-30": 45,
+          "2026-12-31": 37,
+          "2027-01-01": 59,
+          "2027-01-02": 35
+        }
+      },
+      "local.relay-spoof": {
+        "repository": "chenjing1855/relay-spoof-plugin",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "813438745": 184,
+          "813282195": 461
+        },
+        "stars": 0,
+        "downloads": 645,
+        "latest_release": {
+          "version": "v1.0.1",
+          "name": "Relay Client Proxy 1.0.1",
+          "published_at": "2026-11-30T16:14:40Z",
+          "downloads": 184,
+          "notes": "修复：syncProvider 在本地鉴权关闭时不再清空供应商 Key（避免「尚未配置 AI 供应商」），并注册全部模型（defaultModel + modelMap 键）；端口对齐 8789；icon 改为自定义图标。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 19,
+          "2026-12-19": 20,
+          "2026-12-20": 19,
+          "2026-12-23": 13,
+          "2026-12-24": 23,
+          "2026-12-25": 19,
+          "2026-12-26": 17,
+          "2026-12-27": 16,
+          "2026-12-28": 15,
+          "2026-12-29": 12,
+          "2026-12-30": 38,
+          "2026-12-31": 19,
+          "2027-01-01": 30,
+          "2027-01-02": 16
+        }
+      },
+      "qiutian.xingchi-relay": {
+        "repository": "chenjing1855/xingchi-relay-plugin",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "968539783": 96,
+          "957524490": 64,
+          "830299533": 488,
+          "816142748": 131
+        },
+        "stars": 0,
+        "downloads": 779,
+        "latest_release": {
+          "version": "v0.1.6",
+          "name": "星池专用插件 0.1.6 — 作者：秋天",
+          "published_at": "2026-12-30T01:05:51Z",
+          "downloads": 96,
+          "notes": "作者：秋天\n\n星池专用插件 0.1.6：模型自动发现与单模型跟随。\n\n- 启动时及运行中每 5 分钟自动拉取星池模型列表。\n- 星池只开放一个模型时自动跟随；同时开放多个模型时保留原默认模型和请求选择。\n- 旧会话携带旧模型名时，确认上游只有一个模型后自动使用唯一可用模型；明确返回 `model_not_found` 时刷新并最多重试一次。\n- 列表为空、拉取失败或保存失败时保留原配置，不删除密钥。\n- 模型列表刷新只热更新状态，不重启监听，不中断正在处理的请求。\n- 保留原有端口自动顺延、客户端请求头档位、Actor 鉴权、历史折叠、加密配置和请求监控。\n\n已通过协议、端口、配置迁移、运行、页面、历史折叠回归及新增模型路由 109 项、自动发现集成测试。\n\n同一插件 ID 可从 0.1.5 直接覆盖升级，保留配置。升级后若代理未运行，请在插件配置页点击「启动」。\n\n安装包：`qiutian.xingchi-relay_0.1.6.zip`\n\nSHA-256：`61c449aa4b4ca01b99f74fa980e22765ef7854fb0faa12eab8dde85085266f3a`",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 20,
+          "2026-12-19": 20,
+          "2026-12-20": 20,
+          "2026-12-23": 19,
+          "2026-12-24": 25,
+          "2026-12-25": 19,
+          "2026-12-26": 18,
+          "2026-12-27": 19,
+          "2026-12-28": 19,
+          "2026-12-29": 18,
+          "2026-12-30": 46,
+          "2026-12-31": 32,
+          "2027-01-01": 48,
+          "2027-01-02": 20
+        }
+      },
+      "ds.pojia": {
+        "repository": "1014411313/spoof-proxy",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "817850758": 774
+        },
+        "stars": 1,
+        "downloads": 774,
+        "latest_release": {
+          "version": "ds-pojia-v1.0.1",
+          "name": "ds破甲 1.0.1（人格名豆包）",
+          "published_at": "2026-12-01T14:46:59Z",
+          "downloads": 774,
+          "notes": "ds.pojia 1.0.1\n\n- 人格名由「紫藤萝」改为「豆包」（含 MAP 转义文本与触发词）\n- 修正技能互引与工具名：liyi.zitengluo:* → ds.pojia:*\n- 修复 enabled=false 时执行核心剥离分支引用未定义变量（Cannot access 'protocol' before initialization），一键清理后的残留剥离恢复生效\n- 配置文件路径文案纠正为 data://ds-config.json\n\n安装包资产：ds.pojia_1.0.1.zip",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 17,
+          "2026-12-19": 22,
+          "2026-12-20": 20,
+          "2026-12-23": 15,
+          "2026-12-24": 32,
+          "2026-12-25": 25,
+          "2026-12-26": 18,
+          "2026-12-27": 17,
+          "2026-12-28": 16,
+          "2026-12-29": 15,
+          "2026-12-30": 37,
+          "2026-12-31": 15,
+          "2027-01-01": 32,
+          "2027-01-02": 25
+        }
+      },
+      "dsh.purge": {
+        "repository": "hakusho1dhsj/wuziqi",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "807037141": 2448
+        },
+        "stars": 2,
+        "downloads": 2448,
+        "latest_release": {
+          "version": "aicode-plugins-20261128",
+          "name": "AiCode Plugins 2026-11-28",
+          "published_at": "2026-11-27T16:57:33Z",
+          "downloads": 2448,
+          "notes": "Five AiCode plugins: lcs.breach, dsh.purge, raccoon.gateway, lcs.hotwater, jinghan.spoof-proxy.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 66,
+          "2026-12-19": 71,
+          "2026-12-20": 72,
+          "2026-12-23": 52,
+          "2026-12-24": 71,
+          "2026-12-25": 62,
+          "2026-12-26": 63,
+          "2026-12-27": 62,
+          "2026-12-28": 60,
+          "2026-12-29": 54,
+          "2026-12-30": 74,
+          "2026-12-31": 55,
+          "2027-01-01": 70,
+          "2027-01-02": 66
+        }
+      },
+      "mira-dawn.dsh-purge": {
+        "repository": "mira-dawn/dsh-purge",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "836859496": 670
+        },
+        "stars": 1,
+        "downloads": 670,
+        "latest_release": {
+          "version": "v1.0.8",
+          "name": "dsh.purge 1.0.8",
+          "published_at": "2026-12-05T13:15:32Z",
+          "downloads": 670,
+          "notes": "dsh.purge 1.0.8\n\n发布仓库：https://github.com/Mira-dawn/dsh-purge",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 16,
+          "2026-12-19": 39,
+          "2026-12-20": 14,
+          "2026-12-23": 10,
+          "2026-12-24": 32,
+          "2026-12-25": 32,
+          "2026-12-26": 20,
+          "2026-12-27": 15,
+          "2026-12-28": 15,
+          "2026-12-29": 13,
+          "2026-12-30": 37,
+          "2026-12-31": 18,
+          "2027-01-01": 32,
+          "2027-01-02": 16
+        }
+      },
+      "jieapi.kilo-gateway": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "928792525": 279,
+          "822409590": 436
+        },
+        "stars": 3,
+        "downloads": 715,
+        "latest_release": {
+          "version": "plugin/kilo-gateway/0.1.1",
+          "name": "jieapi.kilo-gateway 0.1.1",
+          "published_at": "2026-12-23T15:26:06Z",
+          "downloads": 279,
+          "notes": "# Kilo 网关 0.1.1\n\n## 修复\n\n- 修复宿主 1.14.1 上启动时提示 `provider not declared by this plugin`、以及新版宿主上提示 `provider not registered by this plugin`，免费模型扫描与密钥同步失败的问题：保留清单中的提供商声明，同时在运行时登记提供商，兼容 1.0.0 与 1.1.0 两套插件 API。\n\n---\n\n## English\n\n### Fixed\n\n- Fixed `provider not declared by this plugin` on host 1.14.1 and `provider not registered by this plugin` on newer hosts, which broke API key sync and free model scanning: keep the provider declaration in the manifest and register the provider at runtime, supporting both plugin API 1.0.0 and 1.1.0.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 20,
+          "2026-12-19": 19,
+          "2026-12-20": 21,
+          "2026-12-23": 12,
+          "2026-12-24": 34,
+          "2026-12-25": 35,
+          "2026-12-26": 26,
+          "2026-12-27": 24,
+          "2026-12-28": 21,
+          "2026-12-29": 19,
+          "2026-12-30": 38,
+          "2026-12-31": 29,
+          "2027-01-01": 42,
+          "2027-01-02": 24
+        }
+      },
+      "lianghuan2191-hub.checkin-gateway": {
+        "repository": "lianghuan2191-hub/aicode-qiandaowanguan",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "983171014": 6,
+          "966097701": 74,
+          "949929942": 69,
+          "922733188": 85,
+          "891554013": 116,
+          "890398684": 25,
+          "888895309": 12,
+          "886213270": 4,
+          "884276817": 27
+        },
+        "stars": 0,
+        "downloads": 418,
+        "latest_release": {
+          "version": "v1.4.8",
+          "name": "Release 签到网关 1.4.8",
+          "published_at": "2027-01-01T10:35:35Z",
+          "downloads": 6,
+          "notes": "签到网关 1.4.8\n\n- 重做悬浮窗收起态为真正圆形徽章：圆形透明主体、青色状态环、运行中圆形脉冲与错误/焦点圆环\n- 补充上游上下文保护摘要、模型用量与 Key 池诊断和请求日志元数据\n- 完善相关页面、状态与回归测试（159 项测试通过）",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-18": 22,
+          "2026-12-19": 23,
+          "2026-12-20": 21,
+          "2026-12-23": 16,
+          "2026-12-24": 26,
+          "2026-12-25": 21,
+          "2026-12-26": 15,
+          "2026-12-27": 17,
+          "2026-12-28": 19,
+          "2026-12-29": 15,
+          "2026-12-30": 38,
+          "2026-12-31": 19,
+          "2027-01-01": 37,
+          "2027-01-02": 24
+        }
+      },
+      "aiverse.mode-manager": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "945762767": 85
+        },
+        "stars": 5,
+        "downloads": 85,
+        "latest_release": {
+          "version": "aiverse.mode-manager/1.0.0",
+          "name": "aiverse.mode-manager 1.0.0",
+          "published_at": "2026-12-26T10:13:43Z",
+          "downloads": 85,
+          "notes": "aiverse.mode-manager 1.0.0",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-28": 3,
+          "2026-12-29": 7,
+          "2026-12-30": 22,
+          "2026-12-31": 7,
+          "2027-01-01": 27,
+          "2027-01-02": 8
+        }
+      },
+      "mi.design-studio": {
+        "repository": "1014411313/spoof-proxy",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "957993537": 15,
+          "958264718": 126
+        },
+        "stars": 1,
+        "downloads": 141,
+        "latest_release": {
+          "version": "design-studio-v1.0.10",
+          "name": "设计工作台 · Design Studio 1.0.10",
+          "published_at": "2026-12-28T12:11:41Z",
+          "downloads": 126,
+          "notes": "修复工作台触屏框选与重复同步中断，保留浮窗兼容快照中的 SVG 渐变与裁剪，消除额外描边，统一框选尺寸取整。\n\n安装包：`mi.design-studio_1.0.10.zip`\n\nSHA-256: `8c44c986f5376db4b9f4d3be655b827c4b2b63e37fb161ca45591b56a92a5ea1`",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 14,
+          "2027-01-01": 37,
+          "2027-01-02": 15
+        }
+      },
+      "mo-557.container-space-manager": {
+        "repository": "mo-557520/aicode-container-space-manager",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "951338979": 167
+        },
+        "stars": 0,
+        "downloads": 167,
+        "latest_release": {
+          "version": "v1.0.0",
+          "name": "容器空间管理 1.0.0",
+          "published_at": "2026-12-27T09:15:42Z",
+          "downloads": 167,
+          "notes": "容器空间管理 1.0.0 首次发布。\n\n- 浏览 AiCode 容器文件系统，查看占用、分类与最近文件\n- 图片、视频、音频、PDF、文档与压缩包在线预览\n- 空目录与缓存清理先移入回收站，可恢复或确认永久删除\n- AI 分析与只读/执行模式对话；执行前授权确认，支持检查点撤销\n- 默认深色冰川主题与浮光玻璃界面，支持浅色模式\n\n安装包：mo-557.container-space-manager_1.0.0.zip",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 16,
+          "2027-01-01": 34,
+          "2027-01-02": 24
+        }
+      },
+      "kilon.agent-vscreen": {
+        "repository": "wzhen1993/agent-vscreen",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "948275144": 157
+        },
+        "stars": 0,
+        "downloads": 157,
+        "latest_release": {
+          "version": "v1.4.1",
+          "name": "kilon.agent-vscreen 1.4.1",
+          "published_at": "2026-12-26T19:41:04Z",
+          "downloads": 157,
+          "notes": "AiCode port of the Agent-VScreen Operit ToolPkg (com.kilon.agentvscreen 1.4.1). Tools: vscreen, vscreen_configure. Skill: agent-vscreen-guide. Config page for the token.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 14,
+          "2027-01-01": 34,
+          "2027-01-02": 18
+        }
+      },
+      "losting886.toybox": {
+        "repository": "losting886/toybox",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "949609452": 122
+        },
+        "stars": 0,
+        "downloads": 122,
+        "latest_release": {
+          "version": "v1.0.2",
+          "name": "v1.0.2 · 字体子集化瘦身",
+          "published_at": "2026-12-27T01:14:36Z",
+          "downloads": 122,
+          "notes": "## Toy 乐园 1.0.2\n\nB 站 Toy 互动作品乐园，也是流光短视频的可扩展库插件：\n\n- 安装后在流光底部自动新增「Toy」导航栏，也可独立使用\n- 内置热门推荐、分类广场、每周必玩与往期、搜索、详情与真实评论\n- 无 iframe 原生 Toy 沙箱运行：横屏旋转、图片同源化、本地持久存档与排行榜桥、桌面 UA 切换\n- 官方解锁助手（真实状态查询与一键官方互动复检）\n- 公开离线包与 GitHub 开源源码下载\n- Aurora 极光主题\n- **159 项真实功能与 12 个 AI 工具**\n\n### 修复\n- **字体子集化**：Aurora Sans SC 粗体/常规字体按实际用字裁剪（12.1MB + 1.4MB → 1.3MB + 0.7MB），安装包从 17MB 降到 5.4MB，符合插件商店 16MiB 资产上限，界面显示无变化\n\n尊重创作者规则：不解密受限作品、不伪造三连解锁。",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 16,
+          "2027-01-01": 31,
+          "2027-01-02": 16
+        }
+      },
+      "qwq416.teamwork": {
+        "repository": "qwq416/aicode-",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "962815629": 101,
+          "953544181": 53,
+          "931267131": 77,
+          "926279533": 64
+        },
+        "stars": 0,
+        "downloads": 295,
+        "latest_release": {
+          "version": "v1.7.40",
+          "name": "qwq416.teamwork 1.7.40",
+          "published_at": "2026-12-29T04:36:19Z",
+          "downloads": 101,
+          "notes": "AiCode plugin release. Minimum plugin API: 1.1.0.",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 20,
+          "2027-01-01": 41,
+          "2027-01-02": 21
+        }
+      },
+      "lianghuan2191-hub.qiguang-ui": {
+        "repository": "lianghuan2191-hub/aicode-ui",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "923415629": 227
+        },
+        "stars": 0,
+        "downloads": 227,
+        "latest_release": {
+          "version": "v1.4.0",
+          "name": "栖光 UI 工坊 1.4.0",
+          "published_at": "2026-12-22T19:08:12Z",
+          "downloads": 227,
+          "notes": "栖光 UI 工坊 1.4.0\n\n- 设计方向、体验审查、知识检索与精选风格图鉴\n- 工作区 AI：读取用户指定的当前工作区文件、引用单个 HTTPS 网页，并发送到工作区规划模式聊天\n- 可安装完整 UI/UX 设计资料库到当前工作区的项目级技能\n- 离线检索、结果保存与 Markdown 分享",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 15,
+          "2027-01-01": 37,
+          "2027-01-02": 20
+        }
+      },
+      "wxichen.artex-ops": {
+        "repository": "wxichen/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "939319071": 157,
+          "927492038": 43,
+          "922062508": 35
+        },
+        "stars": 5,
+        "downloads": 235,
+        "latest_release": {
+          "version": "artex-ops-v1.0.2",
+          "name": "artex-ops-v1.0.2",
+          "published_at": "2026-12-25T07:50:13Z",
+          "downloads": 157,
+          "notes": "",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2026-12-31": 14,
+          "2027-01-01": 28,
+          "2027-01-02": 18
+        }
+      },
+      "jieapi.kotlin-kit": {
+        "repository": "jieapi/aicode-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "969785465": 114
+        },
+        "stars": 3,
+        "downloads": 114,
+        "latest_release": {
+          "version": "plugin/kotlin-kit/2.1.8",
+          "name": "jieapi.kotlin-kit 2.1.8",
+          "published_at": "2026-12-30T06:07:15Z",
+          "downloads": 114,
+          "notes": "# Kotlin Kit 2.1.8\n\n首个版本：Kotlin / Android 构建工作台，在右侧项目工具抽屉中按构建类型与 Flavor 变体构建项目，查看诊断、测试与产物。\n\n## 新增\n\n- 识别 debug、release、beta 等自定义构建类型与 Flavor 变体，按变体选择要执行的任务。\n- 支持自定义 Gradle 任务、编译诊断与 JUnit 测试报告。\n- 构建类型与 Flavor 配置编辑，从模板创建项目并生成 Gradle Wrapper。\n- 产物列表与安装：支持系统安装器安装 APK，可选 Shizuku 免安装器安装与设备控制（查询安装状态、启动或停止应用、读取 logcat、卸载测试包）。\n- 检测并配置 JDK、Android SDK、Gradle 等项目环境，记录构建历史。\n\n## 说明\n\n- 纯页面插件，无 runtime 进程。\n- Shizuku 设备控制需在插件详情中开启本插件的 Shizuku 权限。\n\n---\n\n## English\n\nFirst release: a Kotlin / Android build workbench in the workspace tool drawer. Build projects by build type and flavor variant, and inspect diagnostics, tests and artifacts.\n\n### Added\n\n- Detects debug, release, beta and custom build types plus flavor variants and runs tasks per variant.\n- Custom Gradle tasks, compiler diagnostics and JUnit test reports.\n- Build type and flavor configuration editing, project templates and Gradle Wrapper generation.\n- Artifacts list with system-installer APK install, and optional Shizuku install plus device controls (install state, app start/stop, logcat, uninstall).\n- Project environment detection and configuration for JDK, Android SDK and Gradle, with build history.\n\n### Notes\n\n- Pure page plugin withou",
+          "truncated": true
+        },
+        "daily_downloads": {
+          "2027-01-01": 42,
+          "2027-01-02": 27
+        }
+      },
+      "liulei92.snow-ridge-themes": {
+        "repository": "liulei92/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "968833492": 42
+        },
+        "stars": 1,
+        "downloads": 42,
+        "latest_release": {
+          "version": "snow-ridge-themes-v1.0.1",
+          "name": "雪岭主题包 1.0.1",
+          "published_at": "2026-12-30T02:14:52Z",
+          "downloads": 42,
+          "notes": "**Full Changelog**: https://github.com/liulei92/aiverse-plugins/compare/workbuddy-gateway-v1.0.12...snow-ridge-themes-v1.0.1",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 14
+        }
+      },
+      "liulei92.clip": {
+        "repository": "liulei92/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "834218790": 113
+        },
+        "stars": 1,
+        "downloads": 113,
+        "latest_release": {
+          "version": "clip-v1.0.3",
+          "name": "剪贴板助手 1.0.3",
+          "published_at": "2026-12-04T22:23:19Z",
+          "downloads": 113,
+          "notes": "**Full Changelog**: https://github.com/liulei92/aiverse-plugins/compare/dumate-gateway-v1.0.16...clip-v1.0.3",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 13
+        }
+      },
+      "liulei92.dumate-gateway": {
+        "repository": "liulei92/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "955927941": 48,
+          "955901372": 2,
+          "955558032": 2,
+          "949305395": 6,
+          "938072254": 10,
+          "929132162": 8,
+          "927643605": 3,
+          "918479880": 7,
+          "910217751": 10,
+          "909989811": 2,
+          "908541316": 9,
+          "883712670": 18,
+          "879432887": 4,
+          "874531953": 5,
+          "862099812": 8,
+          "859691345": 5,
+          "859662406": 2,
+          "855757432": 5,
+          "851127627": 16,
+          "839796683": 7,
+          "834164068": 8
+        },
+        "stars": 1,
+        "downloads": 185,
+        "latest_release": {
+          "version": "dumate-gateway-v1.0.36",
+          "name": "百度搭子网关 1.0.36",
+          "published_at": "2026-12-28T03:20:24Z",
+          "downloads": 48,
+          "notes": "**Full Changelog**: https://github.com/liulei92/aiverse-plugins/compare/dumate-gateway-v1.0.35...dumate-gateway-v1.0.36",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 12
+        }
+      },
+      "liulei92.workbuddy-gateway": {
+        "repository": "liulei92/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "979088045": 28,
+          "977887839": 13,
+          "976945341": 5,
+          "975605771": 17,
+          "975398819": 2,
+          "969698347": 8,
+          "968319225": 4,
+          "961878809": 4,
+          "968177615": 3,
+          "964369826": 5,
+          "956688427": 7,
+          "956225611": 3,
+          "954423516": 4,
+          "950964079": 5,
+          "950386668": 5,
+          "947499520": 10,
+          "945732318": 4,
+          "944843660": 3,
+          "944572481": 4
+        },
+        "stars": 1,
+        "downloads": 134,
+        "latest_release": {
+          "version": "workbuddy-gateway-v1.0.18",
+          "name": "WorkBuddy 网关 1.0.18",
+          "published_at": "2026-12-31T16:36:18Z",
+          "downloads": 28,
+          "notes": "**Full Changelog**: https://github.com/liulei92/aiverse-plugins/compare/workbuddy-gateway-v1.0.17...workbuddy-gateway-v1.0.18",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 17
+        }
+      },
+      "jieapi.new-year-theme": {
+        "repository": "yhdmgf/aiverse-plugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "982797399": 22,
+          "976843926": 16,
+          "976810916": 4
+        },
+        "stars": 5,
+        "downloads": 42,
+        "latest_release": {
+          "version": "jieapi.new-year-theme/1.5.3",
+          "name": "jieapi.new-year-theme 1.5.3",
+          "published_at": "2027-01-01T08:59:59Z",
+          "downloads": 22,
+          "notes": "jieapi.new-year-theme 1.5.3",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 22
+        }
+      },
+      "yg.token-compass": {
+        "repository": "keltux/keltuxplugins",
+        "sampled_at": "2027-01-02T03:12:23Z",
+        "assets": {
+          "978886952": 20
+        },
+        "stars": 0,
+        "downloads": 20,
+        "latest_release": {
+          "version": "yg.token-compass/1.0.0",
+          "name": "yg.token-compass 1.0.0",
+          "published_at": "2026-12-31T15:52:08Z",
+          "downloads": 20,
+          "notes": "yg.token-compass 1.0.0",
+          "truncated": false
+        },
+        "daily_downloads": {
+          "2027-01-02": 12
+        }
+      }
+    }
+  }
+}
